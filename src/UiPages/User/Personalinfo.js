@@ -1,23 +1,146 @@
 import { Grid, IconButton } from '@mui/material';
-import { Box } from '@mui/system';
+import { Box, fontSize } from '@mui/system';
 import React, { useEffect, useState } from 'react';
 import { useUserprofileQuery } from '../../redux/Userprofile';
 import ModeEditIcon from '@mui/icons-material/ModeEdit';
 import MobileModel from './Mobilemodel';
 import OtpModel from './OtpModel';
 import EmailModel from './EmailModel';
-import { usePersonalDataQuery } from '../../redux/UsersPersonalData';
+import { useGetTokenMutation, useGetUserDataQuery } from '../../redux/UsersPersonalData';
+import { fontGrid } from '@mui/material/styles/cssUtils';
+
+const Personalinfo = () => {
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const [open, setOpen] = useState(false);
+const [emailOpen, setEmailOpen] = useState(false);
+const [profileToken,setProfileToken] = useState();
+const handleOpen = () => setOpen(true);
+const handleEmailOpen = () => setEmailOpen(true);
+const handleEmailCLose = () => setEmailOpen(false);
+const handleClose = () => setOpen(false);
+    useEffect(() => {
+      const storedData = JSON.parse(localStorage.getItem('verifiedData'));
+      if (storedData && storedData.Phone_Number) {
+        setPhoneNumber(storedData.Phone_Number); 
+        console.log("Data from localStorage in personalinfo.js: ", storedData);
+        console.log("This is the phone number: ", storedData.Phone_Number);
+      }
+    }); 
+
+    
+const [getToken, { isLoading: tokenLoading }] = useGetTokenMutation();
+
+useEffect(() => {
+  const fetchToken = async () => {
+    try {
+      console.log("Attempting to fetch token...");
+      const response = await getToken().unwrap();
+      console.log("Token fetched successfully:", response);
+      setProfileToken(response.access); 
+    } catch (error) {
+      console.error('Failed to fetch token:', error);
+    }
+  };
+  fetchToken(); 
+}, [getToken]);
+
+const { data: userData, error, isLoading } = useGetUserDataQuery(
+  { phoneNumber, profileToken },
+  { skip: !profileToken }
+);
+
+console.log("Full user data response:", userData);
+
+useEffect(() => {
+  console.log("Fetching token:", profileToken, "and phoneNumber:", phoneNumber);
+  if (error) {
+    console.error("Error while fetching user data:", error);
+  }
+}, [userData, error, profileToken, phoneNumber]);
+
+
+  if (tokenLoading || isLoading) {
+    return <p>Token Loading...</p>;
+  }
+
+  if (isLoading) {
+    return <p>Loading user data...</p>;
+  }
+
+  if (error) {
+    return <p>Error fetching user data: {error.message}</p>;
+  }
+
+  const Profile = userData?.user;
+
+  return (
+    <div style={{ position: 'relative', left: '10px' }}>
+      <Grid container>
+        <Grid item xs={12} md={3}>
+          <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+            <h6>Full Name</h6>
+            <p style={{ fontSize: '15px' }}>{Profile?.client_name || 'N/A'}</p>
+          </Box>
+        </Grid>
+        <Grid item xs={12} md={3}>
+          <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+            <h6>Mobile No</h6>
+            <p style={{ fontSize: '15px' }}>
+              {Profile?.mobile || 'N/A'}{' '}
+              <IconButton onClick={handleOpen}>
+                <ModeEditIcon sx={{ fontSize: '15px' }} />
+              </IconButton>{' '}
+            </p>
+          </Box>
+        </Grid>
+        <Grid item xs={12} md={3}>
+          <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+            <h6>Email</h6>
+            <p style={{ fontSize: '15px' }}>
+              {Profile?.email || 'N/A'}
+              <IconButton onClick={handleEmailOpen}>
+                <ModeEditIcon sx={{ fontSize: '15px' }} />
+              </IconButton>{' '}
+            </p>
+          </Box>
+        </Grid>
+        <Grid item xs={12} md={3}>
+          <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+            <h6>Joined Date</h6>
+            <p style={{ fontSize: '15px' }}>{Profile?.date_joined || 'No Data'}</p>
+          </Box>
+        </Grid>
+        <Grid item xs={12} md={3}>
+          <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+            <h6>Pan Number</h6>
+            <p style={{ fontSize: '15px' }}>{Profile?.pan_id || 'N/A'}</p>
+          </Box>
+        </Grid>
+        <Grid item xs={12} md={3}>
+          <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+            <h6>Status</h6>
+            <p>{Profile?.active ? 'Active' : 'Inactive'}</p>
+          </Box>
+        </Grid>
+        <Grid item xs={12} md={3}>
+          <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+            <h6>Demat ID</h6>
+            <p style={{ fontSize: '15px' }}>{Profile?.demat_id || 'N/A'}</p>
+          </Box>
+        </Grid>
+        <MobileModel open={open} handleClose={handleClose} />
+        <EmailModel open={emailOpen} handleClose={handleEmailCLose} />
+      </Grid>
+    </div>
+  );
+};
+
+export default Personalinfo;
+
 
 // const Personalinfo = () => {
-//   // const [phoneNumber, setPhoneNumber] = useState('');
-//   // useEffect(() => {
-//   //   const phone = localStorage.getItem('sessionPhoneKEY');
-//   //   if (phone) {
-//   //     setPhoneNumber(phone);
-//   //   }
-//   // }, []);
-
-//   const phoneNumber = localStorage.getItem('phonenumber');
+ 
+//   const phoneNumber = localStorage.getItem('phoneNumber');
 //   const clientCode = localStorage.getItem('clientCode');
 //   console.log('Here is the client code-- ',clientCode);
 //   console.log("Here is the phone number we are parsing --- ",phoneNumber);
@@ -106,86 +229,3 @@ import { usePersonalDataQuery } from '../../redux/UsersPersonalData';
 //     </div>
 //   );
 // };
-
-const Personalinfo = () => {
-  const { data: profileDatas, error, isLoading } = useUserprofileQuery();
-  
-  const [open, setOpen] = useState(false);
-  const [emailOpen, setEmailOpen] = useState(false);
-  const handleOpen = () => setOpen(true);
-  const handleEmailOpen = () => setEmailOpen(true);
-  const handleEmailCLose = () => setEmailOpen(false);
-  const handleClose = () => setOpen(false);
-  if (isLoading) {
-    return <p>Loading profile data...</p>;
-  }
-
-
-  const Profile = profileDatas?.data;
-  console.log("data we are getting in profile -- ",Profile);
-
-  return (
-    <div style={{ position: 'relative', left: '10px' }}>
-      <Grid container>
-            <Grid item xs={12} md={3}>
-              <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                <h6>Full Name</h6>
-                <p>{Profile?.userName || 'N/A'}</p>
-              </Box>
-            </Grid>
-            <Grid item xs={12} md={3}>
-              <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                <h6>Mobile No</h6>
-                <p>
-                  {Profile?.mobileNumber || 'N/A'}{' '}
-                  <IconButton onClick={handleOpen}>
-                    <ModeEditIcon sx={{ fontSize: '20px' }} />
-                  </IconButton>{' '}
-                </p>
-              </Box>
-            </Grid>
-            <Grid item xs={12} md={3}>
-              <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                <h6>Email</h6>
-                <p>
-                  {Profile?.clientEmail || 'N/A'}
-                  <IconButton onClick={handleEmailOpen}>
-                    <ModeEditIcon sx={{ fontSize: '20px' }} />
-                  </IconButton>{' '}
-                </p>
-              </Box>
-            </Grid>
-            <Grid item xs={12} md={3}>
-              <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                <h6>Joined Date</h6>
-                <p>{Profile?.clientJoinedDate || 'No Data'}</p>
-
-              </Box>
-            </Grid>
-            <Grid item xs={12} md={3}>
-              <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                <h6>Pan Number</h6>
-                <p>{Profile?.clientPanNo || 'N/A'}</p>
-              </Box>
-            </Grid>
-            <Grid item xs={12} md={3}>
-              <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                <h6>Status</h6>
-                <p>{Profile?.clientStatus || 'N/A'}</p>
-              </Box>
-            </Grid>
-            <Grid item xs={12} md={3}>
-              <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                <h6>Demat id</h6>
-                <p>{Profile?.clientDemaiId || 'N/A'}</p>
-              </Box>
-            </Grid>
-            <MobileModel open={open} handleClose={handleClose} />
-            <EmailModel open={emailOpen} handleClose={handleEmailCLose} />
-      </Grid>
-    </div>
-  );
-};
-
-
-export default Personalinfo;

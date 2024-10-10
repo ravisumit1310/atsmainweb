@@ -10,6 +10,7 @@ import { useDispatch } from 'react-redux';
 import { setTokenID } from './reduxslices/tokenSlices';
 import { useLocation, useNavigate } from 'react-router';
 import StockModel from './CreatePortfolio/StockModel';
+
 const debounce = (func, delay) => {
   let timer;
   return (...args) => {

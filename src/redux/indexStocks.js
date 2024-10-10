@@ -1,11 +1,11 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { CHAT_API, Chat_USERS_API, Index_Stocks_API } from '.././Api';
-import { BASE_URL } from './baseurl';
+import { BASE_URL, SERVER_URL } from './baseurl';
 
 export const stockAPI = createApi({
   reducerPath: 'stocksApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: BASE_URL,
+    baseUrl: SERVER_URL,
   }),
   tagTypes: ['Stocks'],
   endpoints: (builder) => ({

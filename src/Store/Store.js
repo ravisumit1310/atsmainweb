@@ -25,6 +25,7 @@ import {
 } from '../redux/index';
 import tokenReducer from '../reduxslices/tokenSlices';
 import localStorageMiddleware from '../reduxslices/Localstorage';
+import { userApi } from '../redux/UsersPersonalData';
 
 export const store = configureStore({
   reducer: {
@@ -50,6 +51,7 @@ export const store = configureStore({
     [emailApi.reducerPath]: emailApi.reducer,
     [userProfileBankApi.reducerPath]: userProfileBankApi.reducer,
     [pledgeApi.reducerPath]: pledgeApi.reducer,
+    [userApi.reducerPath]: userApi.reducer,
     token: tokenReducer,
   },
   middleware: (getDefaultMiddleware) =>
@@ -77,4 +79,5 @@ export const store = configureStore({
       .concat(emailApi.middleware)
       .concat(userProfileBankApi.middleware)
       .concat(pledgeApi.middleware)
+      .concat(userApi.middleware),
 });

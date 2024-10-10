@@ -12,6 +12,10 @@ const FATCA = () => {
   const handleEmailOpen = () => setEmailOpen(true);
   const handleEmailCLose = () => setEmailOpen(false);
   const handleClose = () => setOpen(false);
+
+
+  
+
   if (isLoading) {
     return <p>Loading profile data...</p>;
   }

@@ -17,7 +17,6 @@ import Closure from './Closure';
 import Contract from './Contract';
 import Annual from './Annual';
 import Freeze from './Freeze';
-
 import { useUserprofileQuery } from '../../redux/Userprofile';
 
 const UserProfile = () => {
@@ -28,15 +27,19 @@ const UserProfile = () => {
   const { data: profileDatas } = useUserprofileQuery();
   console.log("this is the users data ---- ", profileDatas);
 
+
   useEffect(() => {
     var storedData = JSON.parse(localStorage.getItem('verifiedData'));
     if (storedData && storedData.data) {
       setClientCode(storedData.data);
       setPhoneNumber(storedData.phone_Number);
+      console.log("XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX");
+      console.log("=================================== storedData ====================================");
+      console.log(storedData);
     }
-    console.log("here is the datas", storedData.session);
+    // console.log("here is the datas", storedData.session);
     console.log("stored data - ", storedData);
-  }, [clientCode, phonenumber]);
+  }, [clientCode, phonenumber]);
 
   const userInfo = useUserprofileQuery(clientCode);
   // console.log("clientCode -- ", clientCode);

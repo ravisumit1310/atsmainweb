@@ -1,31 +1,32 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query";
-import { SYNAPSYS_URL } from "./baseurl";
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { SYNAPSYS_URL } from './baseurl';
 
-const getCsrfToken = () => {
-    const metaTag = document.querySelector('meta[name="csrf-token"]');
-    return metaTag ? metaTag.getAttribute('content') : '';
-};
-
-export const getPersonalDataApi = createApi({
-    reducerPath: 'getPersonalDataApi',
-    baseQuery: fetchBaseQuery({
-        baseUrl: SYNAPSYS_URL,
-        prepareHeaders: (headers) => {
-            const csrfToken = getCsrfToken();
-            if (csrfToken) {
-                headers.set('X-CSRFToken', csrfToken);
-            }
-            headers.set('Content-Type', 'application/json');
-            return headers;
-        },
-    }),
-    endpoints: (builder) => ({
-        personalData: builder.query({
-            query: (clientNumber) => `/loginkyc${clientNumber}`,
+export const userApi = createApi({
+  reducerPath: 'userApi',
+  baseQuery: fetchBaseQuery({ baseUrl: SYNAPSYS_URL }),
+  endpoints: (builder) => ({
+    getToken: builder.mutation({
+      query: () => ({
+        url: 'token/',
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:({
+          username: 'atsadmin',
+          password: '@ts@dmin123',
         }),
+      }),
     }),
+
+    getUserData: builder.query({
+      query: ({ phoneNumber, profileToken }) => ({
+        url: `loginkyc?clientNumber=${phoneNumber}`,
+        method: 'GET',
+        headers: {
+          Authorization: `Bearer ${profileToken}`
+        }
+      }),
+    }),
+  }),
 });
 
-export const { usePersonalDataQuery } = getPersonalDataApi;
-
-export default getPersonalDataApi;
+export const { useGetTokenMutation, useGetUserDataQuery } = userApi;
