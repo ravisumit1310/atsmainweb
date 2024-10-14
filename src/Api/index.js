@@ -23,7 +23,7 @@ export const MOBILE_API = 'api/sdk-signin-mobile';
 export const EMAIL_API = 'api/sdk-signin-email';
 export const BANK_API = '/api/bank-modification';
 export const PLEDGE_API = '/api/client-holdings';
-
+export const UPDATE_CLIENT_INCOME = 'update-client-annual-income';
 
 //https://server.adityatrading.in/ipo/UPCOMING_IPO/
 //https://server.adityatrading.in/ipo/ONGOING_IPO/

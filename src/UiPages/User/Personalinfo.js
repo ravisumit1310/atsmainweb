@@ -1,23 +1,23 @@
 import { Grid, IconButton } from '@mui/material';
-import { Box, fontSize } from '@mui/system';
+import { Box} from '@mui/system';
 import React, { useEffect, useState } from 'react';
-import { useUserprofileQuery } from '../../redux/Userprofile';
 import ModeEditIcon from '@mui/icons-material/ModeEdit';
 import MobileModel from './Mobilemodel';
-import OtpModel from './OtpModel';
 import EmailModel from './EmailModel';
 import { useGetTokenMutation, useGetUserDataQuery } from '../../redux/UsersPersonalData';
-import { fontGrid } from '@mui/material/styles/cssUtils';
 
 const Personalinfo = () => {
-  const [phoneNumber, setPhoneNumber] = useState('');
-  const [open, setOpen] = useState(false);
+const [phoneNumber, setPhoneNumber] = useState('');
+const [open, setOpen] = useState(false);
 const [emailOpen, setEmailOpen] = useState(false);
 const [profileToken,setProfileToken] = useState();
+const [userProfile, setUserProfileData] =  useState(null);
+
 const handleOpen = () => setOpen(true);
 const handleEmailOpen = () => setEmailOpen(true);
 const handleEmailCLose = () => setEmailOpen(false);
 const handleClose = () => setOpen(false);
+
     useEffect(() => {
       const storedData = JSON.parse(localStorage.getItem('verifiedData'));
       if (storedData && storedData.Phone_Number) {
@@ -49,14 +49,33 @@ const { data: userData, error, isLoading } = useGetUserDataQuery(
   { skip: !profileToken }
 );
 
-console.log("Full user data response:", userData);
+useEffect(()=>{
+  if(userData){
+    console.log("Full user data response:", userData);
+
+    const usersProfileData = { ...userData}
+    localStorage.setItem('usersProfileData', JSON.stringify(usersProfileData));
+    setUserProfileData(usersProfileData);
+  }
+  if(error){
+    console.error("Error fetching user data:", error);
+  }
+},[userData,error]);
+
+// useEffect(() => {
+//   console.log("Fetching token:", profileToken, "and phoneNumber:", phoneNumber);
+//   if (error) {
+//     console.error("Error while fetching user data:", error);
+//   }
+// }, [userData, error, profileToken, phoneNumber]);
 
 useEffect(() => {
-  console.log("Fetching token:", profileToken, "and phoneNumber:", phoneNumber);
-  if (error) {
-    console.error("Error while fetching user data:", error);
+  const storedUserProfile = JSON.parse(localStorage.getItem('usersProfileData'));
+  if (storedUserProfile) {
+    console.log("Loaded profile from localStorage:", storedUserProfile);
+    setUserProfileData(storedUserProfile);
   }
-}, [userData, error, profileToken, phoneNumber]);
+}, []); 
 
 
   if (tokenLoading || isLoading) {
@@ -74,7 +93,7 @@ useEffect(() => {
   const Profile = userData?.user;
 
   return (
-    <div style={{ position: 'relative', left: '10px' }}>
+    <div style={{ position: 'relative' , padding:'15px'}}>
       <Grid container>
         <Grid item xs={12} md={3}>
           <Box sx={{ display: 'flex', flexDirection: 'column' }}>

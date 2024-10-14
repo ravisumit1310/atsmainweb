@@ -9,7 +9,7 @@ export const TECHNICAL_NEWS_APi =
   'https://neuronsoft.in/stocks/api/getTechnicalReport/';
 export const PROFITLOSS_API = 'https://neuronsoft.in/stocks/api/getProfitLoss/';
 export const NUERON_STOCKS_API = 'https://neuronsoft.in/stocks';
-export const FREEZE_UNFREEZE_API = 'https://kyc.adityatrading.in/api/';
+export const KYC_API = 'https://kyc.adityatrading.in/api/';
 export const SYNAPSYS_URL = 'https://synapses.adityatrading.in/api/'; 
 
 

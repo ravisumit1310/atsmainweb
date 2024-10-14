@@ -1,254 +1,172 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import {
+  Container,
+  Typography,
+  Grid,
+  FormControl,
+  FormControlLabel,
+  Radio,
+  RadioGroup,
+  Button,
+  Paper,
+} from '@mui/material';
+import { usePostClientIncomeMutation } from '../../redux/ClientIncome';
 
-const Annual = () => {
-  return (
-    <div
-      style={{
-        backgroundColor: 'white',
-        padding: '2rem',
-        borderRadius: '0.5rem',
-        boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
-        width: '100%',
-        maxWidth: '1024px',
-        margin: '0 auto',
-      }}
-    >
-      <h2
-        style={{
-          fontSize: '1.5rem',
-          fontWeight: '600',
-          color: '#2d3748',
-          marginBottom: '0.5rem',
-        }}
-      >
-        Annual Income
-      </h2>
-      <p style={{ color: '#718096', marginBottom: '1.5rem' }}>
-        Select one of the options
-      </p>
-      <form>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: '1rem',
-            marginBottom: '1.5rem',
-            // Responsive behavior: switch to a list on mobile screens
-            gridTemplateColumns: '1fr', // Default to single-column for mobile
-          }}
-        >
-          {/* Apply media query to switch between grid and list layout */}
-          <style>
-            {`
-            @media (min-width: 768px) {
-              div[style*="grid-template-columns"] {
-                grid-template-columns: repeat(3, 1fr) !important;
-              }
-            }
-          `}
-          </style>
 
-          {/* Radio buttons */}
-          <label
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              padding: '1rem',
-              border: '1px solid #cbd5e0',
-              borderRadius: '0.5rem',
-              cursor: 'pointer',
-            }}
-          >
-            <input
-              type="radio"
-              name="income"
-              style={{
-                marginRight: '0.5rem',
-                height: '1.25rem',
-                width: '1.25rem',
-                accentColor: '#38a169',
-              }}
-            />
-            <span style={{ color: '#4a5568' }}>Upto 1 Lakh</span>
-          </label>
 
-          <label
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              padding: '1rem',
-              border: '1px solid #cbd5e0',
-              borderRadius: '0.5rem',
-              cursor: 'pointer',
-            }}
-          >
-            <input
-              type="radio"
-              name="income"
-              style={{
-                marginRight: '0.5rem',
-                height: '1.25rem',
-                width: '1.25rem',
-                accentColor: '#38a169',
-              }}
-            />
-            <span style={{ color: '#4a5568' }}>1 Lakh - 5 Lakh</span>
-          </label>
+function App() {
+//const [postClientIncome, { data, isLoading, isError, error }] = usePostClientIncomeMutation();
+  const [postClientIncome, {data, isLoading, isError, error}] = usePostClientIncomeMutation();
+  const [selectedIncome, setSelectedIncome] = useState('');
+  //const [localProfile, setLocalProfile] = useState(null);
+  const [clientCode, SetClientCode] = useState('');
+  const [email, SetEmail] = useState('');
 
-          <label
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              padding: '1rem',
-              border: '1px solid #cbd5e0',
-              borderRadius: '0.5rem',
-              cursor: 'pointer',
-            }}
-          >
-            <input
-              type="radio"
-              name="income"
-              style={{
-                marginRight: '0.5rem',
-                height: '1.25rem',
-                width: '1.25rem',
-                accentColor: '#38a169',
-              }}
-            />
-            <span style={{ color: '#4a5568' }}>5 Lakh - 10 Lakh</span>
-          </label>
 
-          <label
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              padding: '1rem',
-              border: '1px solid #cbd5e0',
-              borderRadius: '0.5rem',
-              cursor: 'pointer',
-            }}
-          >
-            <input
-              type="radio"
-              name="income"
-              style={{
-                marginRight: '0.5rem',
-                height: '1.25rem',
-                width: '1.25rem',
-                accentColor: '#38a169',
-              }}
-            />
-            <span style={{ color: '#4a5568' }}>10 Lakh - 25 Lakh</span>
-          </label>
+  useEffect(() => {
+    const storedUserProfile = JSON.parse(localStorage.getItem('usersProfileData'));
+    if (storedUserProfile) {
+      console.log("Loaded profile from localStorage:", storedUserProfile);
+      // setLocalProfile(storedUserProfile);
+      SetClientCode(storedUserProfile.user.client_code);
+      SetEmail(storedUserProfile.user.email);
+    }
+  }, []);
 
-          <label
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              padding: '1rem',
-              border: '1px solid #cbd5e0',
-              borderRadius: '0.5rem',
-              cursor: 'pointer',
-            }}
-          >
-            <input
-              type="radio"
-              name="income"
-              style={{
-                marginRight: '0.5rem',
-                height: '1.25rem',
-                width: '1.25rem',
-                accentColor: '#38a169',
-              }}
-            />
-            <span style={{ color: '#4a5568' }}>25 Lakh - 50 Lakh</span>
-          </label>
 
-          <label
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              padding: '1rem',
-              border: '1px solid #cbd5e0',
-              borderRadius: '0.5rem',
-              cursor: 'pointer',
-            }}
-          >
-            <input
-              type="radio"
-              name="income"
-              style={{
-                marginRight: '0.5rem',
-                height: '1.25rem',
-                width: '1.25rem',
-                accentColor: '#38a169',
-              }}
-            />
-            <span style={{ color: '#4a5568' }}>50 Lakh - 1 Crore</span>
-          </label>
+  const handleRadioChange = (event) => {
+    setSelectedIncome(event.target.value);
+  };
 
-          <label
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              padding: '1rem',
-              border: '1px solid #cbd5e0',
-              borderRadius: '0.5rem',
-              cursor: 'pointer',
-            }}
-          >
-            <input
-              type="radio"
-              name="income"
-              style={{
-                marginRight: '0.5rem',
-                height: '1.25rem',
-                width: '1.25rem',
-                accentColor: '#38a169',
-              }}
-            />
-            <span style={{ color: '#4a5568' }}>1 Crore - 5 Crores</span>
-          </label>
 
-          <label
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              padding: '1rem',
-              border: '1px solid #cbd5e0',
-              borderRadius: '0.5rem',
-              cursor: 'pointer',
-            }}
-          >
-            <input
-              type="radio"
-              name="income"
-              style={{
-                marginRight: '0.5rem',
-                height: '1.25rem',
-                width: '1.25rem',
-                accentColor: '#38a169',
-              }}
-            />
-            <span style={{ color: '#4a5568' }}>More than 5 Crores</span>
-          </label>
-        </div>
-        <button
-          type="submit"
-          style={{
-            backgroundColor: '#38a169',
-            color: 'white',
-            padding: '0.75rem 1.5rem',
-            borderRadius: '0.5rem',
-            border: 'none',
-            cursor: 'pointer',
-          }}
-        >
-          Submit
-        </button>
-      </form>
-    </div>
-  );
+  //console.log('hi profile-', localProfile);
+  console.log('clientCode -', clientCode);
+  console.log('email -', email);
+  console.log("selected income -- ",  selectedIncome);
+
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    console.log("Selected Income Range:", selectedIncome);
+    
+    // Call the mutation with the data
+    await postClientIncome({ 
+        rangeVal: selectedIncome, 
+        clientCode: clientCode, 
+        emailid: email 
+    });
 };
 
-export default Annual;
+  if(isLoading){
+    return <div>Loading...</div>;
+  }
+
+  if(error){
+    return<p>We Got an Error - {error}</p>
+  }
+
+  if(data){
+    console.log("we got data - ", data);
+  }
+
+  return (
+    <Container
+      maxWidth="md"
+      sx={{
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        minHeight: '100vh',
+        backgroundColor: 'white',
+      }}
+    >
+      <Paper elevation={3} sx={{ padding: 4, width: '100%' }}>
+        <Typography variant="h4" gutterBottom>
+          Annual Income
+        </Typography>
+        <Typography variant="body1" gutterBottom>
+          Select one of the options
+        </Typography>
+        <form onSubmit={handleSubmit}>
+          <FormControl component="fieldset">
+            <RadioGroup
+              aria-label="income"
+              value={selectedIncome}
+              onChange={handleRadioChange}
+            >
+              <Grid container spacing={2}>
+                {/* Income options */}
+                <Grid item xs={12} sm={4}>
+                  <FormControlLabel
+                    value="100000"
+                    control={<Radio color="success" />}
+                    label="Upto 1 Lakh"
+                  />
+                </Grid>
+                <Grid item xs={12} sm={4}>
+                  <FormControlLabel
+                    value="100000 - 500000"
+                    control={<Radio color="success" />}
+                    label="1 Lakh - 5 Lakh"
+                  />
+                </Grid>
+                <Grid item xs={12} sm={4}>
+                  <FormControlLabel
+                    value="500000 - 1000000"
+                    control={<Radio color="success" />}
+                    label="5 Lakh - 10 Lakh"
+                  />
+                </Grid>
+                <Grid item xs={12} sm={4}>
+                  <FormControlLabel
+                    value="1000000 - 2500000"
+                    control={<Radio color="success" />}
+                    label="10 Lakh - 25 Lakh"
+                  />
+                </Grid>
+                <Grid item xs={12} sm={4}>
+                  <FormControlLabel
+                    value="2500000 - 5000000"
+                    control={<Radio color="success" />}
+                    label="25 Lakh - 50 Lakh"
+                  />
+                </Grid>
+                <Grid item xs={12} sm={4}>
+                  <FormControlLabel
+                    value="5000000 - 10000000"
+                    control={<Radio color="success" />}
+                    label="50 Lakh - 1 Crore"
+                  />
+                </Grid>
+                <Grid item xs={12} sm={4}>
+                  <FormControlLabel
+                    value="10000000 - 50000000"
+                    control={<Radio color="success" />}
+                    label="1 Crore - 5 Crores"
+                  />
+                </Grid>
+                <Grid item xs={12} sm={4}>
+                  <FormControlLabel
+                    value="50000000"
+                    control={<Radio color="success" />}
+                    label="More than 5 Crores"
+                  />
+                </Grid>
+              </Grid>
+            </RadioGroup>
+          </FormControl>
+          <Button
+            type="submit"
+            variant="contained"
+            color="success"
+            sx={{ marginTop: 3 }}
+          >
+            Submit
+          </Button>
+        </form>
+      </Paper>
+    </Container>
+  );
+}
+
+export default App;
