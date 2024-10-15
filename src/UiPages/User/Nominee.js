@@ -1,3 +1,6 @@
+import { AddCircleTwoTone } from "@mui/icons-material";
+import { margin } from "@mui/system";
+import { GridFilterAltIcon } from "@mui/x-data-grid";
 import React, { useEffect, useState } from "react";
 
 const Nominee = () => {
@@ -13,13 +16,21 @@ const Nominee = () => {
     }
   }, []);
 
+  const handleSubmit = () => {
+    console.log("clicked...");
+  };
+
   const nomineesData = Array.isArray(localProfile?.nominee_info) ? localProfile.nominee_info : [];
 
   return (
     <div style={{ padding: "12px" }}>
-      <h1 style={{ fontSize: "24px", fontWeight: "600", marginBottom: "8px" }}>
-        Add Your Nominees
-      </h1>
+      {nomineesData?.length < 4 ? (
+        <h1
+          onClick={handleSubmit}
+          style={{ fontSize: "24px", fontWeight: "600", marginBottom: "8px" }}>
+          <AddCircleTwoTone style={{ fontSize: '30px', marginRight: '10px', marginTop:'10px', boxSizing: '10px' }} />Add Your Nominees
+        </h1>
+      ):(<> </>)}
 
       {nomineesData.length > 0 ? (
         nomineesData.map((data, index) => (

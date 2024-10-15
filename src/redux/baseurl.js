@@ -10,7 +10,7 @@ export const TECHNICAL_NEWS_APi =
 export const PROFITLOSS_API = 'https://neuronsoft.in/stocks/api/getProfitLoss/';
 export const NUERON_STOCKS_API = 'https://neuronsoft.in/stocks';
 export const KYC_API = 'https://kyc.adityatrading.in/api/';
-export const SYNAPSYS_URL = 'https://synapses.adityatrading.in/api/'; 
+export const SYNAPSYS_URL = 'https://synapses.adityatrading.in/api/';
 
 
 // export const BASE_URL = 'http://127.0.0.1:8000/';

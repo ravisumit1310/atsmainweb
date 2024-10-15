@@ -11,16 +11,19 @@ import {
   Paper,
 } from '@mui/material';
 import { usePostClientIncomeMutation } from '../../redux/ClientIncome';
+import CloseIcon from '@mui/icons-material/Close';
+import NotificationCard from '../Cards/NotificatioinCard';
 
 
 
 function App() {
-//const [postClientIncome, { data, isLoading, isError, error }] = usePostClientIncomeMutation();
-  const [postClientIncome, {data, isLoading, isError, error}] = usePostClientIncomeMutation();
+  const [postClientIncome, { data, isLoading, error }] = usePostClientIncomeMutation();
   const [selectedIncome, setSelectedIncome] = useState('');
   //const [localProfile, setLocalProfile] = useState(null);
   const [clientCode, SetClientCode] = useState('');
   const [email, SetEmail] = useState('');
+  const [showNotification, setShowNotification] = useState(false);
+  const [notificationMessage, setNotificationMessage] = useState('');
 
 
   useEffect(() => {
@@ -42,32 +45,44 @@ function App() {
   //console.log('hi profile-', localProfile);
   console.log('clientCode -', clientCode);
   console.log('email -', email);
-  console.log("selected income -- ",  selectedIncome);
+  console.log("selected income -- ", selectedIncome);
 
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     console.log("Selected Income Range:", selectedIncome);
-    
-    // Call the mutation with the data
-    await postClientIncome({ 
-        rangeVal: selectedIncome, 
-        clientCode: clientCode, 
-        emailid: email 
-    });
-};
 
-  if(isLoading){
+    // Call the mutation with the data
+    await postClientIncome({
+      rangeVal: selectedIncome,
+      clientCode: clientCode,
+      emailid: email
+    });
+
+    if (data) {
+      setShowNotification(true);
+      setNotificationMessage(data.message || "Something happened!");
+    } else if (error) {
+      setShowNotification(true);
+      setNotificationMessage("An error occurred: " + error.message);
+    }
+  };
+
+  if (isLoading) {
     return <div>Loading...</div>;
   }
 
-  if(error){
-    return<p>We Got an Error - {error}</p>
+  if (error) {
+    return <p>We Got an Error - {error}</p>
   }
 
-  if(data){
-    console.log("we got data - ", data);
+  if (data) {
+    console.log("we got data - ", data.message);
   }
+
+  const handleCloseNotification = () => {
+    setShowNotification(false);
+  };
 
   return (
     <Container
@@ -164,6 +179,9 @@ function App() {
             Submit
           </Button>
         </form>
+        {showNotification && (
+          <NotificationCard message={notificationMessage} onClose={handleCloseNotification} />
+        )}
       </Paper>
     </Container>
   );
