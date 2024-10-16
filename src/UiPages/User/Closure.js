@@ -1,8 +1,23 @@
 import React from 'react';
+import { useState } from 'react';
+import { useAccountClosureMutation } from '../../redux/Closure';
 
-const Closure = () => {
-  
+const Closure = ({mobileNumber}) => {
+  const [remarks, setRemarks] = useState('');
+  const [accountClosure] = useAccountClosureMutation();
 
+  console.log("mobile no in the closure page -- ",mobileNumber);
+
+  const handleSubmit = async () => {
+    try {
+      const response = await accountClosure({ remarks, mobileNumber });
+      console.log('Response:', response);
+      console.log('body we are sending --- ',  { remarks, mobileNumber });
+
+    } catch (error) {
+      console.error('Error closing account:', error);
+    }
+  };
 
   return (
     <div
@@ -75,9 +90,12 @@ const Closure = () => {
           border: '1px solid #e2e8f0',
           borderRadius: '0.375rem',
           marginBottom: '1rem',
+          //value: {},
         }}
         rows="4"
         placeholder="Why are you closing your account?"
+        value={remarks}
+        onChange={(e) => setRemarks(e.target.value)}
       />
       <button
         style={{
@@ -87,6 +105,7 @@ const Closure = () => {
           borderRadius: '0.375rem',
           cursor: 'pointer',
         }}
+        onClick={handleSubmit} 
       >
         Deactivate
       </button>

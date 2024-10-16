@@ -25,6 +25,7 @@ export const BANK_API = '/api/bank-modification';
 export const PLEDGE_API = '/api/client-holdings';
 export const UPDATE_CLIENT_INCOME = 'update-client-annual-income';
 export const SEGMENT_ADDITION = 'segmentAddition';
+export const ADD_NOMINEE = '/addNominee';
 
 
 //https://server.adityatrading.in/ipo/UPCOMING_IPO/

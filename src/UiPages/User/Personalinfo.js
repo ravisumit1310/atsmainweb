@@ -12,7 +12,6 @@ const [open, setOpen] = useState(false);
 const [emailOpen, setEmailOpen] = useState(false);
 const [profileToken,setProfileToken] = useState();
 const [userProfile, setUserProfileData] =  useState(null);
-
 const handleOpen = () => setOpen(true);
 const handleEmailOpen = () => setEmailOpen(true);
 const handleEmailCLose = () => setEmailOpen(false);
@@ -26,7 +25,6 @@ const handleClose = () => setOpen(false);
         console.log("This is the phone number: ", storedData.Phone_Number);
       }
     }); 
-
     
 const [getToken, { isLoading: tokenLoading }] = useGetTokenMutation();
 

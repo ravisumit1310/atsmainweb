@@ -1,21 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { useUserprofileQuery } from '../../redux/Userprofile';
 
-const MTF = () => {
-  // Store the mobile number
+const MTF = ({mobileNumber}) => {
+  
   const [errorMessage, setErrorMessage] = useState('');
-  const { data: profileDatas, error, isLoading } = useUserprofileQuery();
-  const mobileNumber =
-    profileDatas?.data?.clientDetails?.[0].mobileNumber || null;
-
-  useEffect(() => {
-    if (error) {
-      alert('An error occurred while fetching the data!');
-    } else if (!isLoading && mobileNumber) {
-      console.log(mobileNumber);
-    }
-  }, [error, mobileNumber]);
-  // Simulate fetchData function (can be replaced with actual implementation)
+  
   const fetchData = async (url, body, method) => {
     try {
       const response = await fetch(url, { method });
@@ -41,7 +29,7 @@ const MTF = () => {
 
       if (response.status === 'success') {
         let docId = response.documentID;
-        window.open(docId); // Open document ID in a new tab
+        window.open(docId);
       } else {
         setErrorMessage(
           response.message || 'Something went wrong while activating MTF.'

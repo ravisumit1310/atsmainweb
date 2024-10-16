@@ -32,7 +32,7 @@ const UserProfile = () => {
     var storedData = JSON.parse(localStorage.getItem('verifiedData'));
     if (storedData && storedData.data) {
       setClientCode(storedData.data);
-      setPhoneNumber(storedData.phone_Number);
+      setPhoneNumber(storedData.Phone_Number);
       console.log("XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX");
       console.log("=================================== storedData ====================================");
       console.log(storedData);
@@ -59,9 +59,9 @@ const UserProfile = () => {
       case 'Bank':
         return <Bank />;
       case 'POA':
-        return <POA />;
+        return <POA mobileNumber={phonenumber}/>;
       case 'MTF':
-        return <MTF />;
+        return <MTF mobileNumber={phonenumber}/>;
       case 'FATCA':
         return <FATCA />;
       case 'Nominee':
@@ -71,13 +71,13 @@ const UserProfile = () => {
       case 'Segment':
         return <Segment />;
       case 'Closure':
-        return <Closure />;
+        return <Closure mobileNumber={phonenumber}/>;
       // case 'Contract':
       //   return <Contract />;
       case 'Annual':
         return <Annual />;
       case 'freeze':
-        return <Freeze />;
+        return <Freeze  clientCode={clientCode}/>;
       default:
         return <Personalinfo />;
     }

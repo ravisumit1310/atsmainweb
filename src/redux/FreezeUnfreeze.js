@@ -1,27 +1,26 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query";
-import { FREEZE_UNFREEZE_API } from "./baseurl";
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { KYC_API } from "./baseurl";
 
 export const freezeUnfreezeApi = createApi({
-    reducerPath: 'freezeUnfreezeApi',
-    baseQuery: fetchBaseQuery({
-        baseUrl: FREEZE_UNFREEZE_API,
+  reducerPath: 'freezeUnfreezeApi',
+  baseQuery: fetchBaseQuery({
+    baseUrl: 'https://kyc.adityatrading.in/api/', //KYC_API
+  }),
+  tagTypes: ['FreezeUnfreeze'],
+  endpoints: (builder) => ({
+    freezeUnfreeze: builder.mutation({
+      query: ({ freezeunfreeze, clientCode, choice }) => ({
+        method: 'POST',
+        url: 'post-account-freeze-or-unfreeze',
+        body: {
+          event: freezeunfreeze,
+          clientCode,
+          choice,
+        },
+      }),
     }),
-    endpoints: (builder) => ({
-        freezeUnfreeze: builder.query({
-            query:({ freezeunfreeze, clientCode, choice })=>({
-                method:'POST',
-                url:'post-account-freeze-or-unfreeze',
-                body:{
-                    event:  {freezeunfreeze},
-                    clientCode: {clientCode},
-                    choice:  {choice},
-                },
-                headers:{},
-            }),
-        }),
-    }),
+  }),
 });
 
 export const { useFreezeUnfreezeMutation } = freezeUnfreezeApi;
-
 export default freezeUnfreezeApi;

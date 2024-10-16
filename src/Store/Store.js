@@ -27,6 +27,10 @@ import tokenReducer from '../reduxslices/tokenSlices';
 import localStorageMiddleware from '../reduxslices/Localstorage';
 import { userApi } from '../redux/UsersPersonalData';
 import { clientIncomeApi } from '../redux/ClientIncome';
+import { AddNomineeApi } from '../redux/NomineeAdd';
+import freezeStatusApi from '../redux/FreezeUnfreezeStatus';
+import freezeUnfreezeApi from '../redux/FreezeUnfreeze';
+import closureApi from '../redux/Closure';
 
 export const store = configureStore({
   reducer: {
@@ -54,6 +58,11 @@ export const store = configureStore({
     [pledgeApi.reducerPath]: pledgeApi.reducer,
     [userApi.reducerPath]: userApi.reducer,
     [clientIncomeApi.reducerPath]: clientIncomeApi.reducer,
+    [AddNomineeApi.reducerPath]: AddNomineeApi.reducer,
+    [freezeStatusApi.reducerPath]: freezeStatusApi.reducer,
+    [freezeUnfreezeApi.reducerPath]: freezeUnfreezeApi.reducer,
+    [closureApi.reducerPath]:  closureApi.reducer,
+
     token: tokenReducer,
   },
   middleware: (getDefaultMiddleware) =>
@@ -83,4 +92,8 @@ export const store = configureStore({
       .concat(pledgeApi.middleware)
       .concat(userApi.middleware)
       .concat(clientIncomeApi.middleware)
+      .concat(AddNomineeApi.middleware)
+      .concat(freezeStatusApi.middleware)
+      .concat(freezeUnfreezeApi.middleware)
+      .concat(closureApi.middleware)
 });

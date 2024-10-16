@@ -3,7 +3,7 @@ import { SYNAPSYS_URL } from './baseurl';
 
 export const userApi = createApi({
   reducerPath: 'userApi',
-  baseQuery: fetchBaseQuery({ baseUrl: SYNAPSYS_URL }),
+  baseQuery: fetchBaseQuery({ baseUrl: SYNAPSYS_URL, }),
   endpoints: (builder) => ({
     getToken: builder.mutation({
       query: () => ({

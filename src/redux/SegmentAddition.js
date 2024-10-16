@@ -6,7 +6,8 @@ export const SegmentApi = createApi({
     baseQuery: fetchBaseQuery({ baseUrl: KYC_API }),
     endpoints: (builder) => ({
       postSegment: builder.mutation({ 
-        query: ({payload,
+        query: ({
+        payload,
         //   clientCode,
         //   clientName,
         //   prepaid_brokrage,
