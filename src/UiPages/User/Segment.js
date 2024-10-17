@@ -12,7 +12,7 @@ const Segment = () => {
   const [foSegment, setFoSegment] = useState();
   const [cashSegment, setCashSegment] = useState();
   const [currencySegment, setCurrencySegment] = useState();
-  const [postClientSegment, { data, isLoading, error}] = usePostSegmentMutation();
+  const [postClientSegment, { data, isLoading, error }] = usePostSegmentMutation();
 
   // Load profile data from localStorage
   useEffect(() => {
@@ -36,21 +36,34 @@ const Segment = () => {
     e.preventDefault();
 
     const payload = {
-      clientCode,
-      clientName,
+      client_code: clientCode,
+      client_name: clientName,
       mobile_no: phoneNumber,
-      prepaid_brokrage: prePaid,
-      prepaid_brokrage_amt: prePaidAmount,
-      nse_segment: nseSegment ? 'NSE' : '',
-      bse_segment: bseSegment ? 'BSE' : '',
-      cash_segment: cashSegment ? 'Cash' : '',
-      fno_segment: foSegment ? 'FO' : '',
-      currency_segment: currencySegment ? 'Currency' : '',
+      prepaid_brokerage: prePaid,
+      prepaid_brokerage_amt: prePaidAmount ? prePaidAmount : '0',
+      nse_segment: nseSegment ? true : false,
+      bse_segment: bseSegment ? true : false,
+      cash_segment: cashSegment ? true : false,
+      fno_segment: foSegment ? true : false,
+      currency_segment: currencySegment ? true : false,
     };
     console.log("this is the  payload we are parsing -- ", payload);
 
     try {
-      const response = await postClientSegment(payload).unwrap();
+      const response = await postClientSegment(
+        {
+          client_code: clientCode,
+          client_name: clientName,
+          mobile_no: phoneNumber,
+          prepaid_brokerage: prePaid,
+          prepaid_brokerage_amt: prePaidAmount ? prePaidAmount : '0',
+          nse_segment: nseSegment ? true : false,
+          bse_segment: bseSegment ? true : false,
+          cash_segment: cashSegment ? true : false,
+          fno_segment: foSegment ? true : false,
+          currency_segment: currencySegment ? true : false,
+        }
+      ).unwrap();
       if (response.status === 'success') {
         alert('Segment added successfully!');
         console.log(response.message);

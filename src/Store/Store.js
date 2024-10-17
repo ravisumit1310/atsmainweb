@@ -31,6 +31,7 @@ import { AddNomineeApi } from '../redux/NomineeAdd';
 import freezeStatusApi from '../redux/FreezeUnfreezeStatus';
 import freezeUnfreezeApi from '../redux/FreezeUnfreeze';
 import closureApi from '../redux/Closure';
+import { SegmentApi } from '../redux/SegmentAddition';
 
 export const store = configureStore({
   reducer: {
@@ -62,7 +63,7 @@ export const store = configureStore({
     [freezeStatusApi.reducerPath]: freezeStatusApi.reducer,
     [freezeUnfreezeApi.reducerPath]: freezeUnfreezeApi.reducer,
     [closureApi.reducerPath]:  closureApi.reducer,
-
+    [SegmentApi.reducerPath]: SegmentApi.reducer,
     token: tokenReducer,
   },
   middleware: (getDefaultMiddleware) =>
@@ -96,4 +97,5 @@ export const store = configureStore({
       .concat(freezeStatusApi.middleware)
       .concat(freezeUnfreezeApi.middleware)
       .concat(closureApi.middleware)
+      .concat(SegmentApi.middleware)
 });

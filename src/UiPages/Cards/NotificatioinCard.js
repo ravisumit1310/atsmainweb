@@ -34,14 +34,15 @@ const NotificationCard = ({ message, onClose }) => {
                     top: '50%',
                     left: '50%',
                     transform: 'translate(-50%, -50%)',
-                    zIndex: 1000,
-                    width: 400, // Set a width for the card
+                    zIndex: 999,
+                    width: 700, // Set a width for the card
                     boxShadow: 3, // Increase elevation
-                    borderRadius: 2, // Optional: Add border radius for smoother edges
+                    borderRadius: 5, // Optional: Add border radius for smoother edges
+                    minHeight: 100,
                 }}
             >
                 <CardContent sx={{ position: 'relative' }}>
-                    <Typography variant="h6" align="center">
+                    <Typography variant="h5" align="center">
                         {message}
                     </Typography>
                     <IconButton

@@ -17,10 +17,8 @@ const Freeze = ({ clientCode }) => {
     console.log("Initial status data -- ", statusData);
   }, [statusData]);
 
-
-
   const confirmFreezeUnfreeze = async () => {
-    console.log("clicked --- ", isFrozen);
+    console.log("isFrozen? --- ", isFrozen);
 
     const event = isFrozen ? "UNFREEZEACCOUNT" : "FREEZEACCOUNT";
     const choice = isFrozen ? "Unfreeze" : "Freeze";
@@ -40,16 +38,17 @@ const Freeze = ({ clientCode }) => {
         setIsFrozen(!isFrozen);
         setShowModal(false);
       } else {
-        alert("Response - ",  response);
-        console.error("Error in response status:", response);
+        console.log("API Error Response: ", response);
+        alert(`${response.message}`);
         setShowModal(false);
       }
     } catch (error) {
-      alert("Response in error - ",  error);
-      console.error("Error freezing/unfreezing account:", error);
+      console.error("Error in catch block:", error);
+      alert(`Error: ${error}`);
       setShowModal(false);
     }
   };
+
 
   if (isLoading) {
     return <p>Loading...</p>;

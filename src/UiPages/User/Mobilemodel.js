@@ -11,6 +11,7 @@ import {
   useOldotpVerifyMutation,
 } from '../../redux/mobileUpdate';
 import OtpModel from './OtpModel';
+import { border, padding } from '@mui/system';
 
 const style = {
   position: 'absolute',
@@ -21,9 +22,10 @@ const style = {
   bgcolor: 'background.paper',
   border: '2px solid #000',
   boxShadow: 24,
+  padding: "10px", 
 };
 
-export default function MobileModel({ open, handleClose }) {
+export default function MobileModel({ open, handleClose, clientCode }) {
   const [checked, setChecked] = useState(false);
   const [selectedOption, setSelectedOption] = useState('');
   const [otp, setOtp] = useState('');
@@ -31,7 +33,6 @@ export default function MobileModel({ open, handleClose }) {
   const [sentOtp, setSentOtp] = useState('');
   const [generateOtp] = useMobileOtpMutation();
   const [verify] = useOldotpVerifyMutation();
-  // console.log(document.cookie);
 
   const handleOptionChange = (event) => {
     setSelectedOption(event.target.value);
@@ -71,15 +72,14 @@ export default function MobileModel({ open, handleClose }) {
       const eventType =
         selectedOption === 'mobile' ? 'SEND_OTP_MOBILE_OLD' : 'SEND_OTP_EMAIL';
       const response = await generateOtp({
-        // Pass dynamic event type
-        clientCode: 'BJ634', // Adjust clientCode if needed
+        clientCode: clientCode, 
         event: eventType,
       }).unwrap();
 
       if (response.status === 'success') {
         handleClose();
         setOtpopen(true);
-        setSentOtp(response.otp); // Store OTP to compare later
+        setSentOtp(response.otp);
         alert(response.message);
       }
     } catch (error) {
@@ -92,12 +92,12 @@ export default function MobileModel({ open, handleClose }) {
       <Modal open={open} onClose={handleClose}>
         <Box sx={style}>
           <Typography
-            sx={{ position: 'relative', left: '10px', top: '7px' }}
+            sx={{ position: 'relative', left: '10px', top: '7px' , padding:'10px'}}
             id="modal-modal-title"
             variant="h6"
           >
             Confirm Mobile Update
-          </Typography>
+          </Typography >
           <hr />
           <Box sx={{ padding: '10px' }}>
             <FormControlLabel
@@ -106,6 +106,7 @@ export default function MobileModel({ open, handleClose }) {
                   checked={checked}
                   onChange={handleCheckboxChange}
                   color="primary"
+                  sx={{ padding: '10px' }}
                 />
               }
               label={
@@ -119,9 +120,9 @@ export default function MobileModel({ open, handleClose }) {
               }
             />
           </Box>
-          <Box sx={{ padding: '10px' }}>
+          <Box sx={{ padding: '5px' }}>
             <RadioGroup value={selectedOption} onChange={handleOptionChange}>
-              <Typography>Receive OTP on</Typography>
+              <Typography sx={{ padding: '10px' }}>Receive OTP on</Typography>
               <FormControlLabel
                 value="mobile"
                 control={<Radio color="primary" />}
@@ -135,7 +136,7 @@ export default function MobileModel({ open, handleClose }) {
             </RadioGroup>
           </Box>
           <hr />
-          <Button variant="contained" color="primary" onClick={sendOtp}>
+          <Button variant="contained" color="primary" padding="10px" margin="10px" onClick={sendOtp}>
             Send OTP
           </Button>
         </Box>

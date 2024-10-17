@@ -9,11 +9,11 @@ export const freezeUnfreezeApi = createApi({
   tagTypes: ['FreezeUnfreeze'],
   endpoints: (builder) => ({
     freezeUnfreeze: builder.mutation({
-      query: ({ freezeunfreeze, clientCode, choice }) => ({
+      query: ({ event, clientCode, choice }) => ({
         method: 'POST',
-        url: 'post-account-freeze-or-unfreeze',
+        url: 'freeze-or-unfreeze',
         body: {
-          event: freezeunfreeze,
+          event,
           clientCode,
           choice,
         },

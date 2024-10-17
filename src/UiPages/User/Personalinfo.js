@@ -145,104 +145,11 @@ useEffect(() => {
             <p style={{ fontSize: '15px' }}>{Profile?.demat_id || 'N/A'}</p>
           </Box>
         </Grid>
-        <MobileModel open={open} handleClose={handleClose} />
-        <EmailModel open={emailOpen} handleClose={handleEmailCLose} />
+        <MobileModel open={open} handleClose={handleClose} clientCode = {Profile?.client_code}/>
+        <EmailModel open={emailOpen} handleClose={handleEmailCLose} clientCode = {Profile?.client_code}/>
       </Grid>
     </div>
   );
 };
 
 export default Personalinfo;
-
-
-// const Personalinfo = () => {
- 
-//   const phoneNumber = localStorage.getItem('phoneNumber');
-//   const clientCode = localStorage.getItem('clientCode');
-//   console.log('Here is the client code-- ',clientCode);
-//   console.log("Here is the phone number we are parsing --- ",phoneNumber);
-
-//   const { data: personalData, error, isLoading } = usePersonalDataQuery(phoneNumber, { skip: !phoneNumber });
-
-//   const [open, setOpen] = useState(false);
-//   const [emailOpen, setEmailOpen] = useState(false);
-  
-//   const handleOpen = () => setOpen(true);
-//   const handleEmailOpen = () => setEmailOpen(true);
-//   const handleEmailCLose = () => setEmailOpen(false);
-//   const handleClose = () => setOpen(false);
-
-//   if (isLoading) {
-//     return <p>Loading personal data...</p>;
-//   }
-
-//   if (error) {
-//     return <p>Error loading personal data...</p>;
-//   }
-
-//   // Replace profile data with the personal data
-//   const Profile = personalData?.data;
-//   console.log("Personal data we are getting -- ", Profile);
-
-//   return (
-//     <div style={{ position: 'relative', left: '10px' }}>
-//       <Grid container>
-//         <Grid item xs={12} md={3}>
-//           <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-//             <h6>Full Name</h6>
-//             <p>{Profile?.fullName || 'N/A'}</p> {/* Use the appropriate field from personalData */}
-//           </Box>
-//         </Grid>
-//         <Grid item xs={12} md={3}>
-//           <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-//             <h6>Mobile No</h6>
-//             <p>
-//               {Profile?.mobile || 'N/A'} {/* Replace with the appropriate field */}
-//               <IconButton onClick={handleOpen}>
-//                 <ModeEditIcon sx={{ fontSize: '20px' }} />
-//               </IconButton>{' '}
-//             </p>
-//           </Box>
-//         </Grid>
-//         <Grid item xs={12} md={3}>
-//           <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-//             <h6>Email</h6>
-//             <p>
-//               {Profile?.email || 'N/A'} {/* Replace with the appropriate field */}
-//               <IconButton onClick={handleEmailOpen}>
-//                 <ModeEditIcon sx={{ fontSize: '20px' }} />
-//               </IconButton>{' '}
-//             </p>
-//           </Box>
-//         </Grid>
-//         <Grid item xs={12} md={3}>
-//           <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-//             <h6>Joined Date</h6>
-//             <p>{Profile?.joinedDate || 'No Data'}</p> {/* Replace with the appropriate field */}
-//           </Box>
-//         </Grid>
-//         <Grid item xs={12} md={3}>
-//           <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-//             <h6>Pan Number</h6>
-//             <p>{Profile?.panNumber || 'N/A'}</p> {/* Replace with the appropriate field */}
-//           </Box>
-//         </Grid>
-//         <Grid item xs={12} md={3}>
-//           <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-//             <h6>Status</h6>
-//             <p>{Profile?.status || 'N/A'}</p> {/* Replace with the appropriate field */}
-//           </Box>
-//         </Grid>
-//         <Grid item xs={12} md={3}>
-//           <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-//             <h6>Demat id</h6>
-//             <p>{Profile?.dematId || 'N/A'}</p> {/* Replace with the appropriate field */}
-//           </Box>
-//         </Grid>
-
-//         <MobileModel open={open} handleClose={handleClose} />
-//         <EmailModel open={emailOpen} handleClose={handleEmailCLose} />
-//       </Grid>
-//     </div>
-//   );
-// };

@@ -41,7 +41,6 @@ function App() {
     setSelectedIncome(event.target.value);
   };
 
-
   //console.log('hi profile-', localProfile);
   console.log('clientCode -', clientCode);
   console.log('email -', email);
@@ -51,22 +50,28 @@ function App() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     console.log("Selected Income Range:", selectedIncome);
+  
+    try {
+      const response = await postClientIncome({
+        rangeVal: selectedIncome,
+        clientCode: clientCode,
+        emailid: email,
+      }).unwrap(); 
 
-    // Call the mutation with the data
-    await postClientIncome({
-      rangeVal: selectedIncome,
-      clientCode: clientCode,
-      emailid: email
-    });
-
-    if (data) {
-      setShowNotification(true);
-      setNotificationMessage(data.message || "Something happened!");
-    } else if (error) {
-      setShowNotification(true);
-      setNotificationMessage("An error occurred: " + error.message);
+      if (response && response.message) {
+        console.log("This is the data in income field -- ", response.message);
+        setNotificationMessage(response.message); 
+      } else {
+        setNotificationMessage("Something happened but no message was provided.");
+      }
+    } catch (error) {
+      console.error("Error during postClientIncome:", error);
+      setNotificationMessage("An error occurred: " + (error.message || "Unknown error"));
+    } finally {
+      setShowNotification(true); 
     }
   };
+  
 
   if (isLoading) {
     return <div>Loading...</div>;
@@ -91,7 +96,7 @@ function App() {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        minHeight: '100vh',
+        minHeight: '50vh',
         backgroundColor: 'white',
       }}
     >

@@ -16,7 +16,7 @@ import Cookies from 'js-cookie';
 export const emailApi = createApi({
   reducerPath: 'emailApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: BASE_URL,
+    baseUrl: 'https://adityatrading.in',
     prepareHeaders: (headers) => {
       // If CSRF token is found, include it in the headers
       // if (csrfToken) {

@@ -13,6 +13,7 @@ import {
 import OtpModel from './OtpModel';
 import EmailOtpmodel from './EmailOtpmodel';
 import { useEmailOtpMutation } from '../../redux/emailUpdate';
+import { padding } from '@mui/system';
 
 const style = {
   position: 'absolute',
@@ -23,9 +24,10 @@ const style = {
   bgcolor: 'background.paper',
   border: '2px solid #000',
   boxShadow: 24,
+  padding: "10px",
 };
 
-export default function EmailModel({ open, handleClose }) {
+export default function EmailModel({ open, handleClose ,clientCode}) {
   const [checked, setChecked] = useState(false);
   const [selectedOption, setSelectedOption] = useState('');
   const [otp, setOtp] = useState('');
@@ -74,14 +76,14 @@ export default function EmailModel({ open, handleClose }) {
         selectedOption === 'mobile' ? 'SEND_OTP_MOBILE_OLD' : 'SEND_OTP_EMAIL';
       const response = await generateOtp({
         // Pass dynamic event type
-        clientCode: 'BJ634', // Adjust clientCode if needed
+        clientCode: clientCode, // Adjust clientCode if needed
         event: eventType,
       }).unwrap();
 
       if (response.status === 'success') {
         handleClose();
         setOtpopen(true);
-        setSentOtp(response.otp); // Store OTP to compare later
+        setSentOtp(response.otp);
         alert(response.message);
       }
     } catch (error) {
