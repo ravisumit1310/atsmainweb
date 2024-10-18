@@ -1,11 +1,11 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { BASE_URL } from './baseurl';
+import { BASE_URL, SERVER_URL } from './baseurl';
 import { PORTFOLIO_API } from '../Api';
 
 export const portfolioApi = createApi({
   reducerPath: 'portfolioApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: BASE_URL,
+    baseUrl: SERVER_URL,
     prepareHeaders: (headers) => {
       headers.set('Content-Type', 'application/json');
       return headers;
@@ -14,6 +14,7 @@ export const portfolioApi = createApi({
   endpoints: (builder) => ({
     portfolio: builder.mutation({
       query: ({
+        clientCode,
         exchange,
         securityName,
         token,
@@ -34,17 +35,20 @@ export const portfolioApi = createApi({
           date,
           price,
           quantity,
-          clientCode: 'BJ634', // Hardcoded clientCode for POST (could be dynamic too)
+          clientCode: clientCode,
         },
       }),
     }),
     getportfolio: builder.query({
       query: (clientCode) => ({
         method: 'GET',
-        url: `${PORTFOLIO_API}?clientCode=${clientCode}`, // clientCode passed dynamically
+        url: `${PORTFOLIO_API}`,//?clientCode=${clientCode}`,
         headers: {
           'Content-Type': 'application/json; charset=utf-8',
         },
+        body:{
+          clientCode: clientCode
+        }
       }),
     }),
   }),

@@ -31,7 +31,7 @@ function NomineeCard({nomineesLength}) {
   const [localProfile, setLocalProfile] = useState(null);
   const [profileToken,setProfileToken] = useState();
   const [getToken] = useGetTokenMutation();
-  const [postNomineeData, { data, isLoading, error }] = usePostNomineeMutation();
+  //const [postNomineeData, { data, isLoading, error }] = usePostNomineeMutation();
 
 
   useEffect(() => {
@@ -98,14 +98,14 @@ function NomineeCard({nomineesLength}) {
     };
     console.log("Nominee Details Submitted:", nomineeDetails);
     try {
-      const response = await postNomineeData(nomineeDetails, profileToken, type).unwrap();
-      if (response.status === 'success') {
-        alert('Nomniee added successfully!');
-        console.log("Response we are getting -- ", response.message);
-      } else {
-        alert(response.message);
-        console.log(response.message);
-      }
+      //const response = await postNomineeData(nomineeDetails, profileToken, type).unwrap();
+      // if (response.status === 'success') {
+      //   alert('Nomniee added successfully!');
+      //   console.log("Response we are getting -- ", response.message);
+      // } else {
+      //   alert(response.message);
+      //   console.log(response.message);
+      // }
     } catch (error) {
       console.error('Failed to add segment:', error);
       alert('Failed to add segment, please try again.');

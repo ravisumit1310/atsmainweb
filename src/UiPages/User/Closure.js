@@ -1,23 +1,116 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useState } from 'react';
 import { useAccountClosureMutation } from '../../redux/Closure';
+import CryptoJS from 'crypto-js';
 
-const Closure = ({mobileNumber}) => {
+// const encryptMobileNumber = (plainText) => {
+//   const key = CryptoJS.enc.Base64.parse("AbpJFT-1sQro5Ibc_REHSDHDWpjomjbtON1K4rE71RI=");//("AbpJFT-1sQro5Ibc_REHSDHDWpjomjbtON1K4rE71RI="); 
+//   const encrypted = CryptoJS.AES.encrypt(plainText, key, {
+//     mode: CryptoJS.mode.ECB,
+//     padding: CryptoJS.pad.Pkcs7
+//   }).toString();
+
+//   return encrypted;
+// };
+
+const base64ToArrayBuffer = (base64) => {
+  base64 = base64.replace(/-/g, '+').replace(/_/g, '/');
+
+  while (base64.length % 4 !== 0) {
+    base64 += '=';
+  }
+
+  const binaryString = atob(base64);
+  const len = binaryString.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) {
+    bytes[i] = binaryString.charCodeAt(i);
+  }
+  return bytes.buffer;
+};
+
+// Encrypt using WebCrypto's AES-GCM
+const encryptMobileNumber = async (plainText) => {
+  const base64Key = "AbpJFT-1sQro5Ibc_REHSDHDWpjomjbtON1K4rE71RI=";
+  const keyData = base64ToArrayBuffer(base64Key);
+
+  // Import the key for AES-GCM encryption
+  const cryptoKey = await window.crypto.subtle.importKey(
+    "raw",
+    keyData,
+    { name: "AES-GCM" },
+    false,
+    ["encrypt"]
+  );
+
+  const iv = window.crypto.getRandomValues(new Uint8Array(12));
+
+  // Encrypt the plaintext
+  const encoder = new TextEncoder();
+  const encrypted = await window.crypto.subtle.encrypt(
+    {
+      name: "AES-GCM",
+      iv: iv
+    },
+    cryptoKey,
+    encoder.encode(plainText)
+  );
+
+  // Convert the encrypted result and IV to a base64 string
+  const encryptedArray = new Uint8Array(encrypted);
+  const ivAndCiphertext = new Uint8Array(iv.length + encryptedArray.length);
+  ivAndCiphertext.set(iv);
+  ivAndCiphertext.set(encryptedArray, iv.length);
+
+  return btoa(String.fromCharCode(...ivAndCiphertext));
+};
+
+const Closure = ({ mobileNumber }) => {
   const [remarks, setRemarks] = useState('');
   const [accountClosure] = useAccountClosureMutation();
 
-  console.log("mobile no in the closure page -- ",mobileNumber);
+  const [encryptedMobileNumber, setEncryptedMobileNumber] = useState('');
+
+  useEffect(() => {
+    const encryptNumber = async () => {
+      const encrypted = await encryptMobileNumber(mobileNumber.toString());
+      setEncryptedMobileNumber(encrypted);
+    };
+    encryptNumber();
+  }, [mobileNumber]);
+
+  //const encryptedMobileNumber = encryptMobileNumber(mobileNumber);
+  //const encryptedMobileNumber = encryptMobileNumber(mobileNumber.toString());
+
+  console.log("mobile no in the closure page -- ", mobileNumber);
 
   const handleSubmit = async () => {
-    try {
-      const response = await accountClosure({ remarks, mobileNumber });
-      console.log('Response:', response);
-      console.log('body we are sending --- ',  { remarks, mobileNumber });
+    console.log("Remarks:", remarks);
+    console.log("Encrypted Mobile Number:", encryptedMobileNumber);
 
-    } catch (error) {
-      console.error('Error closing account:', error);
+    try {
+      const result = await accountClosure({  remarks, mobileNumber: encryptedMobileNumber });
+      if (result.data === "success") {
+        window.location.href = result.data.redirectUrl;
+      } else {
+        console.log("Result data we got while closing - ", result);
+        console.error(result.data.message || "An error occurred");
+      }
+    } catch (err) {
+      console.error('An error occurred:', err);
     }
   };
+
+  // const handleSubmit = async () => {
+  //   try {
+  //     const response = await accountClosure({ remarks });
+  //     console.log('Response:', response);
+  //     console.log('body we are sending --- ', { remarks, encryptedMobileNumber });
+
+  //   } catch (error) {
+  //     console.error('Error closing account:', error);
+  //   }
+  // };
 
   return (
     <div
@@ -105,7 +198,7 @@ const Closure = ({mobileNumber}) => {
           borderRadius: '0.375rem',
           cursor: 'pointer',
         }}
-        onClick={handleSubmit} 
+        onClick={handleSubmit}
       >
         Deactivate
       </button>

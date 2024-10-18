@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import LandingPage from '../LandingPage';
 import { Button, Grid } from '@mui/material';
 import FooterContent from '../Footer/FooterContent';
@@ -9,9 +9,25 @@ import PortFolioModal from './PortFolioModel';
 import { useGetportfolioQuery } from '../redux/portfolio';
 const CreatePortFolio = () => {
   const [open, setOpen] = useState(false);
-  const [clientCode, setClientCode] = useState('BJ634');
+  const [clientCode, setClientCode] = useState('');
+
+  useEffect(() => {
+    var storedData = JSON.parse(localStorage.getItem('verifiedData'));
+    if (storedData && storedData.data) {
+      setClientCode(storedData.data);
+      //setPhoneNumber(storedData.Phone_Number);
+      // console.log("XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX");
+      // console.log("=================================== storedData ====================================");
+      // console.log(storedData);
+    }
+    // console.log("here is the datas", storedData.session);
+    console.log("stored data - ", storedData);
+  }, [clientCode]);
+
+  //console.log(clientCode);
   const { data: sin } = useGetportfolioQuery(clientCode);
-  console.log(sin);
+
+  console.log("The data we are getting ---> ",sin);
   const handleModel = () => {
     setOpen(!open);
   };

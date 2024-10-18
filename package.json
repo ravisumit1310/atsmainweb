@@ -21,6 +21,7 @@
     "axios": "^1.7.7",
     "classnames": "^2.5.1",
     "countries-and-timezones": "^3.6.0",
+    "crypto-js": "^4.2.0",
     "date-fns": "^3.6.0",
     "dayjs": "^1.11.13",
     "highcharts": "^11.4.6",

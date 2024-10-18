@@ -65,7 +65,7 @@ const UserProfile = () => {
       case 'FATCA':
         return <FATCA />;
       case 'Nominee':
-        return <Nominee />;
+        return <Nominee mobileNumber={phonenumber}/>;
       case 'PledgeUnpledge':
         return <Pledgeunpludge />;
       case 'Segment':

@@ -49,7 +49,6 @@ const Freeze = ({ clientCode }) => {
     }
   };
 
-
   if (isLoading) {
     return <p>Loading...</p>;
   }
