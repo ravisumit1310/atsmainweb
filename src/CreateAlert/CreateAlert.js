@@ -39,7 +39,7 @@ const CreateAlert = () => {
       const alertData = {
         ticker_code: selectedTickerCode.ticker_code,
         tokenID: selectedTickerCode.tokenID,
-        segment: selectedTickerCode.BSECM ?? "", 
+        segment: selectedTickerCode.BSECM ?? "",
         exchange: selectedTickerCode.exchange,
         type: alerTypeSelect,
         value: valueField,
@@ -48,7 +48,19 @@ const CreateAlert = () => {
       };
 
       console.log(alertData);
-      await createAlertConnect(alertData);
+      await createAlertConnect(
+        //alertData,
+        {
+          ticker_code:selectedTickerCode.ticker_code,
+          tokenID:selectedTickerCode.tokenID,
+          segment:selectedTickerCode.BSECM ?? "",
+          exchange:selectedTickerCode.exchange,
+          type: alerTypeSelect,
+          value: valueField,
+          frequency:frequencySelect,
+          triggerName: triggerName,
+        }
+      );
       setErrorMessage("");
     } else {
       console.log("Please fill out all fields");

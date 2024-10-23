@@ -1,19 +1,40 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { CREATE_ALERT, UPCOMING_API } from '.././Api';
-import { SERVER_URL } from './baseurl';
+import { LOCAL_URL, SERVER_URL } from './baseurl';
 
 export const CreateAlertConnect = createApi({
   reducerPath: 'alertCreationApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://newwebsitetest.adityatrading.in',//SERVER_URL,
+    baseUrl: SERVER_URL,//'https://newwebsitetest.adityatrading.in',//LOCAL_URL,
   }),
   tagTypes: ['Create Alert'],
   endpoints: (builder) => ({
     createAlert: builder.mutation({
-      query: (alertData) => ({
-        url: '/api/create-alert/',
+      query: (
+        //alertData,
+        {
+          ticker_code,
+          tokenID,
+          segment,
+          exchange,
+          type,
+          value,
+          frequency,
+          triggerName,
+        }
+      ) => ({
+        url: 'api/create-alert/',
         method: 'POST',
-        body: alertData,
+        body: {
+          ticker_code,
+          tokenID,
+          segment,
+          exchange,
+          type,
+          value,
+          frequency,
+          triggerName,
+        },
         headers: {
           'Content-Type': 'application/json; charset=utf-8',
         },

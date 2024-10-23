@@ -3,115 +3,110 @@ import { useState } from 'react';
 import { useAccountClosureMutation } from '../../redux/Closure';
 import CryptoJS from 'crypto-js';
 
-// const encryptMobileNumber = (plainText) => {
-//   const key = CryptoJS.enc.Base64.parse("AbpJFT-1sQro5Ibc_REHSDHDWpjomjbtON1K4rE71RI=");//("AbpJFT-1sQro5Ibc_REHSDHDWpjomjbtON1K4rE71RI="); 
-//   const encrypted = CryptoJS.AES.encrypt(plainText, key, {
-//     mode: CryptoJS.mode.ECB,
-//     padding: CryptoJS.pad.Pkcs7
-//   }).toString();
 
-//   return encrypted;
+// const encryptMobileNumber = (plainText) => {
+//   const key = CryptoJS.enc.Base64.parse("AbpJFT-1sQro5Ibc_REHSDHDWpjomjbtON1K4rE71RI=");
+//   const iv = CryptoJS.lib.WordArray.random(16);
+
+//   const encrypted = CryptoJS.AES.encrypt(plainText, key, {
+//     iv: iv,
+//     mode: CryptoJS.mode.CBC,
+//     padding: CryptoJS.pad.Pkcs7,
+//   });
+
+//   return {
+//     iv: iv.toString(CryptoJS.enc.Base64),
+//     encryptedData: encrypted.toString(),
+//   };
 // };
 
-const base64ToArrayBuffer = (base64) => {
-  base64 = base64.replace(/-/g, '+').replace(/_/g, '/');
+//Helper function to perform Base64 encoding
 
-  while (base64.length % 4 !== 0) {
-    base64 += '=';
-  }
-
-  const binaryString = atob(base64);
-  const len = binaryString.length;
-  const bytes = new Uint8Array(len);
-  for (let i = 0; i < len; i++) {
-    bytes[i] = binaryString.charCodeAt(i);
-  }
-  return bytes.buffer;
+const base64Encode = (str) => {
+  return btoa(str);
 };
 
-// Encrypt using WebCrypto's AES-GCM
-const encryptMobileNumber = async (plainText) => {
-  const base64Key = "AbpJFT-1sQro5Ibc_REHSDHDWpjomjbtON1K4rE71RI=";
-  const keyData = base64ToArrayBuffer(base64Key);
+const base64Decode = (str) => {
+  return atob(str);
+};
 
-  // Import the key for AES-GCM encryption
-  const cryptoKey = await window.crypto.subtle.importKey(
-    "raw",
-    keyData,
-    { name: "AES-GCM" },
-    false,
-    ["encrypt"]
-  );
+const encryptMobileNumber = (mobileNumber, key) => {
+  const encodedNumber = base64Encode(mobileNumber);
+  return `${encodedNumber}.${base64Encode(key)}`;
+};
 
-  const iv = window.crypto.getRandomValues(new Uint8Array(12));
-
-  // Encrypt the plaintext
-  const encoder = new TextEncoder();
-  const encrypted = await window.crypto.subtle.encrypt(
-    {
-      name: "AES-GCM",
-      iv: iv
-    },
-    cryptoKey,
-    encoder.encode(plainText)
-  );
-
-  // Convert the encrypted result and IV to a base64 string
-  const encryptedArray = new Uint8Array(encrypted);
-  const ivAndCiphertext = new Uint8Array(iv.length + encryptedArray.length);
-  ivAndCiphertext.set(iv);
-  ivAndCiphertext.set(encryptedArray, iv.length);
-
-  return btoa(String.fromCharCode(...ivAndCiphertext));
+const decryptMobileNumber = (encryptedData, key) => {
+  const [encodedNumber, encodedKey] = encryptedData.split('.');
+  if (base64Decode(encodedKey) !== key) {
+    throw new Error('Invalid key for decryption');
+  }
+  return base64Decode(encodedNumber);
 };
 
 const Closure = ({ mobileNumber }) => {
   const [remarks, setRemarks] = useState('');
   const [accountClosure] = useAccountClosureMutation();
-
   const [encryptedMobileNumber, setEncryptedMobileNumber] = useState('');
+  const [decryptedMobileNumber, setDecryptedMobileNumber] = useState('');
+
+  const key = "AbpJFT-1sQro5Ibc_REHSDHDWpjomjbtON1K4rE71RI=";
 
   useEffect(() => {
     const encryptNumber = async () => {
-      const encrypted = await encryptMobileNumber(mobileNumber.toString());
+      const mobileNumberStr = mobileNumber.toString(); 
+      const encrypted = encryptMobileNumber(mobileNumberStr, key);
       setEncryptedMobileNumber(encrypted);
+      
+      // Decrypting to check if it's working
+      const decrypted = decryptMobileNumber(encrypted, key);
+      setDecryptedMobileNumber(decrypted);
     };
     encryptNumber();
   }, [mobileNumber]);
 
-  //const encryptedMobileNumber = encryptMobileNumber(mobileNumber);
-  //const encryptedMobileNumber = encryptMobileNumber(mobileNumber.toString());
+  // useEffect(() => {
+  //   const encryptNumber = async () => {
+  //     const mobileNumberStr = mobileNumber.toString(); 
+  //     const encrypted = await encryptMobileNumber(mobileNumberStr);
+  //     setEncryptedMobileNumber(encrypted);
+  //   };
+  //   encryptNumber();
+  // }, [mobileNumber]);
+
+  // useEffect(() => {
+  //   const encryptNumber = async () => {
+  //     const mobileNumberStr = mobileNumber.toString(); 
+  //     const encrypted = encryptMobileNumber(mobileNumberStr, key);
+  //     setEncryptedMobileNumber(encrypted);
+  //   };
+  //   encryptNumber();
+  // }, [mobileNumber]);
 
   console.log("mobile no in the closure page -- ", mobileNumber);
 
   const handleSubmit = async () => {
     console.log("Remarks:", remarks);
     console.log("Encrypted Mobile Number:", encryptedMobileNumber);
-
+    console.log("Decrypted Mobile Number:", decryptedMobileNumber);
+    
     try {
-      const result = await accountClosure({  remarks, mobileNumber: encryptedMobileNumber });
-      if (result.data === "success") {
-        window.location.href = result.data.redirectUrl;
+      const result = await accountClosure({
+        remarks,
+        mobileNumber: encryptedMobileNumber, 
+      });
+      
+      if (result.status === "success") {
+        console.log("We are getting success ... ");
+        //window.location.href = result.data.redirectUrl;
       } else {
         console.log("Result data we got while closing - ", result);
-        console.error(result.data.message || "An error occurred");
+        console.error(result.message || "An error occurred");
       }
     } catch (err) {
       console.error('An error occurred:', err);
     }
   };
-
-  // const handleSubmit = async () => {
-  //   try {
-  //     const response = await accountClosure({ remarks });
-  //     console.log('Response:', response);
-  //     console.log('body we are sending --- ', { remarks, encryptedMobileNumber });
-
-  //   } catch (error) {
-  //     console.error('Error closing account:', error);
-  //   }
-  // };
-
+  
   return (
     <div
       style={{

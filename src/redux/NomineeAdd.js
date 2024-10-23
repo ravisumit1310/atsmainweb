@@ -4,7 +4,7 @@ import { ADD_NOMINEE } from '../Api';
 
 export const AddNomineeApi = createApi({
     reducerPath: 'AddNomineeApi',
-    baseQuery: fetchBaseQuery({ baseUrl: KYC_API }),//"https://kyc.adityatrading.in/api/getNominee?phoneNumber={}"
+    baseQuery: fetchBaseQuery({ baseUrl: KYC_API }), //"https://kyc.adityatrading.in/api/getNominee?phoneNumber={}"
     endpoints: (builder) => ({
         getNominee: builder.query({
             query: ({phoneNumber}) => ({

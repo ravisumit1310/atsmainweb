@@ -18,7 +18,6 @@ import { useGetStocksQuery } from './redux/indexStocks';
 import StockViewer from './Test';
 import Currency from './Currency/Currency';
 import LinearIndeterminate from './Assets/Load';
-import { textAlign } from '@mui/system';
 
 const Grids = () => {
   const [alignment, setAlignment] = React.useState('Stocks');

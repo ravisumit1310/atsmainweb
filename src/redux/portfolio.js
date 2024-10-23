@@ -41,13 +41,13 @@ export const portfolioApi = createApi({
     }),
     getportfolio: builder.query({
       query: (clientCode) => ({
-        method: 'GET',
-        url: `${PORTFOLIO_API}`,//?clientCode=${clientCode}`,
-        headers: {
-          'Content-Type': 'application/json; charset=utf-8',
-        },
-        body:{
-          clientCode: clientCode
+        method: 'POST',
+        url: PORTFOLIO_API,
+        // headers: {
+        //   'Content-Type': 'application/json; charset=utf-8',
+        // },
+        body: {
+          clientCode,
         }
       }),
     }),
