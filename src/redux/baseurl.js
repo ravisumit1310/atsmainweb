@@ -1,5 +1,5 @@
 export const BASE_URL = 'http://server.adityatrading.in';
-export const SERVER_URL = 'https://adityatrading.in'; //'http://127.0.0.1:8000/';
+export const SERVER_URL =  'https://adityatrading.in'; //''http://127.0.0.1:8000/';';
 export const NEWS_URL = 'https://neuronsoft.in/stocks/api/cms/get-news/';
 export const SEARCH_URL = 'https://neuronsoft.in/api/cm_ticker_search/';
 export const CHART_API = 'https://neuronsoft.in/stocks/api/ticker_price_data/';

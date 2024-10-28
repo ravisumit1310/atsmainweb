@@ -5,7 +5,7 @@ import { LOCAL_URL, SERVER_URL } from './baseurl';
 export const CreateAlertConnect = createApi({
   reducerPath: 'alertCreationApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: SERVER_URL,//'https://newwebsitetest.adityatrading.in',//LOCAL_URL,
+    baseUrl: SERVER_URL, //LOCAL_URL,
   }),
   tagTypes: ['Create Alert'],
   endpoints: (builder) => ({
@@ -13,27 +13,27 @@ export const CreateAlertConnect = createApi({
       query: (
         //alertData,
         {
+          exchange,
+          frequency,
+          segment,
           ticker_code,
           tokenID,
-          segment,
-          exchange,
+          triggerName,
           type,
           value,
-          frequency,
-          triggerName,
         }
       ) => ({
         url: 'api/create-alert/',
         method: 'POST',
         body: {
+          exchange,
+          frequency,
+          segment,
           ticker_code,
           tokenID,
-          segment,
-          exchange,
+          triggerName,
           type,
           value,
-          frequency,
-          triggerName,
         },
         headers: {
           'Content-Type': 'application/json; charset=utf-8',

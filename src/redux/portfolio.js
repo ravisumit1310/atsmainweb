@@ -1,20 +1,18 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { BASE_URL, SERVER_URL } from './baseurl';
+import { SERVER_URL } from './baseurl';
 import { PORTFOLIO_API } from '../Api';
+import Cookies from 'js-cookie';
+
 
 export const portfolioApi = createApi({
   reducerPath: 'portfolioApi',
   baseQuery: fetchBaseQuery({
     baseUrl: SERVER_URL,
-    prepareHeaders: (headers) => {
-      headers.set('Content-Type', 'application/json');
-      return headers;
-    },
   }),
+  tagTypes: ['Portfolio'],
   endpoints: (builder) => ({
     portfolio: builder.mutation({
       query: ({
-        clientCode,
         exchange,
         securityName,
         token,
@@ -23,32 +21,35 @@ export const portfolioApi = createApi({
         date,
         price,
         quantity,
+        action,
+        // clientCode
       }) => ({
         method: 'POST',
-        url: PORTFOLIO_API,
+        url: PORTFOLIO_API, // '/portfolioOperation/'
+        headers:{
+          'Content-Type': 'application/json; charset=utf-8',
+        },
         body: {
-          exchange,
+          // clientCode,
           securityName,
-          token,
           segment,
+          token,
+          exchange,
           type,
           date,
           price,
           quantity,
-          clientCode: clientCode,
+          action,
         },
       }),
     }),
     getportfolio: builder.query({
-      query: (clientCode) => ({
-        method: 'POST',
+      query: () => ({
+        method: 'GET',
         url: PORTFOLIO_API,
         // headers: {
         //   'Content-Type': 'application/json; charset=utf-8',
         // },
-        body: {
-          clientCode,
-        }
       }),
     }),
   }),

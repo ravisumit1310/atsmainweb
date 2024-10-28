@@ -63,7 +63,6 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
 
 export default function SearchBox() {
   const location = useLocation();
-
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [inputValue, setInputValue] = React.useState('');

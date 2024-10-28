@@ -18,6 +18,13 @@ import Contract from './Contract';
 import Annual from './Annual';
 import Freeze from './Freeze';
 import { useUserprofileQuery } from '../../redux/Userprofile';
+import Cookies from 'js-cookie';
+
+const getCsrfTokenFromCookie = () => {
+  const csrfToken = Cookies.get('csrftoken'); // Adjust the cookie name if needed
+  console.log('CSRF Token:', csrfToken);
+  return csrfToken || '';
+};
 
 const UserProfile = () => {
   const [clientCode, setClientCode] = useState('');
@@ -39,19 +46,21 @@ const UserProfile = () => {
     }
     // console.log("here is the datas", storedData.session);
     console.log("stored data - ", storedData);
-  }, [clientCode, phonenumber]);
+  }, [clientCode, phonenumber]);
 
+  const csrfToken = getCsrfTokenFromCookie();
+  console.log("this is the csrf token ---> ", csrfToken);
   const userInfo = useUserprofileQuery(clientCode);
   // console.log("clientCode -- ", clientCode);
   // console.log("This is the user Info --- ",userInfo);
 
-  console.log("clientcode -- ",clientCode);
-  console.log("phone_number -- ",phonenumber);
+  console.log("clientcode -- ", clientCode);
+  console.log("phone_number -- ", phonenumber);
 
   const renderComponent = () => {
     switch (selected) {
       case 'PersonalInfo':
-        return <Personalinfo/>;
+        return <Personalinfo />;
       case 'Reactivation':
         return <Reactivation />;
       case 'Broker':
@@ -59,25 +68,25 @@ const UserProfile = () => {
       case 'Bank':
         return <Bank />;
       case 'POA':
-        return <POA mobileNumber={phonenumber}/>;
+        return <POA mobileNumber={phonenumber} />;
       case 'MTF':
-        return <MTF mobileNumber={phonenumber}/>;
+        return <MTF mobileNumber={phonenumber} />;
       case 'FATCA':
         return <FATCA />;
       case 'Nominee':
-        return <Nominee mobileNumber={phonenumber} clientCode={clientCode}/>;
+        return <Nominee mobileNumber={phonenumber} clientCode={clientCode} />;
       case 'PledgeUnpledge':
         return <Pledgeunpludge />;
       case 'Segment':
         return <Segment />;
       case 'Closure':
-        return <Closure mobileNumber={phonenumber}/>;
+        return <Closure mobileNumber={phonenumber} />;
       // case 'Contract':
       //   return <Contract />;
       case 'Annual':
         return <Annual />;
       case 'freeze':
-        return <Freeze  clientCode={clientCode}/>;
+        return <Freeze clientCode={clientCode} />;
       default:
         return <Personalinfo />;
     }

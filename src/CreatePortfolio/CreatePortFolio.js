@@ -7,6 +7,7 @@ import '../CreateAlert/CreateAlert.css';
 import { useState } from 'react';
 import PortFolioModal from './PortFolioModel';
 import { useGetportfolioQuery } from '../redux/portfolio';
+
 const CreatePortFolio = () => {
   const [open, setOpen] = useState(false);
   const [clientCode, setClientCode] = useState('');
