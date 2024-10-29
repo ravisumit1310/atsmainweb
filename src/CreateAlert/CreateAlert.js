@@ -32,25 +32,13 @@ const CreateAlert = () => {
   const [modalOpen, setModalOpen] = useState(false); 
   const [selectedStock, setSelectedStock] = useState({ name: "", tokenId: "" });
 
-  // const handleStockSelect = (selectedStock) => {
-  //   console.log('Selected stock:', selectedStock);
-  //   setSelectedStock({
-  //       name: selectedStock.companyName,
-  //       tokenId: selectedStock.tokenID,
-  //   });
-  //   setModalOpen(false);
-  // };
 
   const handleStockSelect = (companyName, tokenID) => {
     console.log('Selected Stock:', companyName, tokenID);
-    if (setSelectedStock) {
-      setSelectedStock({ companyName, tokenID }); // Pass selected stock back to parent
-    }
-    //setInputValue(''); // Clear input after selection
-
-    // Ensure the modal closes
-    setModalOpen(false); // Make sure this line is reached
+    setSelectedStock(companyName, tokenID ); // Adjust property names
+    setModalOpen(false); // Close the modal after selection
 };
+
 
   const handleOpenModal = () => {
     setModalOpen(true);
@@ -165,18 +153,19 @@ const CreateAlert = () => {
             </div>
 
             {/* Form Elements */}
+            {console.log("selectedStock:", selectedStock)}
             <div className="centre-content">
               <div className="form-inline">
                 <label>Alert Me When</label>
                 <input
                   className="search"
                   type="text"
-                  placeholder="Stocks Name"
-                  value={selectedStock.name}
+                  value={selectedStock.companyName || ''} // Use the updated property name
                   onFocus={handleOpenModal} // Open modal on focus
                   readOnly // Make input read-only
                   style={{ textTransform: "uppercase" }}
                 />
+
                 <select
                   value={triggerCondition}
                   onChange={(e) => setTriggerCondition(e.target.value)}
