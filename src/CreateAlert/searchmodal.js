@@ -20,15 +20,15 @@ const style = {
     p: 6,
 };
 
-export default function AlertModal({ open, onClose, onStockSelect  }) {
-    // const handleModel = () => {
-    //     handleOpen(false);
-    // };
+export default function AlertModal({ open, handleOpen, onStockSelect  }) {
+    const handleModel = () => {
+        handleOpen(false);
+    };
 
     return (
         <Modal
             open={open}
-            onClose={onClose}
+            onClose={handleModel}
             aria-labelledby="modal-modal-title"
             aria-describedby="modal-modal-description"
         >

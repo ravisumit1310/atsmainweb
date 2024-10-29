@@ -137,7 +137,7 @@ export default function StockModal({ open, handleOpen }) {
         date,
         exchange,
         price,
-        quantity,
+        quantity: quantity.toString(),
         securityName: CompanyName,
         segment: "A",
         token: tokenID,

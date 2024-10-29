@@ -60,7 +60,7 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
     },
 }));
 
-export default function AlertSearch({ onStockSelect, handleOpen }) {
+export default function AlertSearch({ onStockSelect }) {
     const location = useLocation();
     const dispatch = useDispatch();
     const navigate = useNavigate();

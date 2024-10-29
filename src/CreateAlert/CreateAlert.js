@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import LandingPage from "../LandingPage";
 import { Button, Grid } from "@mui/material";
 import FooterContent from "../Footer/FooterContent";
@@ -29,32 +29,21 @@ const CreateAlert = () => {
   const [alertFrequency, setAlertFrequency] = useState("");
   const [alertName, setAlertName] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-  const [modalOpen, setModalOpen] = useState(false); 
+  const [modalOpen, setModalOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const [selectedStock, setSelectedStock] = useState({ name: "", tokenId: "" });
-
-  // const handleStockSelect = (selectedStock) => {
-  //   console.log('Selected stock:', selectedStock);
-  //   setSelectedStock({
-  //       name: selectedStock.companyName,
-  //       tokenId: selectedStock.tokenID,
-  //   });
-  //   setModalOpen(false);
-  // };
 
   const handleStockSelect = (companyName, tokenID) => {
     console.log('Selected Stock:', companyName, tokenID);
-    if (setSelectedStock) {
-      setSelectedStock({ companyName, tokenID }); // Pass selected stock back to parent
-    }
-    //setInputValue(''); // Clear input after selection
-
-    // Ensure the modal closes
-    setModalOpen(false); // Make sure this line is reached
-};
+    setSelectedStock(companyName, tokenID); 
+    setModalOpen(false);
+  };
 
   const handleOpenModal = () => {
     setModalOpen(true);
+    setOpen(false);
   };
+
 
   useEffect(() => {
     if (isSuccess) {
@@ -63,6 +52,7 @@ const CreateAlert = () => {
       console.log("Error creating alert:", isError);
     }
   }, [isSuccess, isError]);
+
 
   async function makeAlert() {
     console.log("makeAlert hit --");
@@ -99,7 +89,6 @@ const CreateAlert = () => {
     }
   }
 
-
   const handleCreateAlertClick = () => {
     if (!stockName || !triggerCondition || !triggerValue || !alertFrequency || !alertName) {
       setErrorMessage("Please fill out all fields.");
@@ -108,22 +97,7 @@ const CreateAlert = () => {
     makeAlert();
   };
 
-  // const handleOpenModal = () => {
-  //   setModalOpen(true); // Open modal
-  // };
 
-  const handleCloseModal = () => {
-    setModalOpen(false); // Close modal
-  };
-
-  // const handleStockSelect = (selectedStock) => {
-  //   console.log('Selected stock:', selectedStock);
-  //   // You can now access selectedStock.companyName and selectedStock.tokenID
-  //   setStockName(selectedStock.companyName);  // Update state with selected company's name
-  //   setSelectedStock({ name: selectedStock.companyName, tokenId: selectedStock.tokenID });
-  // };
-
-  
 
   return (
     <div>
@@ -165,18 +139,19 @@ const CreateAlert = () => {
             </div>
 
             {/* Form Elements */}
+            {console.log("selectedStock:", selectedStock)}
             <div className="centre-content">
               <div className="form-inline">
                 <label>Alert Me When</label>
                 <input
                   className="search"
                   type="text"
-                  placeholder="Stocks Name"
-                  value={selectedStock.name}
-                  onFocus={handleOpenModal} // Open modal on focus
-                  readOnly // Make input read-only
+                  value={selectedStock.companyName || ''}
+                  onFocus={handleOpenModal}
+                  readOnly
                   style={{ textTransform: "uppercase" }}
                 />
+
                 <select
                   value={triggerCondition}
                   onChange={(e) => setTriggerCondition(e.target.value)}
@@ -251,14 +226,6 @@ const CreateAlert = () => {
                 sx={{
                   color: "#34a853!important",
                   backgroundColor: "#d1ffdd!important",
-                  // color:
-                  //   selectedComponent === component
-                  //     ? '#ffffff!important'
-                  //     : '#34a853!important',
-                  // backgroundColor:
-                  //   selectedComponent === component
-                  //     ? '#34a853!important'
-                  //     : '#d1ffdd!important',
                   borderRadius: "50px",
                   border: "1px solid #e5f2ff!important",
                   paddingTop: "3px",
@@ -323,16 +290,6 @@ const CreateAlert = () => {
                   <Button
                     sx={{
                       color: "#34a853!important",
-
-                      // color:
-                      //   selectedComponent === component
-                      //     ? '#ffffff!important'
-                      //     : '#34a853!important',
-                      // backgroundColor:
-                      //   selectedComponent === component
-                      //     ? '#34a853!important'
-                      //     : '#d1ffdd!important',
-
                       border: "1px solid #e5f2ff!important",
                       paddingTop: "2px",
                       paddingLeft: "8px",
@@ -417,7 +374,7 @@ const CreateAlert = () => {
         </div>
       </div>
       {/* <AlertModal open={modalOpen} onClose={()=>setModalOpen(false)} onStockSelect={handleStockSelect}  /> */}
-      <AlertModal open={modalOpen} onClose={() => setModalOpen(false)} onStockSelect={handleStockSelect} />
+      <AlertModal open={modalOpen} handleOpen={handleOpenModal} onStockSelect={handleStockSelect} />
       <Grid item sx={{ top: "70px", position: "relative" }} xs={12} md={6}>
         <FooterContent />
       </Grid>

@@ -20,10 +20,10 @@ const CreatePortFolio = () => {
     console.log("stored data - ", storedData);
   }, [clientCode]);
 
-  console.log("client code in createportfolio page -- ",clientCode);
-  const { data: sin } = useGetportfolioQuery({clientCode:clientCode});
+  console.log("client code in createportfolio page -- ", clientCode);
+  const { data: sin } = useGetportfolioQuery({ clientCode: clientCode });
 
-  console.log("The data we are getting ---> ",sin);
+  console.log("The data we are getting ---> ", sin);
   const handleModel = () => {
     setOpen(!open);
   };
