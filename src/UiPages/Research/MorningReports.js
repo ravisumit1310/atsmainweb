@@ -7,9 +7,13 @@ import { Box, Grid, Typography, useMediaQuery } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { useResearchReportQuery } from '../../redux/sharemarketnews';
 import './Reports.css';
+import BorderButton from '../../Buttons/BorderButton';
 const MorningReports = () => {
   const { data: reportData } = useResearchReportQuery();
   const reports = reportData ? reportData.posts : [];
+
+  console.log('this is the  report data', reportData);
+
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -26,8 +30,9 @@ const MorningReports = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const navigate = useNavigate();
-  const handleNavigation = () => {
-    navigate('/share-market-news/details');
+  const handleNavigation = (index) => {
+    console.log("page no im on-->", index);
+    navigate('/share-market-news/details', { state: { reportIndex: index } });
   };
 
   return (
@@ -52,9 +57,9 @@ const MorningReports = () => {
           }}
         >
           <div style={{ display: 'flex' }}>
-            <GreenButton sx={{ position: 'relative', left: '-20px' }}>
+            {/* <BorderButton sx={{ position: 'relative', left: '10px' }}>
               Daily Research Report
-            </GreenButton>
+            </BorderButton> */}
           </div>
           <h6 style={{ color: 'black' }}>Daily Research Report</h6>
           <p>
@@ -120,9 +125,12 @@ const MorningReports = () => {
                     <h6 style={{ color: '#34a853' }}>
                       <a
                         style={{ color: '#34a853' }}
-                        onClick={handleNavigation}
+                        onClick={() => handleNavigation(index)}
                       >
-                        View
+                        <GreenButton sx={{ position: 'relative', left: '10px' }}>
+                          View
+                        </GreenButton>
+
                       </a>
                     </h6>
                   </div>

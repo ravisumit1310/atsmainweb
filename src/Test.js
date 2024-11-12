@@ -11,7 +11,7 @@ const StockViewer = () => {
   const fetchData = useCallback(async () => {
     try {
       const response = await fetch(
-        'https://adityatrading.in/api/get-index-stocks/',
+        'http://127.0.0.1:8000/api/get-index-stocks/',//'https://adityatrading.in/api/get-index-stocks/',
         {
           method: 'POST',
         }
@@ -43,11 +43,18 @@ const StockViewer = () => {
     ws.onmessage = (event) => {
       const data = JSON.parse(event.data);
       setWsData((prevData) => {
-        const updatedData = prevData.filter(
-          (item) => item.tokenID !== data.tokenID
+        const existingStockIndex = prevData.findIndex(
+          (item) => item.tokenID === data.tokenID
         );
-        updatedData.push(data);
-        return updatedData;
+        if (existingStockIndex !== -1) {
+          // Update existing stock data
+          const updatedData = [...prevData];
+          updatedData[existingStockIndex] = { ...updatedData[existingStockIndex], ...data };
+          return updatedData;
+        } else {
+          // Add new stock data
+          return [...prevData, data];
+        }
       });
     };
 
@@ -74,14 +81,15 @@ const StockViewer = () => {
 
   return (
     <div style={{ marginTop: '40px' }}>
-      <Grid container spacing={1} sx={{ justifyContent: 'space-between' }}>
+      <Grid container spacing={1} sx={{ justifyContent: 'center' }}>
         {combinedStocks.length > 0 ? (
           combinedStocks.map((stock, index) => (
             <Grid item xs={12} sm={6} md={4} lg={3} key={stock.tokenID}>
               <CardContent
                 sx={{
-                  width: '294px',
-                  height: '74px',
+                  width: '100%', // Allow full width for mobile screens
+                  maxWidth: '100%', // Set maxWidth for larger screens
+                  height: 'auto',
                   border: '1px solid #eeeeee',
                   borderRadius: '10px',
                   padding: '8px 12px',
@@ -146,9 +154,6 @@ const StockViewer = () => {
                       <p
                         style={{
                           fontSize: '12px',
-                          // color: stock.change.startsWith('-')
-                          //   ? '#dc3545'
-                          //   : '#34a853',
                         }}
                       >
                         <span
@@ -179,11 +184,6 @@ const StockViewer = () => {
                     </Typography>
                     <p style={{ fontSize: '12px' }}>
                       <span
-                        // style={{
-                        //   color: stock.change.startsWith('-')
-                        //     ? '#dc3545'
-                        //     : '#34a853',
-                        // }}
                         style={{
                           color: stock.Change >= 0 ? '#34a853' : '#dc3545',
                         }}
@@ -199,10 +199,12 @@ const StockViewer = () => {
             </Grid>
           ))
         ) : (
-          <LinearIndeterminate />
+          <> </>
+          // <LinearIndeterminate />
         )}
       </Grid>
     </div>
+
   );
 };
 

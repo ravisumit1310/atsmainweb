@@ -8,8 +8,10 @@ import { useGetAnalystQuery } from '../redux/Analyst';
 const Shortterm = () => {
   const navigate = useNavigate();
   const handleNavigation = (path) => {
+    console.log('Navigating to:', path);
     navigate(path);
   };
+
 
   const [socket, setSocket] = useState(null);
   const [selectedIndex, setSelectedIndex] = useState(null); // Track the selected index
@@ -91,7 +93,7 @@ const Shortterm = () => {
               }}
             >
               <div className="content">
-                <div className="content-img">
+                {/* <div className="content-img">
                   <div className="imge">
                     <img
                       src={intra.logoUrl}
@@ -103,11 +105,44 @@ const Shortterm = () => {
                     <p className="nifty">{intra.ticker_code}</p>
                     <p className="opencls">{intra.status}</p>
                   </div>
-                </div>
+                </div> */}
 
                 <div
                   className="butn"
-                  onClick={() => handleNavigation('/companypage/colpal/')}
+                  onClick={() => handleNavigation(`/companyPage/${intra.tokenID}/`)}
+                >
+                  <p
+                    style={{
+                      paddingLeft: '5px',
+                      color: '#000000',
+                      fontSize: '12px',
+                      fontWeight: '400',
+                      cursor: 'pointer',
+                      width: 'auto',
+                      display: 'flex',
+                      alignItems: 'center',
+                      marginTop: '2px',
+                      marginBottom: '2px',
+                    }}
+                  >
+                    {intra.ticker_code}
+                  </p>
+                </div>
+
+                <div
+                  style={{
+                    paddingLeft: '20px',
+                    fontSize: '12px',
+                    fontWeight: '400',
+                    cursor: 'pointer',
+                    width: 'auto',
+                    display: 'flex',
+                    alignItems: 'center',
+                    marginTop: '2px',
+                    marginBottom: '2px',
+                  }}
+                  className="butn"
+                  onClick={() => handleNavigation(`/companyPage/${intra.tokenID}/`)}
                 >
                   <p
                     style={{

@@ -48,7 +48,7 @@ const CompanyData = () => {
           token: tokenID,
         });
         ws.send(message);
-        // console.log(`Sent tokenID ${tokenID} to WebSocket.`);
+        console.log(`---------------------->>Sent tokenID ${tokenID} to WebSocket.<<--------------------------------`);
       }
     };
 

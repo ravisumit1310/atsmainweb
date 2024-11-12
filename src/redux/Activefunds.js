@@ -1,11 +1,11 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { ONGOING_API, UPCOMING_API } from '.././Api';
-import { BASE_URL, SERVER_URL } from './baseurl';
+import { SERVER_URL } from './baseurl';
 
 export const ActivefundsAPI = createApi({
   reducerPath: 'activefundsApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: SERVER_URL,
+    baseUrl: SERVER_URL,//'https://adityatrading.in',
   }),
   tagTypes: ['Active'],
   endpoints: (builder) => ({

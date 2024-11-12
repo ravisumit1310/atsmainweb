@@ -38,11 +38,13 @@ const Grids = () => {
       style={{
         top: '110px',
         display: 'flex',
+        flexDirection: 'column',
         position: 'relative',
         width: '99%',
         justifyContent: 'center',
-        alignmentBaseline: 'center',
-        textAlign:'center'
+        alignItems: 'center',
+        textAlign: 'center',
+        padding: isSmallScreen ? '0 10px' : '0 50px',
       }}
     >
       <div style={{ width: '95%', position: 'relative', marginTop: '20px' }}>
@@ -76,7 +78,7 @@ const Grids = () => {
                 },
               },
               '&:not(.Mui-selected):hover': {
-                backgroundColor: '#ffffff', 
+                backgroundColor: '#ffffff',
                 color: '#34a853',
               },
             }}
@@ -84,7 +86,7 @@ const Grids = () => {
           >
             Stocks
           </ToggleButton>
-          
+
           <ToggleButton
             sx={{
               borderRadius: '20px',
@@ -114,13 +116,17 @@ const Grids = () => {
           </ToggleButton>
         </ToggleButtonGroup>
 
-        {alignment === 'Stocks' ? (
-          <StockViewer />
-        ) : alignment === 'Currency' ? (
-          <Currency />
-        ) : (
-          <LinearIndeterminate />
-        )}
+        {/* StockViewer or Currency based on selection */}
+        <div style={{ width: '95%', position: 'relative', marginTop: '10px' }}>
+          {alignment === 'Stocks' ? (
+            <StockViewer />
+          ) : alignment === 'Currency' ? (
+            <Currency />
+          ) : (
+            <LinearIndeterminate />
+          )}
+        </div>
+
 
         <SearchBox />
 
@@ -150,12 +156,12 @@ const Grids = () => {
           <Grid item xs={12} md={12} marginY={2}>
             <Carousel />
           </Grid>
-          <Grid item xs={12} md={12} marginY={0}>
+          <Grid item xs={12} md={12} marginY={6}>
             <Footer />
           </Grid>
         </Grid>
       </div>
-    </div>
+    </div >
   );
 };
 

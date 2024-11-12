@@ -16,15 +16,15 @@ const PoliticalNews = () => {
         political.map((poltic, index) => (
           <Link
             key={index}
-            href={poltic.link || '#'} 
-            target="_blank" // Open link in a new tab
-            rel="noopener noreferrer" 
+            href={poltic.link || '#'}
+            target="_blank"
+            rel="noopener noreferrer"
             style={{
               textDecoration: 'none',
               color: 'inherit',
               display: 'block',
               cursor: 'pointer',
-            }} 
+            }}
           >
             <div className="shadowbox">
               <div>

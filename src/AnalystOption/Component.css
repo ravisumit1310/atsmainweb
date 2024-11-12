@@ -1,11 +1,12 @@
 /* App.css or Politicalnews.css */
 .news-item {
+  width: 100%;
   display: flex;
-  justify-content: space-between;
+  justify-content: space-around;
   flex-wrap: wrap;
   align-items: center;
-  padding-left: 20px;
-  padding-right: 20px;
+  padding-left: 25px;
+  padding-right: 25px;
 }
 .tdsint tr td p {
   font-weight: 500;
@@ -284,6 +285,6 @@
   }
   .rednumber {
     position: relative;
-    top: 13px;
+    top: 12px;
   }
 }

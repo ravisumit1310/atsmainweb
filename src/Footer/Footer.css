@@ -103,10 +103,31 @@ ul .hover-para p:hover {
   margin-top: 0px;
   margin-bottom: 16px;
 }
+/* .para {
+  color: #777d74;
+  font-size: 14px;
+} */
+
 .para {
   color: #777d74;
   font-size: 14px;
+  margin-top: 10px; /* Default margin for desktop */
+  font-size: 14px; /* Adjust the font size if needed */
 }
+
+/* For mobile view (adjust the breakpoint as needed) */
+@media (max-width: 768px) {
+  .para {
+    margin-top: 50px; /* Add extra margin on mobile to avoid overlap */
+    margin-bottom: 0px; /* Ensure space from the bottom */
+    line-height: 1.5; /* Adjust line height for better readability */
+  }
+
+  .rowfoot .last ul li {
+    margin-bottom: 0px; /* Adds spacing between the list items */
+  }
+}
+
 .para svg {
   color: #777d74;
   position: relative;

@@ -91,7 +91,7 @@ const Longterm = () => {
               }}
             >
               <div className="content">
-                <div className="content-img">
+                {/* <div className="content-img">
                   <div className="imge">
                     <img
                       src={intra.logoUrl}
@@ -103,9 +103,42 @@ const Longterm = () => {
                     <p className="nifty">{intra.ticker_code}</p>
                     <p className="opencls">{intra.status}</p>
                   </div>
-                </div>
+                </div> */}
 
                 <div
+                
+                  className="butn"
+                  onClick={() => handleNavigation(`/companyPage/${intra.tokenID}/`)}
+                >
+                  <p
+                    style={{
+                      paddingLeft: '15px',
+                      color: '#000000',
+                      fontSize: '12px',
+                      fontWeight: '400',
+                      cursor: 'pointer',
+                      width: 'auto',
+                      display: 'flex',
+                      alignItems: 'center',
+                      marginTop: '2px',
+                      marginBottom: '2px',
+                    }}
+                  >
+                    {intra.ticker_code}
+                  </p>
+                </div>
+                <div
+                style={{
+                  paddingLeft: '35px',
+                  fontSize: '12px',
+                  fontWeight: '400',
+                  cursor: 'pointer',
+                  width: 'auto',
+                  display: 'flex',
+                  alignItems: 'center',
+                  marginTop: '2px',
+                  marginBottom: '2px',
+                }}
                   className="butn"
                   onClick={() => handleNavigation('/companypage/colpal/')}
                 >

@@ -21,9 +21,10 @@ import { useUserprofileQuery } from '../../redux/Userprofile';
 import Cookies from 'js-cookie';
 
 const getCsrfTokenFromCookie = () => {
-  const csrfToken = Cookies.get('csrftoken'); // Adjust the cookie name if needed
+  const csrfToken = Cookies.get('csrftoken');
+  //console.log("This is cookie -> ", Cookies)
   console.log('CSRF Token:', csrfToken);
-  return csrfToken || '';
+  return csrfToken || 'NO CSRF TOKEN FOUND';
 };
 
 const UserProfile = () => {
@@ -40,7 +41,6 @@ const UserProfile = () => {
     if (storedData && storedData.data) {
       setClientCode(storedData.data);
       setPhoneNumber(storedData.Phone_Number);
-      console.log("XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX");
       console.log("=================================== storedData ====================================");
       console.log(storedData);
     }

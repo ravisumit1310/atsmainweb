@@ -12,16 +12,30 @@ import Footer from '../../Footer/Footer';
 import { useResearchReportQuery } from '../../redux/sharemarketnews';
 const MorningReportsDetails = () => {
   const location = useLocation();
+  const page = location.state?.reportIndex;
+  const { data: reportData, isLoading, error } = useResearchReportQuery();
+
+  console.log("Item no I'm on -->", page);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-  const { data: reportData } = useResearchReportQuery();
+
   console.log(
     'report',
-    reportData ? reportData.posts[0].morningNote.seo_title : []
+    reportData ? reportData.posts[page] : []
   );
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error) {
+    return <div>Error fetching report data</div>;
+  }
+
+  if (!reportData || !reportData.posts || !reportData.posts[page]) {
+    return <div>Report data not available</div>;
+  }
 
   return (
     <div>
@@ -48,17 +62,23 @@ const MorningReportsDetails = () => {
         >
           <Grid container direction="column" spacing={2}>
             <Grid item xs={12}>
-              <h1 style={{ color: 'black', fontWeight: '400' }}>
-                Daily Research Report || August. 05, 2024
+              <h1 style={{ display: "flex", color: 'black', fontWeight: '400' }}>
+                Daily Research Report ||&nbsp;
+                <span
+                  dangerouslySetInnerHTML={{
+                    __html: reportData.posts[page].morningNote.date ?? '<p>No date</p>',
+                  }}
+                />
               </h1>
               <p>
                 <small>
                   Research reports are prepared by our research analysts who
-                  have deep industry knowledge and experience
+                  have deep industry knowledge and experience.
                 </small>
               </p>
               <hr />
             </Grid>
+
 
             <Grid container>
               <Grid
@@ -95,27 +115,20 @@ const MorningReportsDetails = () => {
                       color: 'black',
                     }}
                   >
-                    The GIFT Nifty trends indicate a negative opening for the
-                    broader index in India, with a potential loss of 360.
-                    points.
+                    <div
+                      style={{
+                        fontSize: '10pt',
+                        textAlign: 'justify',
+                        color: 'black',
+                      }}
+                      dangerouslySetInnerHTML={{
+                        __html: reportData.posts[page].morningNote.outlook ?? '<p>No outlook available.</p>',
+                      }}
+                    />
                   </span>
                 </p>
                 <p style={{ textAlign: 'justify' }}></p>
-                <p>
-                  <span
-                    style={{
-                      fontSize: '10pt',
-                      textAlign: 'justify',
-                      color: 'black',
-                    }}
-                  >
-                    During today's trading session, the Nifty 50 closed at
-                    24,717.7, while the BSE Sensex concluded at 80,981.95.
-                    Looking ahead, the projected support and resistance levels
-                    for the Nifty 50 in upcoming sessions are anticipated to be
-                    at 24,600 and 25,000, respectively.
-                  </span>
-                </p>
+
               </Grid>
               <Grid
                 sx={{
@@ -150,14 +163,16 @@ const MorningReportsDetails = () => {
                       color: 'black',
                     }}
                   >
-                    The Indian rupee is currently trading at 83.8349, showing
-                    slight volatility influenced by global market movements and
-                    domestic economic factors. Opening at 83.6967 against the US
-                    dollar, it initially mirrored gains in most Asian
-                    currencies. However, it lost ground later as corporate
-                    dollar demand emerged, with US bond yields at 3.786%, down
-                    by 0.008%. The rupee closed at 83.8349, up by 0.12% from its
-                    previous close.
+                    <div
+                      style={{
+                        fontSize: '10pt',
+                        textAlign: 'justify',
+                        color: 'black',
+                      }}
+                      dangerouslySetInnerHTML={{
+                        __html: reportData.posts[page].morningNote.currencies ?? '<p>No outlook available.</p>',
+                      }}
+                    />
                   </span>
                 </p>
               </Grid>
@@ -195,26 +210,19 @@ const MorningReportsDetails = () => {
                       color: 'black',
                     }}
                   >
-                    Oil prices rebound amid rising Middle East tensions, despite
-                    demand concerns
+                    <div
+                      style={{
+                        fontSize: '10pt',
+                        textAlign: 'justify',
+                        color: 'black',
+                      }}
+                      dangerouslySetInnerHTML={{
+                        __html: reportData.posts[page].morningNote.commodities ?? '<p>No outlook available.</p>',
+                      }}
+                    />
                   </span>
                 </p>
                 <p style={{ textAlign: 'justify' }}></p>
-                <p>
-                  <span
-                    style={{
-                      fontSize: '10pt',
-                      textAlign: 'justify',
-                      color: 'black',
-                    }}
-                  >
-                    In the latest trading session, gold prices in the national
-                    capital increased by ₹102, reaching ₹69,445 per 10 grams,
-                    down from the previous settlement of ₹69,325 per 10 grams.
-                    Similarly, silver prices down by ₹1,041, closing at ₹82,549
-                    per kilogram, compared to the previous ₹83,590 per kilogram.
-                  </span>
-                </p>
               </Grid>
             </Grid>
             <Grid
@@ -242,65 +250,36 @@ const MorningReportsDetails = () => {
                 <thead>
                   <tr>
                     <th className="start">Name</th>
-                    <th className="start">Entry</th>
-                    <th className="center">Trade</th>
+                    <th className="start">Trade</th>
+                    <th className="center">Entry</th>
                     <th className="end">Stop Loss</th>
                     <th className="end">Target</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td className="start">
-                      <span className="responsive-label">Name: </span>Ind-swift
-                      labs
-                    </td>
-                    <td className="start">
-                      <span className="responsive-label">Entry: </span>Value
-                    </td>
-                    <td className="center">
-                      <span className="responsive-label">Trade: </span>Value
-                    </td>
-                    <td className="end">
-                      <span className="responsive-label">Stop Loss: </span>Value
-                    </td>
-                    <td className="end">
-                      <span className="responsive-label">Target: </span>Value
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="start">
-                      <span className="responsive-label">Name: </span> PCBL
-                    </td>
-                    <td className="start">
-                      <span className="responsive-label">Entry: </span>Value
-                    </td>
-                    <td className="center">
-                      <span className="responsive-label">Trade: </span>Value
-                    </td>
-                    <td className="end">
-                      <span className="responsive-label">Stop Loss: </span>Value
-                    </td>
-                    <td className="end">
-                      <span className="responsive-label">Target: </span>Value
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="start">
-                      <span className="responsive-label">Name: </span>Roby Mils
-                    </td>
-                    <td className="start">
-                      <span className="responsive-label">Entry: </span>Value
-                    </td>
-                    <td className="center">
-                      <span className="responsive-label">Trade: </span>Value
-                    </td>
-                    <td className="end">
-                      <span className="responsive-label">Stop Loss: </span>Value
-                    </td>
-                    <td className="end">
-                      <span className="responsive-label">Target: </span>Value
-                    </td>
-                  </tr>
+                  {reportData.posts[page].ConsolidatedCallTrackerData.map((item, index) => (
+                    <tr key={index}>
+                      <td className="start">
+                        <span className="responsive-label">Name: </span>{item.stock}
+                      </td>
+                      <td className="start">
+                        <span className="responsive-label">Trade: </span>{item.trade}
+                      </td>
+                      <td className="center">
+                        <span className="responsive-label">Trade: </span>
+                        <span style={{ color: item.trade === "BUY" ? "green" : "red" }}>
+                          {item.trade}
+                        </span>
+                      </td>
+
+                      <td className="end">
+                        <span className="responsive-label">Stop Loss: </span>{item.sl}
+                      </td>
+                      <td className="end">
+                        <span className="responsive-label">Target: </span>{item.target}
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </Grid>
@@ -345,129 +324,44 @@ const MorningReportsDetails = () => {
             <Grid container>
               <Grid item xs={12} lg={8} md={8}>
                 <h6>Economy News</h6>
-                <div style={{ maxWidth: '450px' }}>
-                  <ul style={{ marginBottom: '50px' }}>
+                <div style={{ width: '100%' }}>
+                  <div
+                    style={{
+                      fontSize: '15pt',
+                      fontWeight: '500',
+                    }}
+                    dangerouslySetInnerHTML={{
+                      __html: reportData.posts[page].morningNote.economy_news ?? '<p>No economy news available.</p>',
+                    }}
+                  />
+                  {/* reportData.posts[page].ConsolidatedCallTrackerData   */}
+                  <ul style={{ marginBottom: '50px', paddingLeft: '0' }}>
                     <li
                       style={{
                         marginLeft: '8px',
-                        marginRight: 'auto',
                         textAlign: 'justify',
                         fontSize: '11pt',
                         listStyle: 'none',
                       }}
                     >
-                      <span style={{ fontSize: '11pt' }}>
-                        <p style={{ fontSize: '11pt', fontWeight: '400' }}>
-                          LTCG Regime Review: The finance ministry may modify
-                          the LTCG regime following concerns over the 12.5% tax
-                          without indexation impacting property transactions.
-                        </p>
-                      </span>
-                    </li>
-                  </ul>
-                  <ul style={{ marginBottom: '50px' }}>
-                    <li
-                      style={{
-                        marginLeft: '8px',
-                        marginRight: 'auto',
-                        textAlign: 'justify',
-                        fontSize: '11pt',
-                        listStyle: 'none',
-                      }}
-                    >
-                      <span style={{ fontSize: '11pt' }}>
-                        <p style={{ fontSize: '11pt', fontWeight: '400' }}>
-                          Febi's Goals in India: Febi aims to be the preferred
-                          agency for EU companies in India, despite challenges
-                          like bureaucratic hurdles, high corruption, and a
-                          complex tax system identified in a 2024 survey of
-                          German companies.
-                        </p>
-                      </span>
-                    </li>
-                  </ul>
-                  <ul style={{ marginBottom: '50px' }}>
-                    <li
-                      style={{
-                        marginLeft: '8px',
-                        marginRight: 'auto',
-                        textAlign: 'justify',
-                        fontSize: '11pt',
-                        listStyle: 'none',
-                      }}
-                    >
-                      <span style={{ fontSize: '11pt' }}>
-                        <p style={{ fontSize: '11pt', fontWeight: '400' }}>
-                          Stricter Ad Curbs on Liquor: The Centre plans to
-                          enforce tougher advertising restrictions on liquor
-                          companies, potentially imposing fines and banning
-                          celebrities from endorsing misleading tobacco and
-                          liquor ads.
-                        </p>
-                      </span>
+                      {/* Additional content can be placed here */}
                     </li>
                   </ul>
                 </div>
+
                 <div>
                   <h6> Corporate News</h6>
-                  <ul style={{ marginBottom: '50px' }}>
-                    <li
+                  <div style={{ width: '100%' }}>
+                    <div
                       style={{
-                        marginLeft: '8px',
-                        marginRight: 'auto',
-                        textAlign: 'justify',
-                        fontSize: '11pt',
-                        listStyle: 'none',
+                        fontSize: '15pt',
+                        fontWeight: '500',
                       }}
-                    >
-                      <span style={{ fontSize: '11pt' }}>
-                        <p style={{ fontSize: '11pt', fontWeight: '400' }}>
-                          Omkara ARC to Buy Rs 6K Cr NPA: Omkara ARC and NARCL
-                          placed binding bids for the Stressed Asset
-                          Stabilisation Fund's NPA portfolio, leading to an
-                          auction for final acquisition.{' '}
-                        </p>
-                      </span>
-                    </li>
-                  </ul>
-                  <ul style={{ marginBottom: '50px' }}>
-                    <li
-                      style={{
-                        marginLeft: '8px',
-                        marginRight: 'auto',
-                        textAlign: 'justify',
-                        fontSize: '11pt',
-                        listStyle: 'none',
+                      dangerouslySetInnerHTML={{
+                        __html: reportData.posts[page].morningNote.corporate_news ?? '<p>No economy news available.</p>',
                       }}
-                    >
-                      <span style={{ fontSize: '11pt' }}>
-                        <p style={{ fontSize: '11pt', fontWeight: '400' }}>
-                          Sunil Mittal highlighted that India's goal to become a
-                          $35 trillion economy by 2047 offers significant growth
-                          opportunities for Airtel.
-                        </p>
-                      </span>
-                    </li>
-                  </ul>
-                  <ul style={{ marginBottom: '50px' }}>
-                    <li
-                      style={{
-                        marginLeft: '8px',
-                        marginRight: 'auto',
-                        textAlign: 'justify',
-                        fontSize: '11pt',
-                        listStyle: 'none',
-                      }}
-                    >
-                      <span style={{ fontSize: '11pt' }}>
-                        <p style={{ fontSize: '11pt', fontWeight: '400' }}>
-                          NCAER predicts India's economy could grow over 7% in
-                          FY25, potentially reaching 7.5%, driven by a normal
-                          monsoon and reduced electoral uncertainty.
-                        </p>
-                      </span>
-                    </li>
-                  </ul>
+                    />
+                  </div>
                 </div>
               </Grid>
               <Grid item xs={12} md={4}>
@@ -573,19 +467,28 @@ const MorningReportsDetails = () => {
                           style={{
                             textAlign: 'start',
                             fontSize: 'small',
-                            fontWeight: '400',
+                            fontWeight: '100',
                           }}
                         >
-                          INDIA VIX
+                          <span
+                            dangerouslySetInnerHTML={{
+                              __html: reportData.posts[page].volatilityIndexes[0].volatility_indices
+                                ?? '<p>INDEX</p>',
+                            }}
+                          />
                         </td>
                         <td
                           style={{
                             textAlign: 'center',
                             fontSize: 'small',
-                            fontWeight: '400',
+                            fontWeight: '200',
                           }}
                         >
-                          14.32
+                          <span
+                            dangerouslySetInnerHTML={{
+                              __html: reportData.posts[page].volatilityIndexes[0].nifty ?? '<p>INDIA VIX</p>',
+                            }}
+                          />
                         </td>
 
                         <td
@@ -618,7 +521,12 @@ const MorningReportsDetails = () => {
                             <ArrowDownward
                               sx={{ height: '12px', position: 'relative' }}
                             />{' '}
-                            +10.55%
+                            <span
+                              dangerouslySetInnerHTML={{
+                                __html: reportData.posts[page].volatilityIndexes[0].per_change
+                                  ?? '<p>INDIA VIX</p>',
+                              }}
+                            />
                           </p>
                         </td>
                       </tr>
@@ -689,7 +597,11 @@ const MorningReportsDetails = () => {
                             fontWeight: '400',
                           }}
                         >
-                          INDIA VIX
+                          <span
+                            dangerouslySetInnerHTML={{
+                              __html: reportData.posts[page].NetFlowsData[0].net_flow ?? '<p>INDIA VIX</p>',
+                            }}
+                          />
                         </td>
                         <td
                           style={{
@@ -699,7 +611,11 @@ const MorningReportsDetails = () => {
                             fontWeight: '400',
                           }}
                         >
-                          -3310.0
+                          <span
+                            dangerouslySetInnerHTML={{
+                              __html: reportData.posts[page].NetFlowsData[0].net_fll ?? '<p>INDIA VIX</p>',
+                            }}
+                          />
                         </td>
                         <td
                           style={{
@@ -710,7 +626,11 @@ const MorningReportsDetails = () => {
                             color: '#34a853',
                           }}
                         >
-                          290.23
+                          <span
+                            dangerouslySetInnerHTML={{
+                              __html: reportData.posts[page].NetFlowsData[0].net_dll ?? '<p>INDIA VIX</p>',
+                            }}
+                          />
                         </td>
                       </tr>
                     </tbody>
@@ -780,7 +700,13 @@ const MorningReportsDetails = () => {
                             fontWeight: '400',
                           }}
                         >
-                          10 Yr. bond yield
+                          <span
+                            dangerouslySetInnerHTML={{
+                              __html: reportData.posts[page].InterestRatesData[0].interest_rate
+                                ?? '<p>No date</p>',
+                            }}
+                          />
+
                         </td>
                         <td
                           style={{
@@ -790,7 +716,12 @@ const MorningReportsDetails = () => {
                             fontWeight: '400',
                           }}
                         >
-                          6.9
+                          <span
+                            dangerouslySetInnerHTML={{
+                              __html: reportData.posts[page].InterestRatesData[0].value
+                                ?? '<p>No date</p>',
+                            }}
+                          />
                         </td>
                         <td
                           style={{
@@ -823,7 +754,12 @@ const MorningReportsDetails = () => {
                             <ArrowDownward
                               sx={{ height: '12px', position: 'relative' }}
                             />{' '}
-                            +10.55%
+                            <span
+                              dangerouslySetInnerHTML={{
+                                __html: reportData.posts[page].InterestRatesData[0].per_change
+                                  ?? '<p>No date</p>',
+                              }}
+                            />
                           </p>
                         </td>
                       </tr>
@@ -834,65 +770,28 @@ const MorningReportsDetails = () => {
             </Grid>
             <Grid item xs={12}>
               <h6>US and European Markets</h6>
-              <ul style={{ marginBottom: '50px' }}>
-                <li
-                  style={{
-                    marginLeft: '8px',
-                    marginRight: 'auto',
-                    textAlign: 'justify',
-                    fontSize: '11pt',
-                    listStyle: 'none',
-                  }}
-                >
-                  <span style={{ fontSize: '11pt' }}>
-                    <p style={{ fontSize: '11pt', fontWeight: '400' }}>
-                      European markets showed mixed results, with the FTSE 100
-                      down by 1.31% and the DAX down by 0.25%.
-                    </p>
-                  </span>
-                </li>
-              </ul>
-              <ul style={{ marginBottom: '50px' }}>
-                <li
-                  style={{
-                    marginLeft: '8px',
-                    marginRight: 'auto',
-                    textAlign: 'justify',
-                    fontSize: '11pt',
-                    listStyle: 'none',
-                  }}
-                >
-                  <span style={{ fontSize: '11pt' }}>
-                    <p style={{ fontSize: '11pt', fontWeight: '400' }}>
-                      During the recent trading session, market trends varied
-                      between North and South America. Brazil's Bovespa index
-                      down by 1.21%, whereas the S&P 500 index in the United
-                      States remained mostly stable, down by 1.84%.
-                    </p>
-                  </span>
-                </li>
-              </ul>
+              <div
+                style={{
+                  fontSize: '10pt',
+                  textAlign: 'justify',
+                  color: 'black',
+                }}
+                dangerouslySetInnerHTML={{
+                  __html: reportData.posts[page].morningNote.commodities ?? '<p>No outlook available.</p>',
+                }}
+              />
+
               <h6>Asian Markets </h6>
-              <ul style={{ marginBottom: '50px' }}>
-                <li
-                  style={{
-                    marginLeft: '8px',
-                    marginRight: 'auto',
-                    textAlign: 'justify',
-                    fontSize: '11pt',
-                    listStyle: 'none',
-                  }}
-                >
-                  <span style={{ fontSize: '11pt' }}>
-                    <p style={{ fontSize: '11pt', fontWeight: '400' }}>
-                      The Asian markets exhibited a blend of outcomes, with the
-                      Nikkei 225 showing a modest Down of 5.48%, the Shanghai
-                      Composite down by 0.60%, and the Shenzhen Composite edging
-                      Down by 0.37%.
-                    </p>
-                  </span>
-                </li>
-              </ul>
+              <div
+                style={{
+                  fontSize: '10pt',
+                  textAlign: 'justify',
+                  color: 'black',
+                }}
+                dangerouslySetInnerHTML={{
+                  __html: reportData.posts[page].morningNote.commodities ?? '<p>No outlook available.</p>',
+                }}
+              />
             </Grid>
             <Grid item>
               <h5 style={{ textAlign: 'center' }}>DISCLAIMER</h5>

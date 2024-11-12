@@ -3,25 +3,6 @@ import { useState } from 'react';
 import { useAccountClosureMutation } from '../../redux/Closure';
 import CryptoJS from 'crypto-js';
 
-
-// const encryptMobileNumber = (plainText) => {
-//   const key = CryptoJS.enc.Base64.parse("AbpJFT-1sQro5Ibc_REHSDHDWpjomjbtON1K4rE71RI=");
-//   const iv = CryptoJS.lib.WordArray.random(16);
-
-//   const encrypted = CryptoJS.AES.encrypt(plainText, key, {
-//     iv: iv,
-//     mode: CryptoJS.mode.CBC,
-//     padding: CryptoJS.pad.Pkcs7,
-//   });
-
-//   return {
-//     iv: iv.toString(CryptoJS.enc.Base64),
-//     encryptedData: encrypted.toString(),
-//   };
-// };
-
-//Helper function to perform Base64 encoding
-
 const base64Encode = (str) => {
   return btoa(str);
 };
@@ -63,24 +44,6 @@ const Closure = ({ mobileNumber }) => {
     };
     encryptNumber();
   }, [mobileNumber]);
-
-  // useEffect(() => {
-  //   const encryptNumber = async () => {
-  //     const mobileNumberStr = mobileNumber.toString(); 
-  //     const encrypted = await encryptMobileNumber(mobileNumberStr);
-  //     setEncryptedMobileNumber(encrypted);
-  //   };
-  //   encryptNumber();
-  // }, [mobileNumber]);
-
-  // useEffect(() => {
-  //   const encryptNumber = async () => {
-  //     const mobileNumberStr = mobileNumber.toString(); 
-  //     const encrypted = encryptMobileNumber(mobileNumberStr, key);
-  //     setEncryptedMobileNumber(encrypted);
-  //   };
-  //   encryptNumber();
-  // }, [mobileNumber]);
 
   console.log("mobile no in the closure page -- ", mobileNumber);
 

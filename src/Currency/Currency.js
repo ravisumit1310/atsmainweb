@@ -13,7 +13,7 @@ const Currency = () => {
   const fetchData = useCallback(async () => {
     try {
       const response = await fetch(
-        'https://adityatrading.in/api/get-index-stocks/',
+         'http://127.0.0.1:8000/api/get-index-stocks/',//'https://adityatrading.in/api/get-index-stocks/',
         {
           method: 'POST',
         }
@@ -47,6 +47,7 @@ const Currency = () => {
     ws.onmessage = (event) => {
       const data = JSON.parse(event.data);
 
+      // Update WebSocket data by filtering out duplicates and adding new data
       setWsData((prevData) => {
         const updatedData = prevData.filter(
           (item) => item.tokenID !== data.tokenID
@@ -55,6 +56,18 @@ const Currency = () => {
         return updatedData;
       });
     };
+
+    // ws.onmessage = (event) => {
+    //   const data = JSON.parse(event.data);
+
+    //   setWsData((prevData) => {
+    //     const updatedData = prevData.filter(
+    //       (item) => item.tokenID !== data.tokenID
+    //     );
+    //     updatedData.push(data);
+    //     return updatedData;
+    //   });
+    // };
 
     ws.onclose = () => console.log('WebSocket connection closed.');
     ws.onerror = (error) => console.log('WebSocket error:', error);
@@ -83,171 +96,130 @@ const Currency = () => {
   return (
     <div>
       <div style={{ marginTop: '40px' }}>
-        {' '}
-        <Grid sx={{ justifyContent: 'space-between' }} container spacing={2}>
+        <Grid container spacing={2} sx={{ justifyContent: 'center' }}>
           {combinedStocks.length > 0 ? (
             combinedStocks.map((stock, index) => (
-              <div key={index}>
-                <Grid
-                  item
-                  xs={12}
-                  sm={6}
-                  md={4}
-                  lg={4}
-                  key={stock.tokenID}
-                  stock={stock.LTP}
+              <Grid item xs={12} sm={6} md={4} lg={3} key={index}>
+                <CardContent
+                  sx={{
+                    width: '100%',
+                    height: 'auto',
+                    border: '1px solid #eeeeee',
+                    borderRadius: '10px',
+                    padding: '8px 12px',
+                    marginBottom: '12px',
+                  }}
                 >
-                  <CardContent sx={{ width: '294px', height: '74px' }}>
-                    <Typography
-                      sx={{
-                        fontSize: 14,
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                    }}
+                  >
+                    <div
+                      style={{
                         display: 'flex',
-                        justifyContent: 'space-between',
                         alignItems: 'center',
-                        border: '1px solid #eeeeee',
-                        paddingTop: '8px',
-                        paddingBottom: '8px',
-                        paddingLeft: '12px',
-                        paddingRight: '12px',
-                        marginBottom: '12px',
-                        marginLeft: '4px',
-                        borderRadius: '10px',
                       }}
-                      color="text.secondary"
-                      gutterBottom
                     >
-                      <Typography
-                        sx={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
+                      <div
+                        style={{
+                          backgroundColor:
+                            stock.percentageChange && stock.Change < 0
+                              ? '#ffdfe2'
+                              : '#d1ffdd',
+                          borderRadius: '5px',
+                          textAlign: 'center',
+                          width: '32px',
+                          height: '32px',
                         }}
-                        variant="h6"
-                        component="div"
                       >
-                        <div
+                        {stock.percentageChange && stock.Change < 0 ? (
+                          <ArrowDownward
+                            sx={{
+                              marginTop: '8px',
+                              fontSize: '14px',
+                              color: '#dc3545',
+                            }}
+                          />
+                        ) : (
+                          <ArrowUpward
+                            sx={{
+                              marginTop: '8px',
+                              fontSize: '14px',
+                              color: '#34a853',
+                            }}
+                          />
+                        )}
+                      </div>
+                      <div style={{ marginLeft: '10px' }}>
+                        <Typography
+                          sx={{
+                            color: '#3c4043',
+                            fontSize: '.75rem',
+                            fontWeight: 600,
+                            textTransform: 'uppercase',
+                          }}
+                          component="p"
+                        >
+                          {stock.ticker_code}
+                        </Typography>
+                        <p
                           style={{
-                            backgroundColor:
-                              stock.percentageChange && stock.Change < 0
-                                ? '#ffdfe2'
-                                : '#d1ffdd',
-                            borderRadius: '5px',
-                            textAlign: 'center',
-                            width: '32px',
-                            height: '32px',
+                            fontSize: '12px',
                           }}
                         >
-                          {stock.percentageChange && stock.Change < 0 ? (
-                            <ArrowDownward
-                              sx={{
-                                marginTop: '8px',
-                                fontSize: '14px',
-                                color: '#dc3545',
-                              }}
-                            />
-                          ) : (
-                            <ArrowUpward
-                              sx={{
-                                marginTop: '8px',
-                                fontSize: '14px',
-                                color: '#34a853',
-                              }}
-                            />
-                          )}
-                        </div>
-                        <div style={{ marginLeft: '10px' }}>
-                          <div>
-                            <p
-                              style={{
-                                color: '#3c4043',
-                                fontSize: '.75rem',
-                                fontWeight: 600,
-                                textTransform: 'uppercase',
-                              }}
-                            >
-                              {stock.ticker_code}
-                            </p>
-                            <p
-                              style={{
-                                fontSize: '12px',
-                                // color: stock.change.startsWith('-')
-                                //   ? '#dc3545'
-                                //   : '#34a853',
-                              }}
-                            >
-                              <span
-                                style={{
-                                  color:
-                                    stock.percentageChange >= 0
-                                      ? '#34a853'
-                                      : '#dc3545',
-                                }}
-                              >
-                                {stock.percentageChange >= 0
-                                  ? `${stock.percentageChange}%`
-                                  : `${stock.percentageChange}%`}
-                              </span>
-                            </p>
-                          </div>
-                        </div>
-                      </Typography>
+                          <span
+                            style={{
+                              color:
+                                stock.percentageChange >= 0
+                                  ? '#34a853'
+                                  : '#dc3545',
+                            }}
+                          >
+                            {stock.percentageChange >= 0
+                              ? `${stock.percentageChange}%`
+                              : `${stock.percentageChange}%`}
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+                    <div style={{ textAlign: 'right' }}>
                       <Typography
                         sx={{
-                          display: 'flex',
-                          textAlign: 'right',
+                          fontSize: '.75rem',
+                          fontWeight: 600,
+                          textTransform: 'uppercase',
                         }}
-                        variant="body2"
+                        component="p"
                       >
-                        <div>
-                          <div>
-                            <p
-                              style={{
-                                fontSize: '.75rem',
-                                fontWeight: 600,
-                                textTransform: 'uppercase',
-
-                                marginLeft: '35px',
-                              }}
-                            >
-                              {stock.LTP}
-                            </p>
-                            <p style={{ fontSize: '12px' }}>
-                              <span
-                                // style={{
-                                //   color: stock.change.startsWith('-')
-                                //     ? '#dc3545'
-                                //     : '#34a853',
-                                // }}
-                                style={{
-                                  color:
-                                    stock.Change >= 0 ? '#34a853' : '#dc3545',
-                                }}
-                              >
-                                {stock.Change >= 0
-                                  ? `+${formatChange(stock.Change)}`
-                                  : `${formatChange(stock.Change)}`}
-                              </span>
-                            </p>
-                          </div>
-                        </div>
+                        {stock.LTP}
                       </Typography>
-                    </Typography>
-                  </CardContent>
-                </Grid>
-                {/* <p>{stock.ticker_code}</p>
-
-              <p> {stock.LTP}</p>
-              <span>NUm:{formatChange(stock.Change)}</span>
-              <p>{stock.percentageChange}</p> */}
-              </div>
+                      <p style={{ fontSize: '12px' }}>
+                        <span
+                          style={{
+                            color: stock.Change >= 0 ? '#34a853' : '#dc3545',
+                          }}
+                        >
+                          {stock.Change >= 0
+                            ? `+${formatChange(stock.Change)}`
+                            : `${formatChange(stock.Change)}`}
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Grid>
             ))
           ) : (
-            <LinearIndeterminate />
+            <> </>
           )}
         </Grid>
       </div>
     </div>
   );
+  
 };
 
 export default Currency;

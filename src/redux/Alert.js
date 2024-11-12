@@ -5,13 +5,12 @@ import { LOCAL_URL, SERVER_URL } from './baseurl';
 export const CreateAlertConnect = createApi({
   reducerPath: 'alertCreationApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: SERVER_URL, //LOCAL_URL,
+    baseUrl: SERVER_URL,
   }),
   tagTypes: ['Create Alert'],
   endpoints: (builder) => ({
     createAlert: builder.mutation({
       query: (
-        //alertData,
         {
           exchange,
           frequency,
@@ -23,7 +22,7 @@ export const CreateAlertConnect = createApi({
           value,
         }
       ) => ({
-        url: 'api/create-alert/',
+        url: '/api/create-alert/',
         method: 'POST',
         body: {
           exchange,
@@ -39,7 +38,7 @@ export const CreateAlertConnect = createApi({
           'Content-Type': 'application/json; charset=utf-8',
         },
       }),
-      invalidatesTags: ['Create Alert'],
+      //invalidatesTags: ['create_alert'],
     }),
   }),
 });

@@ -18,24 +18,26 @@ const ActiveFunds = () => {
   };
 
   const getButtonStyles = (component) => ({
-    color:
-      selectedComponent === component
-        ? '#ffffff !important'
-        : '#34a853 !important',
-    backgroundColor:
-      selectedComponent === component
-        ? '#34a853 !important'
-        : '#d1ffdd !important',
-    borderRadius: '50px',
-    border: '1px solid #e5f2ff',
-    padding: '2px 12px',
-    fontSize: '11px',
-    fontWeight: 600,
+    color: selectedComponent === component ? '#ffffff' : '#000000', // White text when selected, black when unselected
+    backgroundColor: selectedComponent === component ? '#34a853' : 'transparent', // Green background when selected, transparent when unselected
+    borderRadius: '50px', // Rounded button
+    border: '1px solid #34a853', // Green border for both selected and unselected
+    padding: '4px 12px', // Larger padding for better spacing
+    fontSize: selectedComponent === component ? '13px' : '11px', // Bigger font when selected
+    fontWeight: 600, // Bold text
     marginBottom: '10px',
     marginLeft: '10px',
     textTransform: 'none',
-    transition: 'transform 0.5s ease, background-color 0.s ease',
-    transform: selectedComponent ? 'scale(1.1)' : 'scale(1)',
+    cursor: 'pointer',
+    transition: 'transform 0.2s ease, background-color 0.3s ease, color 0.3s ease, font-size 0.3s ease', // Smooth transitions
+    transform: selectedComponent === component ? 'scale(1.08)' : 'scale(1)', // Slightly bigger button when selected
+    '&:hover': {
+      backgroundColor: selectedComponent === component ? '#34a853' : '#d1ffdd', // Hover background color for unselected buttons
+      transform: 'scale(1.1)', // Slightly larger on hover
+    },
+    '&:active': {
+      transform: 'scale(0.95)', // Shrink on click
+    },
   });
 
   return (

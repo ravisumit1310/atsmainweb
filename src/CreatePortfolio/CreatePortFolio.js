@@ -21,9 +21,9 @@ const CreatePortFolio = () => {
   }, [clientCode]);
 
   console.log("client code in createportfolio page -- ", clientCode);
-  const { data: sin } = useGetportfolioQuery({ clientCode: clientCode });
+  const { data: portfolioData, error } = useGetportfolioQuery({ clientCode: clientCode });
 
-  console.log("The data we are getting ---> ", sin);
+  console.log("The data we are getting ---> ", portfolioData);
   const handleModel = () => {
     setOpen(!open);
   };
@@ -42,14 +42,6 @@ const CreatePortFolio = () => {
           sx={{
             color: '#34a853!important',
             backgroundColor: '#d1ffdd!important',
-            // color:
-            //   selectedComponent === component
-            //     ? '#ffffff!important'
-            //     : '#34a853!important',
-            // backgroundColor:
-            //   selectedComponent === component
-            //     ? '#34a853!important'
-            //     : '#d1ffdd!important',
             borderRadius: '50px',
             border: '1px solid #e5f2ff!important',
             paddingTop: '2px',
@@ -92,7 +84,6 @@ const CreatePortFolio = () => {
                   onClick={handleModel}
                   sx={{
                     color: '#e5f2ff!important',
-
                     border: '1px solid #e5f2ff!important',
                     paddingTop: '2px',
                     paddingLeft: '8px',
@@ -126,7 +117,7 @@ const CreatePortFolio = () => {
                     color: '#777D74',
                   }}
                 >
-                  <b>₹0.0</b>
+                  <b>₹{portfolioData?.netWorth || "0"}</b>
                 </p>
               </div>
               <div className="cards">
@@ -140,7 +131,7 @@ const CreatePortFolio = () => {
                     color: '#777D74',
                   }}
                 >
-                  <b>₹0.0</b>
+                  <b>₹{portfolioData?.investedAmount || "0"}</b>
                 </p>
               </div>
               <div className="cards">
@@ -154,7 +145,7 @@ const CreatePortFolio = () => {
                     color: '#777D74',
                   }}
                 >
-                  <b>₹0.0</b>
+                  <b>₹{portfolioData?.overallPL || "0"}</b>
                 </p>
               </div>
               <div className="cards">
@@ -168,7 +159,7 @@ const CreatePortFolio = () => {
                     color: '#777D74',
                   }}
                 >
-                  <b>₹0.0</b>
+                  <b>₹{portfolioData?.todaysPL || "0"}</b>
                 </p>
               </div>
             </div>
@@ -239,14 +230,6 @@ const CreatePortFolio = () => {
                     sx={{
                       color: '#34a853!important',
                       backgroundColor: '#d1ffdd!important',
-                      // color:
-                      //   selectedComponent === component
-                      //     ? '#ffffff!important'
-                      //     : '#34a853!important',
-                      // backgroundColor:
-                      //   selectedComponent === component
-                      //     ? '#34a853!important'
-                      //     : '#d1ffdd!important',
                       borderRadius: '50px',
                       border: '1px solid #e5f2ff!important',
                       paddingTop: '2px',
@@ -370,21 +353,33 @@ const CreatePortFolio = () => {
                         </tr>
                       </thead>
                       <tbody>
-                        <tr>
-                          <td>
-                            <span style={{ display: 'none' }}>Name </span>
-                            <p
-                              style={{
-                                fontSize: '13px',
-                                color: '#3c4043',
-                                fontWeight: '500',
-                              }}
-                            >
-                              Please add stocks to your portfolio to view
-                              portfolio data
-                            </p>
-                          </td>
-                        </tr>
+                        {error ? (
+                          <tr>
+                            <td colSpan="9" style={{ textAlign: 'center' }}>
+                              <p>Error fetching portfolio data. </p>
+                            </td>
+                          </tr>
+                        ) : portfolioData && portfolioData.length > 0 ? (
+                          portfolioData.map((stock, index) => (
+                            <tr key={index}>
+                              <td>{stock.name}</td>
+                              <td>{stock.qty}</td>
+                              <td>{stock.avgCost}</td>
+                              <td>{stock.ltp}</td>
+                              <td>{stock.curValue}</td>
+                              <td>{stock.pnl}</td>
+                              <td>{stock.netChg}</td>
+                              <td>{stock.dayChg}</td>
+                              <td>Actions</td>
+                            </tr>
+                          ))
+                        ) : (
+                          <tr>
+                            <td colSpan="9" style={{ textAlign: 'center' }}>
+                              <p>{portfolioData?.message}</p>
+                            </td>
+                          </tr>
+                        )}
                       </tbody>
                     </table>
                   </div>

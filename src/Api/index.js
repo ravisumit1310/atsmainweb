@@ -2,8 +2,8 @@ export const Index_Stocks_API = '/api/get-index-stocks/';
 export const AnalystOpinion_Stocks_API = '/api/get-analyst-opinion-stocks/';
 export const Market_Trends_Stocks_API = '/api/get-market-trend-stocks/';
 export const MUTUAL_FUNDS_API = '/api/get-mutual-funds/';
-export const ONGOING_API = '/api/get-ipo';
-export const UPCOMING_API = '/api/get-ipo';
+export const ONGOING_API = 'api/get-ipo/';
+export const UPCOMING_API = 'api/get-ipo/';
 export const CREATE_ALERT = '/api/CREATE_ALERT/';
 export const CALENDER_API = '/api/get-earnings-calender/';
 export const MORNING_REPORT_API = '/share-market-news/api/get-dailyreport/';
@@ -26,6 +26,8 @@ export const PLEDGE_API = '/api/client-holdings';
 export const UPDATE_CLIENT_INCOME = 'update-client-annual-income';
 export const SEGMENT_ADDITION = 'segmentAddition';
 export const ADD_NOMINEE = '/addNominee';
+
+//rights and obligations -> https://adityatrading.in/media/rightsandobligations/rights-and-obligations.pdf
 
 
 //https://server.adityatrading.in/ipo/UPCOMING_IPO/

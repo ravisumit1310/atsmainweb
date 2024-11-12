@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import LandingPage from '../../LandingPage';
 
 import FooterContent from '../../Footer/FooterContent';
@@ -9,8 +9,49 @@ import GreenButton from '../../Buttons/GreenButton';
 import { Box, Grid, Typography, useMediaQuery } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import DangerButton from '../../Buttons/Danger';
+import { useFetchPostsQuery } from '../../redux/getpost';
+import { useGetTokenMutation } from '../../redux/UsersPersonalData';
+
+// Function to get CSRF token
+function getCookie(name) {
+  let cookieValue = null;
+  if (document.cookie && document.cookie !== '') {
+    const cookies = document.cookie.split(';');
+    for (let i = 0; i < cookies.length; i++) {
+      const cookie = cookies[i].trim();
+      if (cookie.substring(0, name.length + 1) === (name + '=')) {
+        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+        break;
+      }
+    }
+  }
+  return cookieValue;
+}
 
 const Posts = () => {
+  const [profileToken,setProfileToken] = useState();
+
+  const csrfToken = getCookie('csrftoken');
+  console.log('this is the  csrf token', csrfToken);
+
+  //const [getToken, { isLoading: tokenLoading }] = useGetTokenMutation();
+
+  // useEffect(() => {
+  //   const fetchToken = async () => {
+  //     try {
+  //       console.log("Attempting to fetch token...");
+  //       const response = await getToken().unwrap();
+  //       console.log("Token fetched successfully:", response);
+  //       setProfileToken(response.access); 
+  //     } catch (error) {
+  //       console.error('Failed to fetch token:', error);
+  //     }
+  //   };
+  //   fetchToken(); 
+  // }, [getToken]);
+
+  const { data: posts, error, isLoading } = useFetchPostsQuery({ skip: !csrfToken });
+
   const location = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -21,6 +62,9 @@ const Posts = () => {
   const handlePostView = () => {
     navigate('/posts/detail');
   };
+
+  if (isLoading) return <div>Loading...</div>;
+  if (error) return <div>Error fetching posts</div>;
 
   return (
     <div>

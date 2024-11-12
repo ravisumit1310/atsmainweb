@@ -55,7 +55,7 @@ const Gainers = () => {
     const updatedStock = wsData.find((data) => data.tokenID === stock.tokenID);
     return updatedStock ? { ...stock, ...updatedStock } : stock;
   });
-  console.log(combinedStocks);
+  console.log("this is the combined stock ----------------->",combinedStocks);
   return (
     <div>
       <div

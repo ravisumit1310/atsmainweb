@@ -46,7 +46,7 @@ const Solution = () => {
                     flexDirection: 'row',
                   }}
                 >
-                  <div
+                  {/* <div
                     style={{
                       width: isSmallScreen ? '40px' : '50px',
                       height: isSmallScreen ? '40px' : '50px',
@@ -67,19 +67,19 @@ const Solution = () => {
                         objectFit: 'cover',
                       }}
                     />
-                  </div>
+                  </div> */}
                   <div
                     style={{
                       marginLeft: isSmallScreen ? '0px' : '5px',
                       marginTop: 'auto',
                       marginBottom: 'auto',
-                      textAlign: isSmallScreen ? 'center' : 'left',
+                      textAlign: isSmallScreen ? 'left' : 'left',
                     }}
                   >
                     <p>
                       <span
                         style={{
-                          marginBottom: '0px',
+                          marginBottom: '10px',
                           fontWeight: 600,
                           fontSize: '12px',
                           color: '#3c4043',

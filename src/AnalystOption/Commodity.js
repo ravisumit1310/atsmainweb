@@ -8,6 +8,7 @@ import { useGetAnalystQuery } from '../redux/Analyst';
 const Commodity = () => {
   const navigate = useNavigate();
   const handleNavigation = (path) => {
+    console.log('navigation path --> ', path);
     navigate(path);
   };
 
@@ -107,7 +108,7 @@ const Commodity = () => {
 
                 <div
                   className="butn"
-                  onClick={() => handleNavigation('/companypage/colpal/')}
+                  onClick={() => handleNavigation(`/companypage/${intra.ticker_code}/`)}
                 >
                   <p
                     style={{
@@ -129,56 +130,7 @@ const Commodity = () => {
                   </p>
                 </div>
 
-                <div className="cmp">
-                  <p
-                    style={{
-                      marginBottom: '0px',
-                      fontSize: '0.783rem',
-                      fontFamily: 'sans-serif',
-                      display: 'flex',
-                      justifyContent: 'center',
-                      color: '#777D74',
-                      alignItems: 'center',
-                    }}
-                  >
-                    CMP:
-                    <span style={{ fontSize: '0.785rem', fontWeight: 600 }}>
-                      {' '}
-                      {intra.LTP || 'N/A'} {/* Show combined CMP value */}
-                    </span>
-                  </p>
-                  <div
-                    className="rednumber"
-                    style={{ justifyContent: 'start', display: 'flex' }}
-                  >
-                    <p
-                      className={intra.Change <= 0 ? 'red-text' : 'green-text'}
-                      style={{
-                        fontSize: '12px',
-                      }}
-                    >
-                      {intra.Change !== undefined
-                        ? intra.Change.toFixed(2)
-                        : 'N/A'}{' '}
-                      {/* Format to two decimal places */}
-                    </p>
 
-                    <p
-                      className={
-                        intra.percentageChange <= 0 ? 'red-text' : 'green-text'
-                      }
-                      style={{
-                        fontSize: '12px',
-                        marginTop: '0px',
-                      }}
-                    >
-                      {intra.percentageChange !== undefined
-                        ? `(${intra.percentageChange})`
-                        : 'N/A'}{' '}
-                      {/* Show combined percentage change */}
-                    </p>
-                  </div>
-                </div>
 
                 <p
                   onClick={() => handleDetails(index)}

@@ -1,103 +1,144 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import LandingPage from "../LandingPage";
 import { Button, Grid } from "@mui/material";
 import FooterContent from "../Footer/FooterContent";
-import { useLocation } from "react-router-dom";
 import "./CreateAlert.css";
-import { dark } from "@mui/material/styles/createPalette";
 import { useCreateAlertMutation } from "../redux/Alert";
-import {
-  CardContent,
-  IconButton,
-  ToggleButton,
-  ToggleButtonGroup,
-  Typography,
-} from '@mui/material';
-import Modal from '@mui/material/Modal';
-import { ArrowDownward, ArrowUpward } from '@mui/icons-material';
-import { Add, Remove } from '@mui/icons-material';
-import TextField from '@mui/material/TextField';
-import GreenButton from '../Buttons/GreenButton';
-import DangerButton from '../Buttons/Danger';
+
 import AlertModal from "./searchmodal";
+import { Token } from "@mui/icons-material";
+import { useSelector } from "react-redux";
 
 const CreateAlert = () => {
   const [createAlertConnect, { isSuccess, isError }] = useCreateAlertMutation();
   const [stockName, setStockName] = useState("");
-  const [triggerCondition, setTriggerCondition] = useState("");
+  const [triggerCondition, setTriggerCondition] = useState("PRICE_RISE_ABOVE");
   const [triggerValue, setTriggerValue] = useState("");
-  const [alertFrequency, setAlertFrequency] = useState("");
+  const [alertFrequency, setAlertFrequency] = useState("ONLY_ONCE");
   const [alertName, setAlertName] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-  const [modalOpen, setModalOpen] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [modalOpen, setModalOpen] = useState(true);
   const [selectedStock, setSelectedStock] = useState({ name: "", tokenId: "" });
+  const [csrfToken, setCsrfToken] = useState(null); // CSRF token state
+
+  const tokenID = useSelector((state) => state.token.tokenID);
+  const companyName = useSelector((state) => state.token.companyName);
+
+
+  const fetchCsrfToken = async () => {
+    try {
+      const response = await fetch('http://127.0.0.1:8000/csrf/', {
+        method: 'GET',
+        credentials: 'include',  // Ensure credentials are included in the request
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    
+      const data = await response.json();
+      setCsrfToken(data.csrfToken); // Store CSRF token in state
+      return data.csrfToken;
+    } catch (error) {
+      console.error('Error fetching CSRF token:', error);
+      return null;
+    }
+  };
+
+  useEffect(() => {
+    fetchCsrfToken(); // Fetch CSRF token when component mounts
+  }, []);
 
   const handleStockSelect = (companyName, tokenID) => {
-    console.log('Selected Stock:', companyName, tokenID);
-    setSelectedStock(companyName, tokenID); 
+    console.log("Selected Stock:", companyName, tokenID);
+    if (typeof companyName === 'string') {
+      setStockName(companyName);
+    } else {
+      setStockName("");
+    }
+    setSelectedStock({ name: companyName, tokenId: tokenID });
     setModalOpen(false);
   };
 
+
   const handleOpenModal = () => {
     setModalOpen(true);
-    setOpen(false);
   };
-
-
-  useEffect(() => {
-    if (isSuccess) {
-      console.log("Alert created successfully", isSuccess);
-    } else if (isError) {
-      console.log("Error creating alert:", isError);
-    }
-  }, [isSuccess, isError]);
-
 
   async function makeAlert() {
     console.log("makeAlert hit --");
 
+    const alertData = {
+      exchange: "NSE",
+      frequency: alertFrequency,
+      segment: "A",
+      ticker_code: selectedStock.name.companyName,
+      tokenID: selectedStock.name.tokenID,
+      triggerName: alertName,
+      type: triggerCondition,
+      value: triggerValue,
+    };
+
     if (
-      stockName.trim() &&
+      selectedStock.name.companyName.trim() &&
       triggerCondition.trim() &&
       triggerValue.trim() &&
       alertFrequency.trim() &&
       alertName.trim()
     ) {
-      const alertData = {
-        exchange: "NSE",
-        frequency: alertFrequency,
-        segment: "EQUITY",
-        ticker_code: stockName,
-        tokenID: selectedStock.tokenId,
-        triggerName: alertName,
-        type: triggerCondition,
-        value: triggerValue,
-      };
+
+      // const alertData = {
+      //   exchange: "NSE",
+      //   frequency: alertFrequency,
+      //   segment: "EQUITY",
+      //   ticker_code: selectedStock.name.companyName,
+      //   tokenID: selectedStock.name.tokenID,
+      //   triggerName: alertName,
+      //   type: triggerCondition,
+      //   value: triggerValue,
+      // };
+
+      console.log("CSRF Token ->", tokenID);
+      console.log("Alert Data - -> ", alertData);
 
       try {
-        const response = await createAlertConnect(alertData).unwrap();
+        const response = await createAlertConnect({
+          exchange: "NSE",
+          frequency: alertFrequency,
+          segment: "A",
+          ticker_code: selectedStock.name.companyName,
+          tokenID: selectedStock.name.tokenID,
+          triggerName: alertName,
+          type: triggerCondition,
+          value: triggerValue,
+        }).unwrap();
         console.log("Alert created successfully:", response);
         setErrorMessage("");
       } catch (error) {
+        console.log("Alert Data - -> ", alertData);
         console.error("Error creating alert:", error);
         setErrorMessage("Failed to create alert. Please try again.");
       }
     } else {
+      console.log("Alert Data - -> ", alertData);
       console.log("Please fill out all fields");
       setErrorMessage("Please fill out all fields");
     }
   }
+  
 
   const handleCreateAlertClick = () => {
-    if (!stockName || !triggerCondition || !triggerValue || !alertFrequency || !alertName) {
+    console.log("Stock Name:", selectedStock.name.companyName);
+    
+    if (!selectedStock.name.companyName || !triggerCondition || !triggerValue || !alertFrequency || !alertName) {
       setErrorMessage("Please fill out all fields.");
       return;
     }
     makeAlert();
   };
 
-
+  const handleCloseModal = () => {
+    setModalOpen(false);
+  };
 
   return (
     <div>
@@ -117,7 +158,6 @@ const CreateAlert = () => {
             top: "100px",
             left: "50px !important",
           }}
-          // onClick={makeAlert}
           onClick={handleCreateAlertClick}
         >
           Create Alert
@@ -139,22 +179,25 @@ const CreateAlert = () => {
             </div>
 
             {/* Form Elements */}
-            {console.log("selectedStock:", selectedStock)}
+            {console.log("selectedStock:", selectedStock.name)}
             <div className="centre-content">
               <div className="form-inline">
                 <label>Alert Me When</label>
                 <input
                   className="search"
                   type="text"
-                  value={selectedStock.companyName || ''}
-                  onFocus={handleOpenModal}
+                  placeholder="Stock Name"
+                  value={selectedStock.name.companyName || ''}
+                  onClick={handleOpenModal}
                   readOnly
                   style={{ textTransform: "uppercase" }}
                 />
-
                 <select
                   value={triggerCondition}
-                  onChange={(e) => setTriggerCondition(e.target.value)}
+                  onChange={(e) => {
+                    console.log("Selected condition:", e.target.value);
+                    setTriggerCondition(e.target.value);
+                  }}
                 >
                   <option value="PRICE_RISE_ABOVE">Price rises above</option>
                   <option value="PRICE_DROPS_TO">Price drops to</option>
@@ -163,6 +206,7 @@ const CreateAlert = () => {
                   <option value="24H_CHANGE_OVER">24H Change is over</option>
                   <option value="24H_CHANGE_IS_UNCER">24H Change is under</option>
                 </select>
+
               </div>
 
               <div className="form-inline">
@@ -171,17 +215,21 @@ const CreateAlert = () => {
                   type="text"
                   placeholder="Enter a Value"
                   value={triggerValue}
-                  onChange={(e) => setTriggerValue(e.target.value)}
+                  onChange={(v) => setTriggerValue(v.target.value)}
                   style={{ textTransform: "uppercase" }}
                 />
                 <select
                   value={alertFrequency}
-                  onChange={(e) => setAlertFrequency(e.target.value)}
+                  onChange={(e) => {
+                    console.log("Selected frequency:", e.target.value);
+                    setAlertFrequency(e.target.value);
+                  }}
                 >
                   <option value="ONLY_ONCE">Only once</option>
                   <option value="ONCE_A_DAY">Once a day</option>
                   <option value="ALWAYS">Always</option>
                 </select>
+
               </div>
 
               <div className="form-inline">
@@ -221,11 +269,14 @@ const CreateAlert = () => {
               className="centre-content"
             >
               <Button
-                // onClick={makeAlert}
-                onClick={handleCreateAlertClick}
+                onClick={() => {
+                  console.log("Create Alert button clicked");
+                  handleCreateAlertClick();
+                }}
                 sx={{
                   color: "#34a853!important",
                   backgroundColor: "#d1ffdd!important",
+
                   borderRadius: "50px",
                   border: "1px solid #e5f2ff!important",
                   paddingTop: "3px",
@@ -373,8 +424,7 @@ const CreateAlert = () => {
           </div>
         </div>
       </div>
-      {/* <AlertModal open={modalOpen} onClose={()=>setModalOpen(false)} onStockSelect={handleStockSelect}  /> */}
-      <AlertModal open={modalOpen} handleOpen={handleOpenModal} onStockSelect={handleStockSelect} />
+      <AlertModal open={modalOpen} onClose={() => setModalOpen(false)} onStockSelect={handleStockSelect} />
       <Grid item sx={{ top: "70px", position: "relative" }} xs={12} md={6}>
         <FooterContent />
       </Grid>

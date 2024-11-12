@@ -149,7 +149,7 @@ export default function StockModal({ open, handleOpen }) {
         alert('Successfully created the portfolio --', result.status);
       } else {
         console.error("We are facing issue while making portfolio- ")
-        console.log('Portfolio saved successfully:', result);
+        console.log('Error saving portfolio:', result);
         alert('Try again later');
       }
     } catch (error) {

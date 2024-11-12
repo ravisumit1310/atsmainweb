@@ -1,29 +1,40 @@
 .politicalnewscontainer {
-  max-height: 460px;
+  width: 100%; /* Parent container full width */
+  max-width: 800px; /* Maximum width to avoid extreme stretching */
+  margin: 0 auto;
+  /* max-height: 460px;
   overflow-y: scroll;
   display: block;
   overflow-x: hidden;
-  margin-top: 10px;
+  margin-top: 10px; */
 }
 .shadowbox {
-  padding: 5px;
-  margin-top: 16px;
+  width: 100%; /* Ensures the box takes up full width of its container */
+  padding: 16px; /* Add some padding for spacing */
+  margin-top: 16px; /* Adds vertical margin */
   box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
-  justify-content: space-between;
   display: flex;
-  border-radius: 0.25px;
-  box-sizing: border-box;
+  justify-content: center;
+  align-items: center; /* Centers content vertically */
+  border-radius: 8px; /* Slightly larger rounding for consistency */
+  box-sizing: border-box; /* Ensures padding/borders don't affect width */
+  background-color: #fff; /* Ensure background color is applied */
 }
+
 .companyName {
   font-size: 12px;
   color: #0e0e0e;
   margin-bottom: 16px;
 }
 .newsHeading {
-  font-size: 14px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  margin-right: 6px;
+  /* font-size: 14px;
   color: #0e0e0e;
   cursor: pointer;
-  margin-bottom: 16px;
+  margin-bottom: 16px; */
 }
 .rounded {
   border-radius: 5px !important;

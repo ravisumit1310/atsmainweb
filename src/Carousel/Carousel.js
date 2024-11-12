@@ -6,6 +6,7 @@ import KeyboardArrowLeft from '@mui/icons-material/KeyboardArrowLeft';
 import KeyboardArrowRight from '@mui/icons-material/KeyboardArrowRight';
 import SwipeableViews from 'react-swipeable-views';
 import { autoPlay } from 'react-swipeable-views-utils';
+import { useMediaQuery } from '@mui/system';
 
 const AutoPlaySwipeableViews = autoPlay(SwipeableViews);
 
@@ -43,6 +44,9 @@ function Carousel() {
     alert('Slider 1 was Clicked');
   };
 
+  // Check if screen size is mobile (xs breakpoint)
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
   return (
     <Box
       sx={{
@@ -51,6 +55,7 @@ function Carousel() {
         display: 'initial',
         position: 'relative',
         top: '50px',
+        margin: 'auto',
       }}
     >
       <AutoPlaySwipeableViews
@@ -65,60 +70,91 @@ function Carousel() {
               <Box component="div" onClick={() => handleImageClick()}>
                 <Box
                   component="img"
-                  style={{
+                  sx={{
                     width: '100%',
-                    height: '350px',
+                    height: {
+                      xs: '150px', // For mobile view, adjust image size
+                      sm: '360px', // Larger image size for web view
+                    },
                     objectFit: 'cover',
                   }}
                   src={step.imgPath}
                   alt={step.label}
-                />{' '}
+                />
               </Box>
             ) : null}
           </div>
         ))}
       </AutoPlaySwipeableViews>
-      <Box
-        sx={{
-          position: 'absolute',
-          top: '200px',
-          width: '100%',
-          display: 'flex',
-          justifyContent: 'space-between',
-          backgroundColor: 'inherit',
-        }}
-      >
-        <Button
-          sx={{ width: '20px', height: '20px' }}
-          size="small"
-          onClick={handleBack}
+
+      {/* Arrow Buttons */}
+      {!isMobile && ( // Only show the arrow buttons on larger screens (not on mobile)
+        <Box
+          sx={{
+            position: 'absolute',
+            top: '50%',
+            width: '100%',
+            display: 'flex',
+            justifyContent: 'space-between',
+            backgroundColor: 'inherit',
+            zIndex: 1,
+            // On mobile, the arrows should be outside the carousel
+            [theme.breakpoints.down('sm')]: {
+              display: 'none', // Hide the arrows on mobile view
+            },
+          }}
         >
-          {theme.direction === 'rtl' ? (
-            <KeyboardArrowRight
-              sx={{ width: '30px', height: '30px', color: '#777D74' }}
-            />
-          ) : (
-            <KeyboardArrowLeft
-              sx={{ width: '30px', height: '30px', color: '#777D74' }}
-            />
-          )}
-        </Button>
-        <Button
-          sx={{ width: '20px', height: '20px' }}
-          size="small"
-          onClick={handleNext}
-        >
-          {theme.direction === 'rtl' ? (
-            <KeyboardArrowLeft
-              sx={{ width: '30px', height: '30px', color: '#777D74' }}
-            />
-          ) : (
-            <KeyboardArrowRight
-              sx={{ width: '30px', height: '30px', color: '#777D74' }}
-            />
-          )}
-        </Button>
-      </Box>
+          {/* Back Button */}
+          <Button
+            sx={{
+              position: 'absolute',
+              left: '0px',
+              top: '50%',
+              transform: 'translateY(-40%)',
+              backgroundColor: 'rgba(0, 0, 0, 0)',
+              borderRadius: '50%',
+              width: { xs: '15px', sm: '30px' }, // Smaller size for mobile
+              height: { xs: '25px', sm: '30px' }, // Smaller size for mobile
+              '&:hover': {
+                backgroundColor: 'rgba(0, 0, 0, 0)',
+              },
+            }}
+            size="small"
+            onClick={handleBack}
+          >
+            {theme.direction === 'rtl' ? (
+              <KeyboardArrowRight sx={{ color: ' #000000' }} />
+            ) : (
+              <KeyboardArrowLeft sx={{ color: ' #000000' }} />
+            )}
+          </Button>
+
+          {/* Next Button */}
+          <Button
+            sx={{
+              position: 'absolute',
+              right: '10px',
+              top: '50%',
+              transform: 'translateY(-50%)',
+              backgroundColor: 'rgba(0, 0, 0, 0)',
+              borderRadius: '50%',
+              width: { xs: '15px', sm: '30px' }, // Smaller size for mobile
+              height: { xs: '15px', sm: '30px' }, // Smaller size for mobile
+              '&:hover': {
+                backgroundColor: 'rgba(0, 0, 0, 0)',
+              },
+            }}
+            size="small"
+            onClick={handleNext}
+          >
+            {theme.direction === 'rtl' ? (
+              <KeyboardArrowLeft sx={{ color: ' #000000' }} />
+            ) : (
+              <KeyboardArrowRight sx={{ color: ' #000000' }} />
+            )}
+          </Button>
+        </Box>
+      )}
     </Box>
   );
 }

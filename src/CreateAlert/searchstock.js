@@ -10,6 +10,22 @@ import { setTokenID } from '../reduxslices/tokenSlices';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+
+const style = {
+    position: 'relative',
+    height: '500px',  // Increase height for more stock results
+    width: '500px',  // Wider modal for better display
+    overflowY: 'auto',
+    top: '50%',
+    left: '50%',
+    transform: 'translate(-50%, -50%)',
+    bgcolor: '#f9f9f9',  // Lighter background
+    borderRadius: '10px',  // Smoother edges
+    boxShadow: '0px 4px 20px rgba(0, 0, 0, 0.1)',  // Softer shadow
+    p: 4,
+};
+
+
 const debounce = (func, delay) => {
     let timer;
     return (...args) => {
@@ -22,19 +38,17 @@ const debounce = (func, delay) => {
 
 const Search = styled('div')(({ theme }) => ({
     position: 'relative',
-    borderRadius: theme.shape.borderRadius,
-    backgroundColor: alpha(theme.palette.common.white, 0.15),
+    borderRadius: '20px',  // More rounded for a sleek look
+    backgroundColor: '#ffffff',  // White background for clarity
     '&:hover': {
-        backgroundColor: alpha(theme.palette.common.white, 0.25),
+        backgroundColor: '#f0f0f0',  // Slight hover effect
     },
-    marginRight: theme.spacing(2),
-    marginLeft: 0,
     width: '100%',
     [theme.breakpoints.up('sm')]: {
         marginLeft: theme.spacing(3),
-        width: '350px',
+        width: '400px',  // Make the search bar larger
     },
-    boxShadow: '0 3px 5px rgba(0, 0, 0, 0.2)',
+    boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)',  // Subtle shadow for depth
 }));
 
 const SearchIconWrapper = styled('div')(({ theme }) => ({
@@ -79,7 +93,7 @@ export default function AlertSearch({ onStockSelect }) {
             console.log('WebSocket connection opened.');
             searchValueTicker.forEach((tokenID) => {
                 const message = JSON.stringify({
-                    event: 'deleteTicker',
+                    event: 'addTicker',
                     token: tokenID,
                 });
                 ws.send(message);
@@ -89,13 +103,7 @@ export default function AlertSearch({ onStockSelect }) {
 
         ws.onmessage = (event) => {
             const data = JSON.parse(event.data);
-            setWsData((prevData) => {
-                const updatedData = prevData.filter(
-                    (item) => item.tokenID !== data.tokenID
-                );
-                updatedData.push(data);
-                return updatedData;
-            });
+            setWsData(data);
         };
 
         ws.onclose = () => console.log('WebSocket connection closed.');
@@ -106,12 +114,7 @@ export default function AlertSearch({ onStockSelect }) {
         return () => {
             ws.close();
         };
-    }, []);
-
-    const combinedStocks = intraday.map((stock) => {
-        const updatedStock = wsData.find((data) => data.tokenID === stock.tokenID);
-        return updatedStock ? { ...stock, ...updatedStock } : stock;
-    });
+    }, [searchValueTicker]);
 
     const debouncedSearchStocks = React.useCallback(
         debounce((query) => {
@@ -153,6 +156,7 @@ export default function AlertSearch({ onStockSelect }) {
                 return tokens;
             });
         }
+    // eslint-disable-next-line no-use-before-define
     }, [intraday, socket]);
 
     const sendMessageOnOpen = React.useCallback((ws, message) => {
@@ -168,8 +172,7 @@ export default function AlertSearch({ onStockSelect }) {
         if (onStockSelect) {
             onStockSelect({ companyName, tokenID }); // Pass selected stock back to parent
         }
-        setInputValue(''); // Clear input after selection
-        // Navigate if on the main page, otherwise handle modal
+        setInputValue(''); 
         if (location.pathname === '/') {
             navigate(`/companyPage/${companyName}`);
         } else {
@@ -180,7 +183,7 @@ export default function AlertSearch({ onStockSelect }) {
     return (
         <div style={{ display: 'flex', justifyContent: 'center' }}>
             <Box sx={{ flexGrow: 1, display: 'grid', width: 'auto', marginTop: '30px' }}>
-                <Search sx={{ borderRadius: '15px' }}>
+                <Search sx={{ borderRadius: '10px' }}>
                     <SearchIcon />
                     <StyledInputBase
                         placeholder="Search for Stock Mutualfunds & more"
@@ -193,18 +196,30 @@ export default function AlertSearch({ onStockSelect }) {
                 {isLoading && <Typography>Loading...</Typography>}
                 {error && <Typography color="error">Error fetching data</Typography>}
                 {intraday.length > 0 && (
-                    <Box sx={{ width: '342px', height: '263px', marginTop: '50px', backgroundColor: '#fff' }}>
-                        <Grid container>
+                    <Box sx={{ width: '400px', height: '263px', marginTop: '10px', backgroundColor: '#fff' }}>
+                        <Grid container spacing={2} sx={{ padding: '20px' }}>
                             {intraday.map((stock) => (
                                 <Grid item xs={12} key={stock.tokenID}>
-                                    <CardContent sx={{ width: '294px', margin: 'auto', position: 'relative' }}>
-                                        <div
-                                            onClick={() => handleStockSelect(stock.ticker_code, stock.tokenID)} // Handle stock selection
-                                            style={{ cursor: 'pointer' }}
-                                        >
-                                            <Typography variant="h6">{stock.ticker_code} {stock.exchange}</Typography>
-                                            <Typography>{stock.LTP}</Typography>
-                                        </div>
+                                    <CardContent sx={{
+                                        backgroundColor: '#f0f0f0',  // Lighter background for contrast
+                                        borderRadius: '10px',
+                                        padding: '16px',
+                                        transition: 'transform 0.3s',  // Animation on hover
+                                        '&:hover': {
+                                            transform: 'scale(1.05)',  // Slight zoom effect on hover
+                                            cursor: 'pointer',
+                                            backgroundColor: '#ffffff',
+                                        },
+                                    }}
+                                        onClick={() => handleStockSelect(stock.ticker_code, stock.tokenID)}
+                                    >
+                                        <Typography variant="h6" sx={{ fontWeight: 'bold', color: '#333' }}>
+                                            {stock.ticker_code} ({stock.exchange})
+                                        </Typography>
+                                        <Typography variant="body2" sx={{ color: '#666' }}>
+                                            LTP: {wsData?.LTP || ''}
+                                            {console.log('this is the data we are gettting ', stock.LTP)}
+                                        </Typography>
                                     </CardContent>
                                 </Grid>
                             ))}

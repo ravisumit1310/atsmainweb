@@ -212,7 +212,7 @@ export default function SearchBox() {
             <SearchIcon />
           </SearchIconWrapper>
           <StyledInputBase
-            placeholder="Search for Stock Mutualfunds & more"
+            placeholder="Search"
             inputProps={{ 'aria-label': 'search' }}
             value={inputValue}
             onChange={handleInputChange}

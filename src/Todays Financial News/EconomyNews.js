@@ -50,7 +50,7 @@ const EconomyNews = () => {
                 </div>
               ) : (
                 <div style={{ textAlign: 'center', marginTop: '10px' }}>
-                  <p>No image</p>
+                  <p></p>
                 </div>
               )}
             </div>

@@ -97,7 +97,7 @@ const TradingChart = () => {
     if (!isDragging) return;
     e.preventDefault();
     const x = e.pageX - chartRef.current.offsetLeft;
-    const walk = (x - startX) * 3; // Scroll-fast
+    const walk = (x - startX) * 3;
     chartRef.current.scrollLeft = scrollLeft - walk;
   };
 

@@ -15,10 +15,10 @@ export const portfolioApi = createApi({
     prepareHeaders: (headers) => {
       
       // Get the CSRF token and include it in the headers
-      const csrfToken = getCsrfToken();
-      if (csrfToken) {
-        headers.set('X-CSRFToken', csrfToken);
-      }
+      // const csrfToken = getCsrfToken();
+      // if (csrfToken) {
+      //   headers.set('X-CSRFToken', csrfToken);
+      // }
       headers.set('Content-Type', 'application/json');
       return headers;
     },
@@ -41,7 +41,7 @@ export const portfolioApi = createApi({
         method: 'POST',
         url: PORTFOLIO_API, // '/portfolioOperation/'
         headers:{
-          'Content-Type': 'application/json;',
+          'Content-Type': 'application/json',
         },
         body: {
           // clientCode,

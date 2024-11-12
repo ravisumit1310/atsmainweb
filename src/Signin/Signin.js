@@ -113,8 +113,12 @@ const Signin = () => {
                             render={({ field }) => (
                               <input
                                 {...field}
-                                type="number"
+                                type="tel"  // Changed to 'tel' to better handle mobile inputs
                                 placeholder="Enter your Number"
+                                maxLength={10}  // Limit the input to 10 digits
+                                onInput={(e) => {
+                                  e.target.value = e.target.value.replace(/\D/g, '');  // Remove non-numeric characters
+                                }}
                                 style={{ outline: 'none', border: 'none' }}
                               />
                             )}

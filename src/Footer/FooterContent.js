@@ -386,6 +386,14 @@ const FooterContent = () => {
                   >
                     <p>ODR Portal</p>
                   </li>
+                  <li
+                    className="hover-para"
+                    onClick={() => {
+                      window.open("https://investorhelpline.nseindia.com/ClientCollateral/welcomeCLUser");
+                    }}
+                  >
+                    <p>Segregation Report</p>
+                  </li>
                 </ul>
               </div>
             </div>
@@ -579,37 +587,37 @@ const FooterContent = () => {
                   </a>
                 </li>
                 <li>
-                <a
+                  <a
                     href="https://www.instagram.com/atssharebrokers/"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                  <InstagramIcon />
+                    <InstagramIcon />
                   </a>
                 </li>
                 <li>
-                <a
+                  <a
                     href="https://www.youtube.com/channel/UC0IkpBwdzc7Q95pV93rr5YQ/"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                  <YouTubeIcon /></a>
+                    <YouTubeIcon /></a>
                 </li>
                 <li>
-                <a
+                  <a
                     href="https://www.linkedin.com/company/ats-share-brokers/posts/?feedView=all"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                  <LinkedInIcon /></a>
+                    <LinkedInIcon /></a>
                 </li>
                 <li>
-                <a
+                  <a
                     href="https://t.me/atssharemarket"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                  <TelegramIcon /></a>
+                    <TelegramIcon /></a>
                 </li>
               </ul>
             </div>

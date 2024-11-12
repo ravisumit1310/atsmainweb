@@ -4,30 +4,38 @@ import classNames from 'classnames';
 import { ArrowDownward } from '@mui/icons-material';
 import { useNavigate } from 'react-router';
 import { useGetAnalystQuery } from '../redux/Analyst';
+import { useTheme } from '@emotion/react';
+import { useMediaQuery } from '@mui/system';
 
 const Intraday = () => {
   const navigate = useNavigate();
   const handleNavigation = (path) => {
     navigate(path);
-    console.log("Clicked");
+    console.log("Clicked", path);
   };
 
   const [socket, setSocket] = useState(null);
-  const [selectedIndex, setSelectedIndex] = useState(null); // Track the selected index
+  const [selectedIndex, setSelectedIndex] = useState(null);
   const [wsData, setWsData] = useState([]);
   const handleDetails = (index) => {
-    setSelectedIndex((prevIndex) => (prevIndex === index ? null : index)); // Toggle the selected index
+    setSelectedIndex((prevIndex) => (prevIndex === index ? null : index));
   };
 
+  const theme = useTheme();
+
+  // Add a fallback media query string if theme.breakpoints or down method is not available
+  const isMobile = useMediaQuery(theme?.breakpoints?.down('sm') || '(max-width:600px)');
+
+
+
   const { data: analystdata } = useGetAnalystQuery();
-  const intraday = (analystdata && analystdata['equityIntraday']) || []; // Handle case where intraday might be undefined
+  const intraday = (analystdata && analystdata['equityIntraday']) || [];
 
   useEffect(() => {
     const ws = new WebSocket('wss://neuronsoft.in/ws/watchlist/companyInfo/');
 
     ws.onopen = () => {
       console.log('WebSocket connection opened.');
-      // Send subscription messages for all tokenIDs
       if (intraday.length > 0) {
         intraday.forEach((stock) => {
           const message = JSON.stringify({
@@ -35,7 +43,7 @@ const Intraday = () => {
             token: stock.tokenID,
           });
           ws.send(message);
-          console.log(`Sent tokenID ${stock.tokenID} to WebSocket.`);
+          // console.log(`Sent tokenID ${stock.tokenID} to WebSocket.`);
         });
       }
     };
@@ -69,189 +77,63 @@ const Intraday = () => {
 
   return (
     <div>
-      <div
-        className={classNames('politicalnewscontainer', 'scrollable-container')}
-      >
+      <div className="politicalnewscontainer">
         {combinedStocks.map((intra, index) => (
-          <div
-            key={index}
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              margin: '-12px',
-            }}
-          >
-            <div
-              style={{
-                padding: '0.7rem',
-                marginTop: '0.5rem',
-                boxShadow: '0 0.125rem 0.25rem rgba(0, 0, 0, 0.075)',
-                borderRadius: '0.25rem',
-                width: '100%', // Ensures the div takes the full width
-                boxSizing: 'border-box',
-              }}
-            >
+          <div key={index} style={{ display: 'flex', flexWrap: 'wrap', margin: '-12px' }}>
+            <div style={{ padding: '0.7rem', marginTop: '0.5rem', boxShadow: '0 0.125rem 0.25rem rgba(0, 0, 0, 0.075)', borderRadius: '0.25rem', width: '100%', boxSizing: 'border-box' }}>
               <div className="content">
                 <div className="content-img">
                   <div className="imge">
-                    <img
-                      src={intra.logoUrl}
-                      alt="Nifty"
-                      style={{ maxWidth: '100%', maxHeight: '100%' }}
-                    />
+                    <img src={intra.logoUrl} alt="Nifty" style={{ maxWidth: '100%', maxHeight: '100%' }} />
                   </div>
                   <div>
-                    <p className="nifty">{intra.ticker_code}</p>
-                    <p className="opencls">{intra.status}</p>
-                    <p className="opencls">{intra.tokenID}</p>
+                    <p className="nifty" style={{ margin: 0 }}>{intra.ticker_code}</p>
+                    <p className="opencls" style={{ margin: 0 }}>{intra.status}</p>
+                    <p className="opencls" style={{ margin: 0 }}>{intra.tokenID}</p>
                   </div>
                 </div>
 
-                <div
-                  className="butn"
-                  // onClick={() => handleNavigation('/companypage/colpal/')}
-                  onClick={() => handleNavigation('/companypage/${intra.ticker_code}/')}
-                >
-                  <p
-                    style={{
-                      padding: '0 12px',
-                      backgroundColor: '#d1ffdd',
-                      color: '#34a853',
-                      fontSize: '12px',
-                      cursor: 'pointer',
-                      borderRadius: '8px',
-                      height: '30px',
-                      width: 'auto',
-                      display: 'flex',
-                      alignItems: 'center',
-                      marginTop: '5px',
-                      marginBottom: '5px',
-                    }}
-                  >
-                    {/* buy */}
+                <div className="butn" onClick={() => handleNavigation(`/companyPage/${intra.ticker_code}/`)}>
+                  <p style={{ padding: '0 12px', backgroundColor: '#d1ffdd', color: '#34a853', fontSize: '12px', cursor: 'pointer', borderRadius: '8px', height: '30px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginRight: '8px' }}>
                     {intra.orderside}
                   </p>
                 </div>
 
-                <div className="cmp">
-                  <p
-                    style={{
-                      marginBottom: '0px',
-                      fontSize: '0.783rem',
-                      fontFamily: 'sans-serif',
-                      display: 'flex',
-                      justifyContent: 'center',
-                      color: '#777D74',
-                      alignItems: 'center',
-                    }}
-                  >
-                    CMP:
-                    <span style={{ fontSize: '0.785rem', fontWeight: 600 }}>
-                      {' '}
-                      {intra.LTP || 'N/A'} {/* Show combined CMP value */}
-                    </span>
+                <div className="cmp" style={{ marginLeft: isMobile ? '0' : 'auto', marginTop: isMobile ? '10px' : '0' }}>
+                  <p style={{ marginTop: '10px', fontSize: '0.783rem', fontFamily: 'sans-serif', color: '#777D74' }}>
+                    CMP: <span style={{ fontSize: '0.785rem', fontWeight: 600 }}>{intra.LTP || 'N/A'}</span>
                   </p>
-                  <div
-                    className="rednumber"
-                    style={{ justifyContent: 'start', display: 'flex' }}
-                  >
-                    <p
-                      className={intra.Change <= 0 ? 'red-text' : 'green-text'}
-                      style={{
-                        fontSize: '12px',
-                      }}
-                    >
-                      {intra.Change !== undefined
-                        ? intra.Change.toFixed(2)
-                        : 'N/A'}{' '}
-                      {/* Format to two decimal places */}
+                  <div className="rednumber" style={{ display: 'flex', justifyContent: 'start' }}>
+                    <p className={intra.Change <= 0 ? 'red-text' : 'green-text'} style={{ fontSize: '12px', marginRight: '5px' }}>
+                      {intra.Change !== undefined ? intra.Change.toFixed(2) : 'N/A'}
                     </p>
-
-                    <p
-                      className={
-                        intra.percentageChange <= 0 ? 'red-text' : 'green-text'
-                      }
-                      style={{
-                        fontSize: '12px',
-                        marginTop: '0px',
-                      }}
-                    >
-                      {intra.percentageChange !== undefined
-                        ? `(${intra.percentageChange})`
-                        : 'N/A'}{' '}
-                      {/* Show combined percentage change */}
+                    <p className={intra.percentageChange <= 0 ? 'red-text' : 'green-text'} style={{ fontSize: '12px', margin: 0 }}>
+                      {intra.percentageChange !== undefined ? `(${intra.percentageChange})` : 'N/A'}
                     </p>
                   </div>
                 </div>
 
-                <p
-                  onClick={() => handleDetails(index)}
-                  className="icn"
-                  style={{
-                    padding: '0.2rem',
-                    display: 'flex',
-                    alignItems: 'center',
-                  }}
-                >
+                <p onClick={() => handleDetails(index)} className="icn" style={{ padding: '0.2rem', display: 'flex', alignItems: 'center' }}>
                   <ArrowDownward sx={{ height: '15px' }} />
                 </p>
               </div>
+
               {selectedIndex === index && (
-                <div style={{ display: 'flex' }}>
-                  <table
-                    style={{
-                      width: '100%',
-                      marginBottom: '14px',
-                      color: '#212529',
-                    }}
-                  >
+                <div style={{ display: 'flex', marginTop: '10px' }}>
+                  <table style={{ width: '100%', color: '#212529' }}>
                     <thead>
-                      <tr>
-                        <th></th>
-                        <th></th>
-                        <th></th>
-                        <th></th>
-                      </tr>
+                      <tr><th></th><th></th><th></th><th></th></tr>
                     </thead>
                     <tbody className="tdsint">
                       <tr>
-                        <td>
-                          <p style={{ marginBottom: '0px' }}>
-                            Date:{' '}
-                            <span>
-                              {' '}
-                              {new Date(intra.created).toLocaleDateString()}
-                            </span>
-                          </p>
-                          <p style={{ marginBottom: '0px' }}>
-                            TGT Date:{' '}
-                            <span>
-                              {new Date(intra.targetDate).toLocaleDateString()}
-                            </span>
-                          </p>
-                        </td>
-                        <td>
-                          <p style={{ marginBottom: '0px' }}>Entry Price</p>
-                          <p style={{ marginBottom: '0px' }}>
-                            {intra.entryPrice}
-                          </p>
-                        </td>
-                        <td>
-                          <p style={{ marginBottom: '0px' }}>Target</p>
-                          <p style={{ marginBottom: '0px' }}>
-                            {intra.targetPrice}
-                          </p>
-                        </td>
-                        <td>
-                          <p style={{ marginBottom: '0px' }}>Stop Loss</p>
-                          <p style={{ marginBottom: '0px' }}>
-                            {intra.stopLossPrice}
-                          </p>
-                        </td>
+                        <td><p>Date: {new Date(intra.created).toLocaleDateString()}</p></td>
+                        <td><p>Entry Price: {intra.entryPrice}</p></td>
+                        <td><p>Target: {intra.targetPrice}</p></td>
+                        <td><p>Stop Loss: {intra.stopLossPrice}</p></td>
                       </tr>
                     </tbody>
                   </table>
-                </div> // Show details only for the selected index
+                </div>
               )}
             </div>
           </div>
