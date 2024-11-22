@@ -37,6 +37,7 @@
   margin-left: -15px;
 }
 .rowfoot {
+  width: 100%;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -184,7 +185,7 @@ ul .hover-para p:hover {
   }
   .row {
     position: relative;
-    top: 50px;
+    bottom: 5px;
   }
 }
 

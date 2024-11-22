@@ -19,34 +19,47 @@ const CreateAlert = () => {
   const [errorMessage, setErrorMessage] = useState("");
   const [modalOpen, setModalOpen] = useState(true);
   const [selectedStock, setSelectedStock] = useState({ name: "", tokenId: "" });
-  const [csrfToken, setCsrfToken] = useState(null); // CSRF token state
+  // const [csrfToken, setCsrfToken] = useState(null); // CSRF token state
+  const [clientCode, setClientCode] = useState('');
 
   const tokenID = useSelector((state) => state.token.tokenID);
   const companyName = useSelector((state) => state.token.companyName);
 
-
-  const fetchCsrfToken = async () => {
-    try {
-      const response = await fetch('http://127.0.0.1:8000/csrf/', {
-        method: 'GET',
-        credentials: 'include',  // Ensure credentials are included in the request
-        headers: {
-            'Content-Type': 'application/json',
-        }
-    })
-    
-      const data = await response.json();
-      setCsrfToken(data.csrfToken); // Store CSRF token in state
-      return data.csrfToken;
-    } catch (error) {
-      console.error('Error fetching CSRF token:', error);
-      return null;
-    }
-  };
-
   useEffect(() => {
-    fetchCsrfToken(); // Fetch CSRF token when component mounts
-  }, []);
+    var storedData = JSON.parse(localStorage.getItem('verifiedData'));
+    if (storedData && storedData.data) {
+      setClientCode(storedData.data);
+      console.log("=================================== storedData ====================================");
+      console.log(storedData);
+    }
+    // console.log("here is the datas", storedData.session);
+    console.log("stored data - ", storedData);
+  }, [clientCode]);
+
+  console.log('this is the client code in create alert --> ', clientCode)
+
+  // const fetchCsrfToken = async () => {
+  //   try {
+  //     const response = await fetch('http://127.0.0.1:8000/csrf/', {
+  //       method: 'GET',
+  //       credentials: 'include',  // Ensure credentials are included in the request
+  //       headers: {
+  //           'Content-Type': 'application/json',
+  //       }
+  //   })
+
+  //     const data = await response.json();
+  //     setCsrfToken(data.csrfToken); // Store CSRF token in state
+  //     return data.csrfToken;
+  //   } catch (error) {
+  //     console.error('Error fetching CSRF token:', error);
+  //     return null;
+  //   }
+  // };
+
+  // useEffect(() => {
+  //   fetchCsrfToken(); // Fetch CSRF token when component mounts
+  // }, []);
 
   const handleStockSelect = (companyName, tokenID) => {
     console.log("Selected Stock:", companyName, tokenID);
@@ -68,6 +81,7 @@ const CreateAlert = () => {
     console.log("makeAlert hit --");
 
     const alertData = {
+      clientCode: clientCode,
       exchange: "NSE",
       frequency: alertFrequency,
       segment: "A",
@@ -124,11 +138,11 @@ const CreateAlert = () => {
       setErrorMessage("Please fill out all fields");
     }
   }
-  
+
 
   const handleCreateAlertClick = () => {
     console.log("Stock Name:", selectedStock.name.companyName);
-    
+
     if (!selectedStock.name.companyName || !triggerCondition || !triggerValue || !alertFrequency || !alertName) {
       setErrorMessage("Please fill out all fields.");
       return;

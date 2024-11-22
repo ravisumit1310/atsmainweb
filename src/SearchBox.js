@@ -33,7 +33,7 @@ const Search = styled('div')(({ theme }) => ({
   width: '100%',
   [theme.breakpoints.up('sm')]: {
     marginLeft: theme.spacing(3),
-    width: '350px',
+    width: '400px',
   },
   boxShadow: '0 3px 5px rgba(0, 0, 0, 0.2)',
 }));
@@ -56,7 +56,7 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
     transition: theme.transitions.create('width'),
     width: '100%',
     [theme.breakpoints.up('md')]: {
-      width: '270px',
+      width: '290px',
     },
   },
 }));
@@ -212,7 +212,7 @@ export default function SearchBox() {
             <SearchIcon />
           </SearchIconWrapper>
           <StyledInputBase
-            placeholder="Search"
+            placeholder="Search for stock, mutual funds & more"
             inputProps={{ 'aria-label': 'search' }}
             value={inputValue}
             onChange={handleInputChange}
@@ -335,13 +335,13 @@ export default function SearchBox() {
                             style={{
                               color:
                                 isNaN(stock.percentageChange) ||
-                                stock.percentageChange >= 0
+                                  stock.percentageChange >= 0
                                   ? '#34a853' // Green color for 0 or positive values
                                   : '#dc3545', // Red color for negative values
                             }}
                           >
                             {isNaN(stock.percentageChange) ||
-                            stock.percentageChange === undefined
+                              stock.percentageChange === undefined
                               ? '0%'
                               : `${stock.percentageChange}%`}
                           </span>
@@ -358,8 +358,8 @@ export default function SearchBox() {
                             {isNaN(stock.Change) || stock.Change === undefined
                               ? '+0'
                               : stock.Change >= 0
-                              ? `+${formatChange(stock.Change)}`
-                              : `${formatChange(stock.Change)}`}
+                                ? `+${formatChange(stock.Change)}`
+                                : `${formatChange(stock.Change)}`}
                           </span>
                         </p>
                       </div>

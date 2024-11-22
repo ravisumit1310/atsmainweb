@@ -51,7 +51,7 @@ const Annual = () => {
         <tbody>
           {reportData.length > 0 ? (
             [...reportData]
-              .sort((a, b) => b.year - a.year) // Sort in descending order based on the year
+              .sort((a, b) => b.year - a.year)
               .map((report, index) => (
                 <tr key={index}>
                   <td>

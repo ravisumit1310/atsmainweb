@@ -25,7 +25,7 @@ const FooterContent = () => {
         width: "100%",
         display: "flex",
         justifyContent: "center",
-        backgroundColor: "#f8f9fa",
+        backgroundColor: "white",
         position: "relative",
         top: "70px",
       }}
@@ -460,71 +460,28 @@ const FooterContent = () => {
                   anytime.
                 </p>
                 <p>
-                  ATS: CDSL SEBI- Registration Number-IN-DP-CDSL-656-2012 | DP
-                  ID- 12074300 | BSE Membership Code-6481| BSE SEBI Registration
-                  Number- Capital Market -INB011384030 | Derivatives-
-                  INF011384030 | NSE Membership Code-13840 | NSE SEBI
-                  Registration Number – Capital Market –INB231384034 |
-                  Derivatives- INF231384034 Currency Market-INE231384034 |
-                  MCX-SX Membership Code- 73800 | MCX-SX SEBI Registration
-                  Number -Currency Market-INE261384031| ATS: MCX Membership Code
-                  : 10795 | FMC Code: MCX/TCM/CORP/0039 | NCDEX Membership Code:
-                  00278 | FMC Registration Code: NCDEX/TCM/CORP/0322.
+                  ATS: CDSL SEBI Registration Number - IN-DP-CDSL-656-2012 | DP ID - 12074300 | BSE Membership Code - 6481 | BSE SEBI Registration Number - Capital Market: INB011384030 | Derivatives: INF011384030 | NSE Membership Code - 13840 | NSE SEBI Registration Number – Capital Market: INB231384034 | Derivatives: INF231384034 | Currency Market: INE231384034 | MCX-SX Membership Code - 73800 | MCX-SX SEBI Registration Number - Currency Market: INE261384031 | ATS: MCX Membership Code - 10795 | FMC Code: MCX/TCM/CORP/0039 | NCDEX Membership Code - 00278 | FMC Registration Code: NCDEX/TCM/CORP/0322.
                 </p>
                 <p>
-                  The Stock Exchange, Mumbai is not in any manner answerable,
-                  responsible or liable to any person or persons for any acts of
-                  omission or commission, errors, mistakes and/or violation,
-                  actual or perceived, by us or our partners, agents, associates
-                  etc., of any of the Rules, Regulations, Bye-laws of the Stock
-                  Exchange, Mumbai, SEBI Act or any other laws in force from
-                  time to time. The Stock Exchange, Mumbai is not answerable,
-                  responsible or liable for any information on this Website or
-                  for any services rendered by our employees, our servants, and
-                  us.
+                  The Stock Exchange, Mumbai is not responsible or liable in any way to any individual or group for acts of omission, commission, errors, mistakes, or violations—whether actual or perceived—committed by us, our partners, agents, or associates, in relation to the Rules, Regulations, and Bye-laws of the Stock Exchange, Mumbai, the SEBI Act, or any other prevailing laws. Furthermore, the Stock Exchange, Mumbai holds no responsibility or liability for any information provided on this website or for any services rendered by us, our employees, or servants.
                 </p>
                 <p>
-                  No need to issue cheques by investors while subscribing to
-                  IPO. Just write the bank account number and sign in the
-                  application form to authorise your bank to make payment in
-                  case of allotment. No worries for refund as the money remains
-                  in investor's account.
+                  Investors no longer need to issue cheques when subscribing to an IPO. Simply provide your bank account number and sign the application form to authorize your bank to make the payment upon allotment. There’s no need to worry about refunds, as the funds remain in your account until allocation.
                 </p>
                 <p>
-                  KYC is one time exercise while dealing in securities markets -
-                  once KYC is done through a SEBI registered intermediary
-                  (broker, DP, Mutual Fund etc.), you need not undergo the same
-                  process again when you approach another intermediary
+                  KYC (Know Your Customer) is a one-time process when dealing in the securities market. Once completed through a SEBI-registered intermediary such as a broker, DP, or mutual fund, you won’t need to repeat it when working with other intermediaries.
                 </p>
                 <p>
-                  "Attention investors: 1) Stock brokers can accept securities
-                  as margins from clients only by way of pledge in the
-                  depository system w.e.f September 01, 2020. 2) Update your
-                  e-mail and phone number with your stock broker / depository
-                  participant and receive OTP directly from depository on your
-                  e-mail and/or mobile number to create pledge. 3) Check your
-                  securities / MF / bonds in the consolidated account statement
-                  issued by NSDL/CDSL every month.......... Issued in the
-                  interest of Investors"
+                  Attention Investors: As of September 1, 2020, stock brokers can only accept securities as margins from clients through a pledge within the depository system. To ensure a smooth process, please update your email and phone number with your stock broker or depository participant, so you can receive OTPs directly from the depository for creating pledges. Additionally, it is important to regularly review your securities, mutual funds, and bonds in the consolidated account statement issued each month by NSDL/CDSL. This notice is issued in the interest of investors.
                 </p>
                 <p>
-                  "Prevent unauthorised transactions in your account. Update
-                  your mobile numbers/email IDs with your stock brokers. Receive
-                  information of your transactions directly from Exchange on
-                  your mobile/email at the end of the day. Issued in the
-                  interest of investors. KYC is one time exercise while dealing
-                  in securities markets - once KYC is done through a SEBI
-                  registered intermediary (broker, DP, Mutual Fund etc.), you
-                  need not undergo the same process again when you approach
-                  another intermediary." Dear Investor, if you are subscribing
-                  to an IPO, there is no need to issue a cheque. Please write
-                  the Bank account number and sign the IPO application form to
-                  authorize your bank to make payment in case of allotment. In
-                  case of non allotment the funds will remain in your bank
-                  account. As a business we don't give stock tips, and have not
-                  authorized anyone to trade on behalf of others. If you find
-                  anyone claiming to be part of ATS and offering such services,
-                  please create a{" "}
+                  To prevent unauthorized transactions in your account, please update your mobile number and email ID with your stock broker. This will allow you to receive direct transaction information from the Exchange on your mobile and email at the end of each day. This notice is issued in the interest of investors.
+                  <br />
+                  KYC (Know Your Customer) is a one-time process when dealing in the securities markets. Once your KYC is completed through a SEBI-registered intermediary such as a broker, depository participant (DP), or mutual fund, you do not need to repeat the process with other intermediaries.
+                  <br />
+                  Dear Investor, if you are subscribing to an IPO, there is no need to issue a cheque. Simply provide your bank account number and sign the IPO application form to authorize your bank to make the payment in case of allotment. If the allotment is not made, the funds will remain in your bank account.
+                  <br />
+                  As a business, we do not provide stock tips and have not authorized anyone to trade on behalf of others. If you encounter anyone claiming to represent ATS and offering such services, please report it.{" "}
                 </p>
                 <p>
                   <u>Registered Office Address:</u> ATS Share Brokers Pvt Ltd,
@@ -568,11 +525,11 @@ const FooterContent = () => {
             </div>
             <div className="last">
               <ul className="row">
-                <li>Disclaimer</li>
+                <li onClick={() => handleNavigation("/desc/")}>Disclaimer</li>
                 <li>Sitemap</li>
-                <li>Terms & Condition</li>
-                <li>Privacy Policy</li>
-                <li>Theft Identity</li>
+                <li onClick={() => handleNavigation("/tnc/")}>Terms & Condition</li>
+                <li onClick={() => handleNavigation("/privacypolicy/")}>Privacy Policy</li>
+                <li onClick={() => handleNavigation("/theft-identity/")}>Theft Identity</li>
               </ul>
             </div>
             <div className="icn">

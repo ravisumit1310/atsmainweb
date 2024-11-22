@@ -2,15 +2,31 @@ import { ArrowDownward, ArrowUpward } from '@mui/icons-material';
 import React, { useEffect, useState } from 'react';
 import '../App.css';
 import classNames from 'classnames';
+import { useNavigate } from 'react-router';
 import '../Todays Financial News/Politicalnews.css';
 import { useGetTrendsQuery } from '../redux/Markettrends';
 import './Markettrend.css';
+import { useDispatch } from 'react-redux';
+import { setTokenID } from '../reduxslices/tokenSlices';
+
 const Gainers = () => {
+
+  const dispatch = useDispatch();
+
+  const navigate = useNavigate();  
+  const handleNavigation = (companyName, tokenID) => {
+    console.log("IntraDay ----->>>>>>", tokenID);
+    dispatch(setTokenID({ companyName, tokenID }));
+    navigate(`/companyPage/${companyName}`);
+  };
+
   const [socket, setSocket] = useState(null);
   const [selectedIndex, setSelectedIndex] = useState(null); // Track the selected index
   const [wsData, setWsData] = useState([]);
   const { data: trendData } = useGetTrendsQuery();
 
+
+console.log("===========>>",trendData);
   const mostactive = (trendData && trendData['gainersStocks']) || [];
   useEffect(() => {
     const ws = new WebSocket('wss://neuronsoft.in/ws/watchlist/companyInfo/');
@@ -25,7 +41,7 @@ const Gainers = () => {
             token: stock.tokenID,
           });
           ws.send(message);
-          console.log(`Sent tokenID ${stock.tokenID} to WebSocket.`);
+          console.log(`Gainers Sent tokenID ${stock.tokenID} to WebSocket.`);
         });
       }
     };
@@ -51,11 +67,12 @@ const Gainers = () => {
       ws.close();
     };
   }, [mostactive]);
+
   const combinedStocks = mostactive.map((stock) => {
     const updatedStock = wsData.find((data) => data.tokenID === stock.tokenID);
     return updatedStock ? { ...stock, ...updatedStock } : stock;
   });
-  console.log("this is the combined stock ----------------->",combinedStocks);
+  // console.log("this is the combined stock ----------------->",combinedStocks);
   return (
     <div>
       <div
@@ -163,6 +180,7 @@ const Gainers = () => {
                     height: '20px',
                     width: '10%',
                   }}
+                  onClick={()=> handleNavigation(stock.ticker_code, stock.tokenID)}
                 >
                   <p
                     className={
@@ -194,7 +212,7 @@ const Gainers = () => {
                     marginTop: '0px',
                   }}
                 >
-                  {stock.Change !== undefined ? stock.Change.toFixed(2) : 'N/A'}
+                  {stock.Change !== undefined ? stock.Change.toFixed(2) : ''}
                 </p>
 
                 <p

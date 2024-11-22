@@ -70,7 +70,7 @@ const Commodity = () => {
   return (
     <div>
       <div
-        className={classNames('politicalnewscontainer', 'scrollable-container')}
+        className={classNames('politicalnewscontainer')}
       >
         {combinedStocks.map((intra, index) => (
           <div

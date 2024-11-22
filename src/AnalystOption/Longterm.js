@@ -4,11 +4,18 @@ import classNames from 'classnames';
 import { ArrowDownward } from '@mui/icons-material';
 import { useNavigate } from 'react-router';
 import { useGetAnalystQuery } from '../redux/Analyst';
+import { useDispatch } from 'react-redux';
+import { setTokenID } from '../reduxslices/tokenSlices';
 
 const Longterm = () => {
+
+  const dispatch = useDispatch();
+
   const navigate = useNavigate();
-  const handleNavigation = (path) => {
-    navigate(path);
+  const handleNavigation = (companyName, tokenID) => {
+    console.log("IntraDay ----->>>>>>", tokenID);
+    dispatch(setTokenID({ companyName, tokenID }));
+    navigate(`/companyPage/${companyName}`);
   };
 
   const [socket, setSocket] = useState(null);
@@ -108,7 +115,7 @@ const Longterm = () => {
                 <div
                 
                   className="butn"
-                  onClick={() => handleNavigation(`/companyPage/${intra.tokenID}/`)}
+                  onClick={() => handleNavigation(intra.ticker_code, intra.tokenID)}
                 >
                   <p
                     style={{
@@ -140,7 +147,7 @@ const Longterm = () => {
                   marginBottom: '2px',
                 }}
                   className="butn"
-                  onClick={() => handleNavigation('/companypage/colpal/')}
+                  onClick={() => handleNavigation(intra.ticker_code, intra.tokenID)}
                 >
                   <p
                     style={{

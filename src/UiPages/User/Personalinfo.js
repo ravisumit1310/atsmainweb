@@ -61,19 +61,12 @@ useEffect(()=>{
 },[userData,error]);
 
 // useEffect(() => {
-//   console.log("Fetching token:", profileToken, "and phoneNumber:", phoneNumber);
-//   if (error) {
-//     console.error("Error while fetching user data:", error);
+//   const storedUserProfile = JSON.parse(localStorage.getItem('usersProfileData'));
+//   if (storedUserProfile) {
+//     console.log("Loaded profile from localStorage:", storedUserProfile);
+//     setUserProfileData(storedUserProfile);
 //   }
-// }, [userData, error, profileToken, phoneNumber]);
-
-useEffect(() => {
-  const storedUserProfile = JSON.parse(localStorage.getItem('usersProfileData'));
-  if (storedUserProfile) {
-    console.log("Loaded profile from localStorage:", storedUserProfile);
-    setUserProfileData(storedUserProfile);
-  }
-}, []); 
+// }, []); 
 
 
   if (tokenLoading || isLoading) {

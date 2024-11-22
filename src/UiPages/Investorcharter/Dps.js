@@ -160,73 +160,71 @@ const Dps = () => {
                 Description of services provided by the Depository through
                 DepositoryParticipants (DPs) to investors
               </h5>
-              <p>Basic Services</p>
-              <table className="dp-table">
-                <thead>
-                  <tr>
-                    <th>S.No</th>
-                    <th>Brief about the Activity / Service</th>
-                    <th>
-                      Expected Timelines for processing by the DP after receipt
-                      of proper documents
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>1</td>
-                    <td>Dematerialization of securities</td>
-                    <td>7 days</td>
-                  </tr>
-                  <tr>
-                    <td>2</td>
-                    <td>Rematerialization of securities</td>
-                    <td>7 days</td>
-                  </tr>
-                  <tr>
-                    <td>3</td>
-                    <td>Mutual Fund Conversion / Destatementization</td>
-                    <td>5 days</td>
-                  </tr>
-                  <tr>
-                    <td>4</td>
-                    <td>
-                      <td>
-                        Re-conversion / Restatementisation of Mutual fund units
-                      </td>
-                    </td>
-                    <td>7 days</td>
-                  </tr>
-                  <tr>
-                    <td>5</td>
-                    <td>Transmission of securities</td>
-                    <td>7 days</td>
-                  </tr>
-                  <tr>
-                    <td>6</td>
-                    <td>Registering pledge request</td>
-                    <td>15 days</td>
-                  </tr>
-                  <tr>
-                    <td>7</td>
-                    <td>Closure of demat account</td>
-                    <td>30 days</td>
-                  </tr>
-                  <tr>
-                    <td>8</td>
-                    <td>Settlement Instruction</td>
-                    <td>
-                      Depositories to accept physical DIS for pay-in of
-                      securities up to 4 p.m. and DIS in electronic form up to 6
-                      p.m. on T+1 day
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+              <div className="table-container">
+                <div className="table-wrapper">
+                  <div className="table-header">
+                    <h1>Basic Services</h1>
+                  </div>
+                  <div className="table-responsive">
+                    <table className="table dp-table">
+                      <thead>
+                        <tr>
+                          <th>S.No</th>
+                          <th>Activity / Service Description</th>
+                          <th>Expected Timelines for Processing by the DP After Receipt of Proper Documents</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr className="table-row">
+                          <td>1</td>
+                          <td>Dematerialization of securities</td>
+                          <td>7 days</td>
+                        </tr>
+                        <tr className="table-row">
+                          <td>2</td>
+                          <td>Rematerialization of securities</td>
+                          <td>7 days</td>
+                        </tr>
+                        <tr className="table-row">
+                          <td>3</td>
+                          <td>Mutual Fund Conversion / Destatementization</td>
+                          <td>5 days</td>
+                        </tr>
+                        <tr className="table-row">
+                          <td>4</td>
+                          <td>Re-conversion / Restatementization of Mutual Fund Units</td>
+                          <td>7 days</td>
+                        </tr>
+                        <tr className="table-row">
+                          <td>5</td>
+                          <td>Transmission of securities</td>
+                          <td>7 days</td>
+                        </tr>
+                        <tr className="table-row">
+                          <td>6</td>
+                          <td>Registering a pledge request</td>
+                          <td>15 days</td>
+                        </tr>
+                        <tr className="table-row">
+                          <td>7</td>
+                          <td>Closure of demat account</td>
+                          <td>30 days</td>
+                        </tr>
+                        <tr className="table-row">
+                          <td>8</td>
+                          <td>Settlement Instructions</td>
+                          <td>Depositories will accept physical DIS for pay-in of securities up to 4 p.m. and DIS in electronic form up to 6 p.m. on T+1 day.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+
+
               <p>
-                Depositories provide special services like pledge,
-                hypothecation, internet-based services etc. in addition to their
-                core services and these include
+                Depositories provide special services, such as pledge, hypothecation, and internet-based services, in addition to their core services, which include:
               </p>
               <table className="dp-table">
                 <thead>

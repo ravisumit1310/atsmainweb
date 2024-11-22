@@ -12,6 +12,7 @@ export const CreateAlertConnect = createApi({
     createAlert: builder.mutation({
       query: (
         {
+          clientCode,
           exchange,
           frequency,
           segment,
@@ -25,6 +26,7 @@ export const CreateAlertConnect = createApi({
         url: '/api/create-alert/',
         method: 'POST',
         body: {
+          clientCode,
           exchange,
           frequency,
           segment,

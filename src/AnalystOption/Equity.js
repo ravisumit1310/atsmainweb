@@ -67,13 +67,13 @@ const Equity = () => {
           onClick={() => setSelected('Shortterm')}
           sx={getSubButtonStyles('Shortterm')}
         >
-          Shortterm
+          Short Term
         </Button>
         <Button
           onClick={() => setSelected('Longterm')}
           sx={getSubButtonStyles('Longterm')}
         >
-          Longterm
+          Long Term
         </Button>
       </div>
       {rendercomponent()}

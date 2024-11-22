@@ -34,6 +34,8 @@ import closureApi from '../redux/Closure';
 import { SegmentApi } from '../redux/SegmentAddition';
 import CreateAlertConnect from '../redux/Alert';
 import { postsApi } from '../redux/getpost';
+import ticketApi from '../redux/CreateTIcket';
+import grievanceApi from '../redux/Grievance';
 
 export const store = configureStore({
   reducer: {
@@ -68,6 +70,8 @@ export const store = configureStore({
     [SegmentApi.reducerPath]: SegmentApi.reducer,
     [CreateAlertConnect.reducerPath]: CreateAlertConnect.reducer,
     [postsApi.reducerPath]: postsApi.reducer,
+    [ticketApi.reducerPath]: postsApi.reducer,
+    [grievanceApi.reducerPath]: postsApi.reducer,
     token: tokenReducer,
   },
   middleware: (getDefaultMiddleware) =>
@@ -104,4 +108,6 @@ export const store = configureStore({
       .concat(SegmentApi.middleware)
       .concat(CreateAlertConnect.middleware)
       .concat(postsApi.middleware)
+      .concat(ticketApi.middleware)
+      .concat(grievanceApi.middleware)
 });

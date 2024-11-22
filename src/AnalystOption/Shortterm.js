@@ -4,12 +4,17 @@ import classNames from 'classnames';
 import { ArrowDownward } from '@mui/icons-material';
 import { useNavigate } from 'react-router';
 import { useGetAnalystQuery } from '../redux/Analyst';
+import { setTokenID } from '../reduxslices/tokenSlices';
+import { useDispatch } from 'react-redux';
 
 const Shortterm = () => {
+  const dispatch = useDispatch();
+
   const navigate = useNavigate();
-  const handleNavigation = (path) => {
-    console.log('Navigating to:', path);
-    navigate(path);
+  const handleNavigation = (companyName, tokenID) => {
+    console.log("IntraDay ----->>>>>>", tokenID);
+    dispatch(setTokenID({ companyName, tokenID }));
+    navigate(`/companyPage/${companyName}`);
   };
 
 
@@ -109,11 +114,11 @@ const Shortterm = () => {
 
                 <div
                   className="butn"
-                  onClick={() => handleNavigation(`/companyPage/${intra.tokenID}/`)}
+                  onClick={() => handleNavigation(intra.ticker_code, intra.tokenID)}
                 >
                   <p
                     style={{
-                      paddingLeft: '5px',
+                      marginLeft: '20px',
                       color: '#000000',
                       fontSize: '12px',
                       fontWeight: '400',
@@ -131,7 +136,7 @@ const Shortterm = () => {
 
                 <div
                   style={{
-                    paddingLeft: '20px',
+                    paddingLeft: '2px',
                     fontSize: '12px',
                     fontWeight: '400',
                     cursor: 'pointer',
@@ -142,7 +147,7 @@ const Shortterm = () => {
                     marginBottom: '2px',
                   }}
                   className="butn"
-                  onClick={() => handleNavigation(`/companyPage/${intra.tokenID}/`)}
+                  onClick={() => handleNavigation(intra.ticker_code, intra.tokenID)}
                 >
                   <p
                     style={{

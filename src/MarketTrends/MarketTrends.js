@@ -5,12 +5,13 @@ import Lossers from './Lossers';
 import { Button } from '@mui/material';
 
 const MarketTrends = () => {
-  const [selectedComponent, setSelectedComponent] = useState('MostActive');
+  const [selectedComponent, setSelectedComponent] = useState('Gainers');
 
   const renderComponent = () => {
     switch (selectedComponent) {
       case 'Gainers':
-        return <MostActive />;
+        // return <MostActive />;
+        return <Gainer />;
       case 'Lossers':
         return <Lossers />;
       default:
@@ -51,7 +52,7 @@ const MarketTrends = () => {
         borderRadius: '10px',
         minHeight: '350px',
         maxHeight: '590px',
-      overflowY: 'auto',
+        overflowY: 'auto',
       }}
     >
       <h5
@@ -84,12 +85,12 @@ const MarketTrends = () => {
             marginTop: '20px',
           }}
         >
-          <Button
+          {/* <Button
             onClick={() => setSelectedComponent('MostActive')}
             sx={getButtonStyles('MostActive')}
           >
             MostActive
-          </Button>
+          </Button> */}
           <Button
             onClick={() => setSelectedComponent('Gainers')}
             sx={getButtonStyles('Gainers')}

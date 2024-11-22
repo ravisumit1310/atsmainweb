@@ -31,6 +31,7 @@ import {
   useRatiosMutation,
   useShareHolderMutation,
 } from '../redux/p&l';
+import Intraday from '../AnalystOption/Intraday';
 
 const CompanyPages = () => {
   const [col, setCol] = useState(false);
@@ -154,6 +155,7 @@ const CompanyPages = () => {
     CashFlow,
     Ratios,
     ShareHolding,
+    Intraday,
   ]);
 
   const navigate = useNavigate();
@@ -171,8 +173,8 @@ const CompanyPages = () => {
     switch (componet) {
       case 'Overview':
         return <Overview />;
-      case 'events':
-        return <Events />;
+      // case 'events':
+      //   return <Events />;
       case 'annual':
         return <Annual />;
       default:
@@ -219,96 +221,18 @@ const CompanyPages = () => {
           }}
         >
           <div
-      style={{
-        position: 'absolute',
-        display: 'flex',
-        marginTop: 2,
-        marginBottom: 4,
-        width: '100%',
-        justifyContent: 'center',
-        alignItems: 'center',
-      }}
-    >
-      {/* <div
-        style={{
-          border: userData ? '1px solid #34a853' : '1px solid #ff3d00',
-          width: '85%',
-          backgroundColor: userData ? '#d1ffdd' : '#fbe9e7',
-          padding: '0.5rem',
-          borderRadius: '0.25rem',
-          position: 'relative',
-        }}
-      >
-        {userData ? (
-          <>
-          <p style={{ color: '#34a853', fontSize: '14px', paddingLeft: '10px' }}>
-          "Dive into the world of investing and trading with our pocket web-app. 💰🚀
+            style={{
+              position: 'absolute',
+              display: 'flex',
+              marginTop: 2,
+              marginBottom: 4,
+              width: '100%',
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}
+          >
 
-            Discover new opportunities, track your portfolio, and make informed decisions.
-
-            Visit now and start your journey to financial success!"
-          </p>
-          <button
-              onClick={handlePocketNavigation}
-              style={{
-                cursor: 'pointer',
-                borderRadius: '0.25rem',
-                color: '#fff',
-                backgroundColor: '#34a853',
-                borderColor: '#dc3545',
-                display: 'inline-block',
-                textAlign: 'center',
-                verticalAlign: 'middle',
-                fontWeight: 400,
-                marginTop: '8px',
-                marginLeft: '8px',
-                marginRight: '8px',
-                border: '1px solid',
-                paddingTop: '7px',
-                paddingBottom: '7px',
-                paddingLeft: '12px',
-                paddingRight: '12px',
-              }}
-            >
-              Get To Pocket-Web
-            </button>
-          </>
-        ) : (
-          <>
-            <p style={{ color: '#e64141', fontSize: '14px', paddingLeft: '10px' }}>
-              Please Login with your Mobile Number
-            </p>
-            <p style={{ color: '#374948', fontSize: '12px', paddingLeft: '10px' }}>
-              Login to access our stock recommendation and many more offerings.
-            </p>
-            <button
-              onClick={handelNavigation}
-              style={{
-                cursor: 'pointer',
-                borderRadius: '0.25rem',
-                color: '#fff',
-                backgroundColor: '#dc3545',
-                borderColor: '#dc3545',
-                display: 'inline-block',
-                textAlign: 'center',
-                verticalAlign: 'middle',
-                fontWeight: 400,
-                marginTop: '8px',
-                marginLeft: '8px',
-                marginRight: '8px',
-                border: '1px solid',
-                paddingTop: '7px',
-                paddingBottom: '7px',
-                paddingLeft: '12px',
-                paddingRight: '12px',
-              }}
-            >
-              Login Now
-            </button>
-          </>
-        )}
-      </div> */}
-    </div>
+          </div>
           <Grid
             sx={{
               border: '1px solid #ededed',
@@ -334,12 +258,12 @@ const CompanyPages = () => {
                 >
                   Overview
                 </SelectButton>
-                <SelectButton
+                {/* <SelectButton
                   onClick={() => setComponet('events')}
                   selected={componet === 'events'}
                 >
                   Events
-                </SelectButton>
+                </SelectButton> */}
                 <SelectButton
                   onClick={() => setComponet('annual')}
                   selected={componet === 'annual'}
@@ -353,76 +277,76 @@ const CompanyPages = () => {
               {handleComponet()}
             </Grid>
             <Grid item xs={12} md={6}>
-  <h4
-    style={{
-      fontSize: '20px',
-      color: '#131722',
-      fontWeight: '400',
-      textTransform: 'capitalize',
-      marginBottom: '16px', // Add space below the title
-    }}
-  >
-    News
-  </h4>
-  <div style={{ overflowY: 'auto', maxHeight: '265px' }}>
-    {news.length > 0 ? (
-      news.map((newsItem, index) => (
-        <div
-          className="srl"
-          key={index}
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between', // Aligns the items properly with space between
-            alignItems: 'center',
-            padding: '12px 24px', // Adjusted padding for consistent spacing
-            marginBottom: '10px', // Ensure uniform spacing between items
-            borderBottom: '1px solid #ddd', // Optional: adds separation between news items
-          }}
-          onClick={() => window.open(newsItem.link, '_blank')}
-        >
-          <div style={{ flex: 1 }}>
-            <p
-              style={{
-                fontSize: '10px',
-                color: 'blue',
-                marginBottom: '4px', // Adjust margin for spacing
-              }}
-            >
-              {newsItem.datetime}
-            </p>
-            <p
-              style={{
-                fontSize: '14px',
-                color: '#0e0e0e',
-                cursor: 'pointer',
-                margin: 0,
-              }}
-              onMouseEnter={(e) =>
-                (e.currentTarget.style.textDecoration = 'underline')
-              }
-              onMouseLeave={(e) =>
-                (e.currentTarget.style.textDecoration = 'none')
-              }
-            >
-              {newsItem.title}
-            </p>
-          </div>
-          <div style={{ flexShrink: 0 }}>
-            {/* Uncomment and style this image if needed */}
-            {/* <img
+              <h4
+                style={{
+                  fontSize: '20px',
+                  color: '#131722',
+                  fontWeight: '400',
+                  textTransform: 'capitalize',
+                  marginBottom: '16px', // Add space below the title
+                }}
+              >
+                News
+              </h4>
+              <div style={{ overflowY: 'auto', maxHeight: '265px' }}>
+                {news.length > 0 ? (
+                  news.map((newsItem, index) => (
+                    <div
+                      className="srl"
+                      key={index}
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between', // Aligns the items properly with space between
+                        alignItems: 'center',
+                        padding: '12px 24px', // Adjusted padding for consistent spacing
+                        marginBottom: '10px', // Ensure uniform spacing between items
+                        borderBottom: '1px solid #ddd', // Optional: adds separation between news items
+                      }}
+                      onClick={() => window.open(newsItem.link, '_blank')}
+                    >
+                      <div style={{ flex: 1 }}>
+                        <p
+                          style={{
+                            fontSize: '10px',
+                            color: 'blue',
+                            marginBottom: '4px', // Adjust margin for spacing
+                          }}
+                        >
+                          {newsItem.datetime}
+                        </p>
+                        <p
+                          style={{
+                            fontSize: '14px',
+                            color: '#0e0e0e',
+                            cursor: 'pointer',
+                            margin: 0,
+                          }}
+                          onMouseEnter={(e) =>
+                            (e.currentTarget.style.textDecoration = 'underline')
+                          }
+                          onMouseLeave={(e) =>
+                            (e.currentTarget.style.textDecoration = 'none')
+                          }
+                        >
+                          {newsItem.title}
+                        </p>
+                      </div>
+                      <div style={{ flexShrink: 0 }}>
+                        {/* Uncomment and style this image if needed */}
+                        {/* <img
               className="img2"
               src={newsItem.img}
               alt="News"
               style={{ maxHeight: '80px', width: 'auto' }} // Adjust image size
             /> */}
-          </div>
-        </div>
-      ))
-    ) : (
-      <p>No News found</p>
-    )}
-  </div>
-</Grid>
+                      </div>
+                    </div>
+                  ))
+                ) : (
+                  <p>No News found</p>
+                )}
+              </div>
+            </Grid>
 
           </Grid>
           <Grid

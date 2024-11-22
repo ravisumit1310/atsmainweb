@@ -6,12 +6,18 @@ import { useNavigate } from 'react-router';
 import { useGetAnalystQuery } from '../redux/Analyst';
 import { useTheme } from '@emotion/react';
 import { useMediaQuery } from '@mui/system';
+import { useDispatch } from 'react-redux';
+import { setTokenID } from '../reduxslices/tokenSlices';
 
 const Intraday = () => {
+
+  const dispatch = useDispatch();
+
   const navigate = useNavigate();
-  const handleNavigation = (path) => {
-    navigate(path);
-    console.log("Clicked", path);
+  const handleNavigation = (companyName, tokenID) => {
+    console.log("IntraDay ----->>>>>>", tokenID);
+    dispatch(setTokenID({ companyName, tokenID }));
+    navigate(`/companyPage/${companyName}`);
   };
 
   const [socket, setSocket] = useState(null);
@@ -29,8 +35,9 @@ const Intraday = () => {
 
 
   const { data: analystdata } = useGetAnalystQuery();
+  console.log("################This is the data we are getting in this analystdata ->", analystdata);
   const intraday = (analystdata && analystdata['equityIntraday']) || [];
-
+  console.log("################This is the data we are getting in this Intraday ->", intraday);
   useEffect(() => {
     const ws = new WebSocket('wss://neuronsoft.in/ws/watchlist/companyInfo/');
 
@@ -43,7 +50,7 @@ const Intraday = () => {
             token: stock.tokenID,
           });
           ws.send(message);
-          // console.log(`Sent tokenID ${stock.tokenID} to WebSocket.`);
+          console.log(`Intraday Sent tokenID ${stock.tokenID} to WebSocket.`);
         });
       }
     };
@@ -75,12 +82,26 @@ const Intraday = () => {
     return updatedStock ? { ...stock, ...updatedStock } : stock;
   });
 
+  // console.log("Here is the Intra data --------->", combinedStocks);
   return (
     <div>
       <div className="politicalnewscontainer">
         {combinedStocks.map((intra, index) => (
-          <div key={index} style={{ display: 'flex', flexWrap: 'wrap', margin: '-12px' }}>
-            <div style={{ padding: '0.7rem', marginTop: '0.5rem', boxShadow: '0 0.125rem 0.25rem rgba(0, 0, 0, 0.075)', borderRadius: '0.25rem', width: '100%', boxSizing: 'border-box' }}>
+          <div key={index}
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              margin: '-12px'
+            }}>
+            <div
+              style={{
+                padding: '0.7rem',
+                marginTop: '0.5rem',
+                boxShadow: '0 0.125rem 0.25rem rgba(0, 0, 0, 0.075)',
+                borderRadius: '0.25rem',
+                width: '100%',
+                boxSizing: 'border-box'
+              }}>
               <div className="content">
                 <div className="content-img">
                   <div className="imge">
@@ -93,7 +114,7 @@ const Intraday = () => {
                   </div>
                 </div>
 
-                <div className="butn" onClick={() => handleNavigation(`/companyPage/${intra.ticker_code}/`)}>
+                <div className="butn" onClick={() => handleNavigation(intra.ticker_code, intra.tokenID)}>
                   <p style={{ padding: '0 12px', backgroundColor: '#d1ffdd', color: '#34a853', fontSize: '12px', cursor: 'pointer', borderRadius: '8px', height: '30px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginRight: '8px' }}>
                     {intra.orderside}
                   </p>
@@ -105,7 +126,7 @@ const Intraday = () => {
                   </p>
                   <div className="rednumber" style={{ display: 'flex', justifyContent: 'start' }}>
                     <p className={intra.Change <= 0 ? 'red-text' : 'green-text'} style={{ fontSize: '12px', marginRight: '5px' }}>
-                      {intra.Change !== undefined ? intra.Change.toFixed(2) : 'N/A'}
+                      {intra.Change !== undefined ? intra.Change.toFixed(2) : ''}
                     </p>
                     <p className={intra.percentageChange <= 0 ? 'red-text' : 'green-text'} style={{ fontSize: '12px', margin: 0 }}>
                       {intra.percentageChange !== undefined ? `(${intra.percentageChange})` : 'N/A'}

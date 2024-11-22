@@ -49,28 +49,18 @@ import St from './test/St';
 import TechnicalAnalysis from './TechnicalAnalysis';
 import Overview from './Company/Overview';
 import UserProfile from './UiPages/User/UserProfile';
+import ClientRegistrationPage from './FooterButtons/tnc/tncClientRegistration';
+import OtherPolicyPage from './FooterButtons/tnc/tncOtherPolicy';
+import RiskManagementPolicyPage from './FooterButtons/tnc/tncRiskPolicy';
+import TncButtons from './FooterButtons/tnc/tncButtons';
+import FooterMainPage from './FooterButtons/footermain';
+import Disclaimer from './FooterButtons/Disclaimer';
+import PrivacyPolicy from './FooterButtons/PrivacyPolicy';
+import { WebSocketProvider } from './websocket';
 
 function App() {
   return (
-    <>
-      {' '}
-      {/* <LandingPage />
-      <div
-        style={{
-          position: 'relative',
-          padding: '0px',
-          margin: '0px',
-          top: '90px',
-        }}
-      >
-        <FF />
-        <PlsLogin />
-        <Grids />
-        <Grid item sx={{ top: '70px', position: 'relative' }} xs={12} md={6}>
-          <FooterContent />
-        </Grid>
-        
-      </div> */}
+    <WebSocketProvider>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/create_alert" element={<CreateAlert />} />
@@ -138,10 +128,19 @@ function App() {
         <Route path="test12" element={<TechnicalAnalysis />} />
         <Route path="test13" element={<ChartComponent />} />
 
+        <Route path="/tnc/" element={<FooterMainPage />} />
+        <Route path="/desc/" element={<Disclaimer />} />
+        <Route path="/privacypolicy/" element={<PrivacyPolicy />} />
+
+        {/* <Route path="/tnc-buttons" element={<TncButtons />} />
+        <Route path="/client-registration" element={<ClientRegistrationPage />} />
+        <Route path="/other-policy" element={<OtherPolicyPage />} />
+        <Route path="/risk-management-policy" element={<RiskManagementPolicyPage />} /> */}
+
         <Route path="companyPage/:comapnyName" element={<CompanyData />} />
         <Route path="/userProfile" element={<UserProfile />} />
       </Routes>
-    </>
+    </WebSocketProvider>
   );
 }
 

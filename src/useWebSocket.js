@@ -1,35 +1,55 @@
-import { useEffect, useState, useCallback } from 'react';
+class WebSocketManager {
+  constructor(url) {
+    this.url = url;
+    this.socket = null;
+    this.subscribers = [];
+    this.isConnected = false;
+  }
 
-const useWebSocket = (url, onMessage) => {
-  const [ws, setWs] = useState(null);
+  connect() {
+    if (this.socket && this.isConnected) return;
 
-  useEffect(() => {
-    const socket = new WebSocket(url);
+    this.socket = new WebSocket(this.url);
 
-    socket.onopen = () => console.log('WebSocket connection opened.');
-    socket.onclose = () => console.log('WebSocket connection closed.');
-    socket.onerror = (error) => console.log('WebSocket error:', error);
+    this.socket.onopen = () => {
+      console.log("WebSocket connected");
+      this.isConnected = true;
+    };
 
-    socket.onmessage = (event) => {
+    this.socket.onmessage = (event) => {
       const data = JSON.parse(event.data);
-      onMessage(data);
+      this.subscribers.forEach((callback) => callback(data));
     };
 
-    setWs(socket);
-
-    return () => {
-      socket.close();
+    this.socket.onclose = () => {
+      console.log("WebSocket disconnected, reconnecting...");
+      this.isConnected = false;
+      setTimeout(() => this.connect(), 1000); // Reconnect after 3 seconds
     };
-  }, [url]);  // onMessage
 
-  const send = useCallback(
-    (message) => {
-      if (ws) {
-        ws.send(message);
-      }
-    },
-    [ws]
-  );
+    this.socket.onerror = (error) => {
+      console.error("WebSocket error:", error);
+    };
+  }
 
-  return { send };
-};
+  subscribe(callback) {
+    this.subscribers.push(callback);
+  }
+
+  unsubscribe(callback) {
+    this.subscribers = this.subscribers.filter((sub) => sub !== callback);
+  }
+
+  sendMessage(message) {
+    if (this.isConnected && this.socket) {
+      this.socket.send(JSON.stringify(message));
+    } else {
+      console.warn("WebSocket is not connected");
+    }
+  }
+}
+
+const webSocketManager = new WebSocketManager(
+  "wss://neuronsoft.in/ws/watchlist/companyInfo/"
+);
+export default webSocketManager;

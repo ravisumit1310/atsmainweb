@@ -8,11 +8,17 @@ import Box from '@mui/material/Box';
 import Skeleton from '@mui/material/Skeleton';
 import { useTheme } from '@emotion/react';
 import { useMediaQuery } from '@mui/system';
+import { useDispatch } from 'react-redux';
+import { setTokenID } from '../reduxslices/tokenSlices';
 
 const Fno = () => {
+  const dispatch = useDispatch();
+
   const navigate = useNavigate();
-  const handleNavigation = (path) => {
-    navigate(path);
+  const handleNavigation = (companyName, tokenID) => {
+    console.log("IntraDay ----->>>>>>", tokenID);
+    dispatch(setTokenID({ companyName, tokenID }));
+    navigate(`/companyPage/${companyName}`);
   };
 
   const [socket, setSocket] = useState(null);
@@ -95,7 +101,7 @@ const Fno = () => {
 
   return (
     <div>
-      <div className="politicalnewscontainer scrollable-container">
+      <div className="politicalnewscontainer">
         {combinedStocks.map((intra, index) => (
           <div key={index} style={{ display: 'flex', flexWrap: 'wrap', margin: '-12px' }}>
             <div style={{ padding: '0.7rem', marginTop: '0.5rem', boxShadow: '0 0.125rem 0.25rem rgba(0, 0, 0, 0.075)', borderRadius: '0.25rem', width: '100%', boxSizing: 'border-box' }}>
@@ -111,7 +117,7 @@ const Fno = () => {
                   </div>
                 </div>
 
-                <div className="butn" onClick={() => handleNavigation(`/companypage/${intra.ticker_code}/`)}>
+                <div className="butn" onClick={() => handleNavigation(intra.ticker_code, intra.tokenID)}>
                   <p style={{ padding: '0 12px', backgroundColor: '#d1ffdd', color: '#34a853', fontSize: '12px', cursor: 'pointer', borderRadius: '8px', height: '30px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginRight: '8px' }}>
                     {intra.orderside}
                   </p>

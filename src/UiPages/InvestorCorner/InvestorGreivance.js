@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import LandingPage from '../../LandingPage';
 
 import FooterContent from '../../Footer/FooterContent';
@@ -10,14 +10,72 @@ import { Box, Grid, Typography, useMediaQuery } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import DangerButton from '../../Buttons/Danger';
 import SuccessButton from '../../Buttons/Success';
+import { useGrievanceApiMutation } from '../../redux/Grievance';
+import { useGetTokenMutation, useGetUserDataQuery } from '../../redux/UsersPersonalData';
 
 const InvestorGreivance = () => {
+  // const [greivance] =  useGrievanceApiMutation();
+  const [clientCode, setClientCode] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const [userProfile, setUserProfileData] = useState('');
+  const [profileToken,setProfileToken] = useState();
+
+
+  useEffect(() => {
+    var storedData = JSON.parse(localStorage.getItem('verifiedData'));
+    if (storedData && storedData.data) {
+      setClientCode(storedData.data);
+      setPhoneNumber(storedData.Phone_Number);
+      console.log("=================================== storedData ====================================");
+      console.log(storedData);
+    }
+    // console.log("here is the datas", storedData.session);
+    console.log("stored data - ", storedData);
+  }, [clientCode, phoneNumber]);
+
+
+  const [getToken, { isLoading: tokenLoading }] = useGetTokenMutation();
+
+  useEffect(() => {
+    const fetchToken = async () => {
+      try {
+        console.log("Attempting to fetch token...");
+        const response = await getToken().unwrap();
+        console.log("Token fetched successfully:", response);
+        setProfileToken(response.access); 
+      } catch (error) {
+        console.error('Failed to fetch token:', error);
+      }
+    };
+    fetchToken(); 
+  }, [getToken]);
+  
+  const { data: userData, error, isLoading } = useGetUserDataQuery(
+    { phoneNumber, profileToken },
+    { skip: !profileToken }
+  );
+
+  useEffect(()=>{
+    if(userData){
+      console.log("Full user data response:", userData);
+  
+      const usersProfileData = { ...userData}
+      localStorage.setItem('usersProfileData', JSON.stringify(usersProfileData));
+      setUserProfileData(usersProfileData);
+    }
+    if(error){
+      console.error("Error fetching user data:", error);
+    }
+  },[userData,error]);
+
   const location = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
+  const Profile = userData?.user;
 
   return (
     <div>
@@ -101,6 +159,7 @@ const InvestorGreivance = () => {
                       border: 'none',
                       border: ' 1px solid #a7a4a4',
                     }}
+                    value={clientCode}
                   />
                 </Box>
               </Grid>
@@ -121,6 +180,7 @@ const InvestorGreivance = () => {
                       border: 'none',
                       border: ' 1px solid #a7a4a4',
                     }}
+                    value={ Profile?.email || 'Email Not Available'}
                   />
                 </Box>
               </Grid>
@@ -141,6 +201,7 @@ const InvestorGreivance = () => {
                       border: 'none',
                       border: ' 1px solid #a7a4a4',
                     }}
+                    value={phoneNumber}
                   />
                 </Box>
               </Grid>

@@ -16,6 +16,8 @@ import { useTheme } from '@mui/material/styles';
 import ChartComponent from '../Tes3';
 import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
 import CompanyPages from './CompanyPages';
+
+
 const formatChange = (value) => Number(value).toFixed(2);
 const CompanyData = () => {
   const [stocks, setStocks] = useState([]);
@@ -130,7 +132,7 @@ const CompanyData = () => {
             >
               Stocks
             </ToggleButton>
-
+{/* 
             <ToggleButton
               sx={{
                 borderRadius: '8px',
@@ -159,7 +161,7 @@ const CompanyData = () => {
               value="Commodity"
             >
               Commodity
-            </ToggleButton>
+            </ToggleButton> */}
             <ToggleButton
               sx={{
                 borderRadius: '20px',
@@ -189,11 +191,13 @@ const CompanyData = () => {
           </ToggleButtonGroup>
           {alignment === 'Stocks' ? (
             <StockViewer />
-          ) : alignment === 'Commodity' ? (
-            <Commodity />
-          ) : (
-            <Currency />
-          )}
+          )
+            // : alignment === 'Commodity' ? (
+            //   <Commodity />
+            // ) 
+            : (
+              <Currency />
+            )}
           <hr style={{ marginBottom: '20px', marginTop: '30px' }} />
           <p style={{ display: 'flex', fontSize: '12px', color: '#90a4ae' }}>
             <a href="/" style={{ color: '#90a4ae' }}>

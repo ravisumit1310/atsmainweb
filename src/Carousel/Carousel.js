@@ -41,7 +41,7 @@ function Carousel() {
   };
 
   const handleImageClick = () => {
-    alert('Slider 1 was Clicked');
+    window.location.href = 'https://kyc.adityatrading.in/'; 
   };
 
   // Check if screen size is mobile (xs breakpoint)

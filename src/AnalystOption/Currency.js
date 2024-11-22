@@ -76,7 +76,7 @@ const Currency = () => {
 
   return (
     <div>
-      <div className="politicalnewscontainer scrollable-container">
+      <div className="politicalnewscontainer">
         {combinedStocks.map((intra, index) => (
           <div key={index} style={{ display: 'flex', flexWrap: 'wrap', margin: '-12px' }}>
             <div style={{ padding: '0.7rem', marginTop: '0.5rem', boxShadow: '0 0.125rem 0.25rem rgba(0, 0, 0, 0.075)', borderRadius: '0.25rem', width: '100%', boxSizing: 'border-box' }}>

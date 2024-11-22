@@ -4,7 +4,23 @@ import '../App.css';
 import classNames from 'classnames';
 import '../Todays Financial News/Politicalnews.css';
 import { useGetTrendsQuery } from '../redux/Markettrends';
+import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router';
+import { setTokenID } from '../reduxslices/tokenSlices';
+
+
 const Lossers = () => {
+
+  
+  const dispatch = useDispatch();
+
+  const navigate = useNavigate();
+  const handleNavigation = (companyName, tokenID) => {
+    console.log("IntraDay ----->>>>>>", tokenID);
+    dispatch(setTokenID({ companyName, tokenID }));
+    navigate(`/companyPage/${companyName}`);
+  };
+
   const [socket, setSocket] = useState(null);
   const [selectedIndex, setSelectedIndex] = useState(null); // Track the selected index
   const [wsData, setWsData] = useState([]);
@@ -162,6 +178,7 @@ const Lossers = () => {
                     height: '20px',
                     width: '10%',
                   }}
+                  onClick={() => handleNavigation(stock.ticker_code, stock.tokenID)}
                 >
                   <p
                     className={

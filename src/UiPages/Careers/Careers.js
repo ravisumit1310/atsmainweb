@@ -229,35 +229,39 @@ const Careers = () => {
         <Grid item xs={12}>
           <Box
             sx={{
-              width: { xs: '95%', sm: '90%', md: '80%' }, // Adjust width for different screen sizes
+              width: { xs: '90%', sm: '40%', md: '30%' }, // Adjust width for responsiveness (more tile-like)
               boxShadow:
                 '0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)',
-              height: { xs: 'auto', md: '128px' }, // Auto height on smaller screens
+              height: 'auto', // Let the content define the height
               backgroundColor: 'white',
               display: 'flex',
               alignItems: 'center',
-              flexDirection: { xs: 'column', md: 'row' }, // Stack vertically on small screens
-              padding: '20px', // Add padding for better spacing
-              gap: '20px', // Add gap between elements
+              flexDirection: 'row', // Horizontal layout for a tile-like structure
+              padding: '16px', // Reduce padding for a compact tile
+              gap: '10px', // Reduce gap for compact design
               justifyContent: 'space-between',
-              borderRadius: '20px',
+              borderRadius: '10px', // Reduced border-radius for a sharper look
               margin: 'auto',
+              overflow: 'hidden', // Hide overflow for better appearance
             }}
           >
             <Box
               sx={{
-                width: { xs: '100%', md: '55%' },
+                width: '70%', // Adjusted width to give more space for the content
                 display: 'flex',
                 flexDirection: 'column',
-                alignItems: { xs: 'center', md: 'flex-start' }, // Center text on smaller screens
-                textAlign: { xs: 'center', md: 'left' }, // Center text on smaller screens
+                justifyContent: 'center',
+                textAlign: 'left',
               }}
             >
               <Typography
                 sx={{
                   color: '#161C2D!important',
-                  fontWeight: '700',
-                  fontSize: '24px',
+                  fontWeight: '600',
+                  fontSize: '20px', // Reduced font size
+                  whiteSpace: 'nowrap', // Prevent text wrapping
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis', // Add ellipsis for long text
                 }}
               >
                 Account Manager
@@ -266,48 +270,31 @@ const Careers = () => {
                 sx={{
                   color: '#161C2D!important',
                   fontWeight: '400',
-                  fontSize: '14px',
+                  fontSize: '14px', // Reduced font size
                 }}
               >
-                Full Time, New York
+                Full Time, Bengaluru
               </Typography>
             </Box>
+
             <Box
               sx={{
-                width: { md: '25%' },
                 display: 'flex',
-                justifyContent: { xs: 'center', md: 'center' }, // Center button on smaller screens
+                justifyContent: 'center',
                 alignItems: 'center',
-                textAlign: { xs: 'center', md: 'left' }, // Center text on smaller screens
               }}
             >
               <Button
                 onClick={handlenavigation}
                 sx={{
                   textTransform: 'none',
-                  width: 'auto', // Adjust button width for responsiveness
-                  height: 'auto',
-                  fontWeight: '500',
-                  fontSize: { xs: '14px', md: '16px' }, // Adjust font size for responsiveness
+                  padding: '8px 16px', // Compact button size
+                  fontSize: { xs: '12px', md: '14px' }, // Smaller button font
                   color: 'black',
-                  paddingLeft: '30px',
-                  paddingRight: '30px',
-                  marginBottom: '10px',
-
-                  display: 'flex',
-                  justifyContent: 'end',
-                  alignItems: 'center',
+                  borderRadius: '20px',
                 }}
-
-                // endIcon={
-                //   <img
-                //     src={Shape}
-                //     alt="shape"
-                //     style={{ width: '20px', height: '20px' }}
-                //   />
-                // } // Adjust icon size for responsiveness
               >
-                <img src={Arw} />
+                <img src={Arw} alt="arrow" style={{ width: '16px', height: '16px' }} />
               </Button>
             </Box>
           </Box>
